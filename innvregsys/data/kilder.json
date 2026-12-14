@@ -1,0 +1,28 @@
+{
+ "statistikk": "Sysselsetting blant innvandrere, registerbasert",
+ "kortnavn": "innvregsys",
+ "versjon": "0.2",
+ "dato_valg": "2026-12-14",
+ "merknad": "Enkel prototype: innvandrere i utvalgte yrker. Flest tall fra innvregsys (tabell 12554), lønn fra lonnansatt (tabell 11418). URL-ene bruker valueCodes[...]. Rådata hentet direkte fra data.ssb.no.",
+ "valg": "Yrker på 3-siffernivå (STYRK-08) med minst 5 000 sysselsatte i 4. kvartal 2025. Topp 10 etter andel innvandrere og topp 10 etter antall innvandrere. 4-siffernivå, enkeltland per yrke og norskfødte med innvandrerforeldre finnes ikke i statistikkbanken for yrke (valgt av Thomas 14.12.2026).",
+ "manglende_verdier": {
+  ":": "Konfidensielt. Forekommer i 11418 for noen yrker, ingen av de valgte.",
+  ".": "Kan ikke forekomme."
+ },
+ "datasett": [
+  {
+   "id": "12554",
+   "tabell": "12554",
+   "beskrivelse": "Sysselsatte 15–74 år etter kjønn, yrke og landbakgrunn (åtte verdensregioner, innvandrere i alt, hele befolkningen). 4. kvartal.",
+   "url": "https://data.ssb.no/api/pxwebapi/v2/tables/12554/data?lang=no&outputFormat=json-stat2&valueCodes[Kjonn]=0,1,2&valueCodes[Alder]=15-74&valueCodes[Yrke]=*&valueCodes[Lanbakgrunn]=tot,0aa,UA,UB,UCA,UCB,2,400,600sm,UD&valueCodes[ContentsCode]=Lonnstakere&valueCodes[Tid]=*",
+   "omfang": "3 kjønn × 172 yrkeskoder × 10 landbakgrunner × 2015–2025 = 56 760 celler"
+  },
+  {
+   "id": "11418",
+   "tabell": "11418",
+   "beskrivelse": "Median månedslønn per yrke, alle sektorer, begge kjønn, alle arbeidstider. 2025.",
+   "url": "https://data.ssb.no/api/pxwebapi/v2/tables/11418/data?lang=no&outputFormat=json-stat2&valueCodes[MaaleMetode]=01&valueCodes[Yrke]=*&valueCodes[Sektor]=ALLE&valueCodes[Kjonn]=0&valueCodes[AvtaltVanlig]=0&valueCodes[ContentsCode]=Manedslonn&valueCodes[Tid]=2025",
+   "omfang": "582 yrkeskoder, ett år"
+  }
+ ]
+}
