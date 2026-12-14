@@ -27,6 +27,7 @@ Hver prototype tar én mye brukt statistikk og viser det viktigste på en pedago
 | [Overnattinger](overnatting/) | `overnatting` | Til faglig kontroll. Reiselivsregion som hovedvalg, med kart | 24.11.2026 |
 | [Sykefravær](sykefratot/) | `sykefratot` | Til faglig kontroll. Kjønnsvelger, SSB og Nav, yrke og kommune | 26.11.2026 |
 | [Naturregnskap](naturregnskap/) | `naturregnskap` | Under arbeid, ikke faglig kontrollert. Ekte tall fra 25.11.2026, naturtype som hovedvalg | 27.11.2026 |
+| [Innvandrere i utvalgte yrker](innvregsys/) | `innvregsys` | Under arbeid, ikke faglig kontrollert. Enkel prototype med 16:9-visning | 14.12.2026 |
 
 ## Arbeidsprosess
 

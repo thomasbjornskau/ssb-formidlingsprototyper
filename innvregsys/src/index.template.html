@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Innvandrere i utvalgte yrker</title>
+<meta name="claude:search" content="Klikkbar prototype som viser andelen og antallet innvandrere blant sysselsatte i ti utvalgte yrker, 2015–2025. Hver rad har ikon for arbeidssted, stolpe med markører for tidligere år, medianlønn mot alle yrker, største landregioner og kjønnsfordeling. Liggende stolpediagram i SSB-stil med veksling mellom andel og antall.">
+<link rel="icon" href="data:,">
+<style>
+/*__FONT__*/
+:root{color-scheme:light;--bg:#f2f4f4;--card:#fff;--ink:#162327;--mut:#5b6c70;--grid:#d9dfe0;--zero:#a9b5b7;--fill:#00824d;--rest:#e8eeec;--ico:#274247;--k:#c78800;--m:#1d9de2;--lg1:#c775a7;--lg2:#5763a6;--dot:#0f2080}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Open Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 40px}
+.proto{font-size:13px;color:var(--mut);margin:0 0 10px}
+.proto b{background:#fff3d6;color:#6b4a00;padding:1px 6px;font-weight:600}
+h1{font-size:clamp(24px,3.2vw,36px);line-height:1.12;margin:0 0 8px;font-weight:700;max-width:30ch}
+.sub{color:var(--mut);margin:0 0 16px;max-width:75ch}
+.bar{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;margin-bottom:14px}
+.tog{display:inline-flex;border:1px solid var(--ico)}
+.tog button{font:600 15px "Open Sans",sans-serif;padding:10px 18px;min-height:44px;border:0;background:#fff;color:var(--ico);cursor:pointer}
+.tog button[aria-pressed=true]{background:var(--ico);color:#fff}
+.tog button:focus-visible{outline:3px solid #1d9de2;outline-offset:2px}
+.kpi{display:flex;gap:28px;flex-wrap:wrap}
+.kpi div{font-size:13px;color:var(--mut)}
+.kpi strong{display:block;font-size:26px;color:var(--ink);line-height:1.1}
+</style>
+<div class="wrap">
+<p class="proto"><b>Prototype</b> Ikke en offisiell SSB-publisering. Tall hentet fra Statistikkbanken <span id="hentet"></span>.</p>
+<h1 id="tittel"></h1>
+<p class="sub" id="undertittel"></p>
+<div class="bar">
+  <div class="tog" role="group" aria-label="Vis topp 10 etter">
+    <button id="b-andel" aria-pressed="true">Andel</button>
+    <button id="b-antall" aria-pressed="false">Antall</button>
+  </div>
+  <div class="kpi" id="kpi"></div>
+  <button class="skj" id="b-skjerm" aria-pressed="false" title="Visning for fullskjerm og presentasjon">16:9</button>
+</div>
+
+<style>
+.card{background:var(--card);padding:16px 18px 10px}
+.card{--s:.75}
+.hd,.row{display:grid;grid-template-columns:92px minmax(120px,1.3fr) 150px minmax(220px,3fr) 202px 135px;gap:0 18px;align-items:center}
+.hd{font-size:12px;color:var(--mut);padding-bottom:6px;border-bottom:1px solid var(--grid);align-items:end}
+.hd .r{text-align:left}
+.row{padding:12px 0;border-bottom:1px solid var(--grid);cursor:pointer;position:relative}
+.row:hover{background:#f7f9f9}
+.row:focus-visible{outline:3px solid #1d9de2;outline-offset:-3px}
+.ic{display:flex;gap:calc(8px*var(--s));align-items:center;color:var(--ico)}
+.ic svg{width:calc(62px*var(--s));height:calc(62px*var(--s))}
+.ic svg.p{width:calc(40px*var(--s));height:calc(40px*var(--s))}
+.nm{font-weight:600;line-height:1.25;hyphens:auto;overflow-wrap:anywhere}
+.nm small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+svg text{font-family:"Open Sans",sans-serif}
+.cell svg{display:block;width:100%;overflow:visible}
+.det{display:none;grid-column:1/-1;padding:12px 0 4px;cursor:default}
+.row.open .det{display:block}
+.det p{margin:4px 0;max-width:80ch;font-size:14px}
+.stolpe{--ut:calc(290px*var(--s))}
+@media(min-width:901px){.stolpe.ut{margin-right:calc(-1 * var(--ut))}.row>.cell:nth-child(5){position:relative;z-index:1}}
+.tri{position:absolute;top:0;transform:translateX(-50%);font-size:calc(13px*var(--s));line-height:1}
+.t15{color:#a9b5b7}.t20{color:#274247}
+.stolpe>svg{width:100%;height:calc(60px*var(--s))}
+.cell>svg{display:block;width:100%;height:auto}
+.verdi{position:absolute;top:calc(22px*var(--s));transform:translateY(-50%);font-weight:700;font-size:calc(20px*var(--s));white-space:nowrap}
+.verdi.inne{color:#fff;text-shadow:none!important}.verdi.inne .sek{color:#e3f2ea}
+.stolpe .verdi{text-shadow:0 0 3px var(--rest),0 0 3px var(--rest),0 0 2px var(--rest)}
+.verdi .sek,.sek{font-weight:400;color:var(--mut)}
+.ref{position:absolute;top:calc(38px*var(--s));font-size:calc(14px*var(--s));color:#5b6c70;white-space:nowrap}
+.skj{margin-left:auto;font:600 14px "Open Sans",sans-serif;min-height:44px;padding:0 14px;border:1px solid #a9b5b7;background:#fff;color:var(--ico);cursor:pointer}
+.skj:focus-visible{outline:3px solid #1d9de2;outline-offset:2px}
+/* 16:9: hele flaten tegnes i 1920 x 1080 og skaleres til skjermen */
+body.skjerm{overflow:hidden;height:100vh;background:#fff}
+body.skjerm .wrap{position:absolute;left:0;top:0;width:1920px;height:1080px;max-width:none;padding:34px 56px 22px;transform-origin:0 0;display:flex;flex-direction:column;background:var(--bg)}
+body.skjerm .proto{font-size:15px;margin-bottom:8px}
+body.skjerm h1{font-size:40px;max-width:none;margin-bottom:6px}
+body.skjerm .sub{font-size:19px;max-width:none;margin-bottom:12px}
+body.skjerm .bar{margin-bottom:12px}
+body.skjerm .kpi strong{font-size:28px}
+body.skjerm .kpi div{font-size:15px}
+body.skjerm .card{--s:1;flex:1;min-height:0;display:flex;flex-direction:column;padding:10px 24px 8px}
+body.skjerm .hd,body.skjerm .row{grid-template-columns:110px 320px 200px minmax(0,1fr) 270px 180px;gap:0 24px}
+body.skjerm .hd{font-size:15px}
+body.skjerm #rader{flex:1;min-height:0;display:grid;grid-template-rows:repeat(10,minmax(0,1fr))}
+body.skjerm .row{padding:0;height:auto}
+body.skjerm .nm{font-size:20px;hyphens:manual}
+body.skjerm .nm small{font-size:15px}
+body.skjerm .nm small{display:none}
+body.skjerm .foot p:nth-child(2),body.skjerm .foot p:nth-child(3){display:none}
+body.skjerm .det{position:absolute;z-index:4;left:128px;right:0;top:100%;background:#fff;border:1px solid #c3cccd;padding:16px 20px;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+body.skjerm .foot{font-size:13.5px;margin-top:8px;max-width:none;columns:2;column-gap:48px}
+body.skjerm .foot p{margin:0 0 3px;break-inside:avoid}
+.lg{white-space:nowrap}.lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+.tt{position:fixed;pointer-events:none;background:#fff;border:1px solid #c3cccd;color:var(--ink);padding:8px 10px;font-size:13px;max-width:260px;display:none;z-index:5;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.foot{font-size:12.5px;color:var(--mut);margin-top:14px;max-width:95ch}
+.foot p{margin:4px 0}
+@media(max-width:900px){
+ .card{--s:.75}.cell>svg{max-width:400px}
+ .hd{display:none}
+ .row{grid-template-columns:72px minmax(0,1fr);gap:6px 12px}
+ .ic svg{width:34px;height:34px}.ic svg.p{width:24px;height:24px}
+ .cell{grid-column:1/-1}
+ .cell::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut)}
+}
+</style>
+<div class="card">
+  <div class="hd">
+    <div></div><div>Yrke</div>
+    <div>Medianlønn per måned<br><span id="hd-lonn"></span></div>
+    <div id="hd-stolpe"></div>
+    <div>Flest fra (verdensregion)<br><span class="lg"><i style="background:var(--lg1)"></i>EU/EFTA, Storbritannia, USA mv.</span><br><span class="lg"><i style="background:var(--lg2)"></i>resten av verden</span></div>
+    <div>Kvinner og menn</div>
+  </div>
+  <div id="rader"></div>
+  <div class="foot" id="foot"></div>
+</div>
+<div class="tt" id="tt"></div>
+</div>
+
+<script id="data" type="application/json">/*__INKLUDER:build/innvregsys.json__*/</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const fmt = n => Math.round(n).toLocaleString('nb-NO').replace(/ /g,' ');
+const pct = (x,d=1) => (x*100).toFixed(d).replace('.',',');
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Ikoner: egne utkast i SSB-ikonstil (80x80, currentColor + hvitt, strek 1,2) */
+const W='fill="#fff" stroke="currentColor" stroke-width="1.2"', C='fill="currentColor"';
+const ICON = {
+ sykehus:`<rect x="8" y="30" width="64" height="44.33" ${W}/><rect x="28" y="6" width="24" height="24" ${C}/><rect x="37.5" y="10" width="5" height="16" fill="#fff"/><rect x="32" y="15.5" width="16" height="5" fill="#fff"/><rect x="15" y="38" width="9" height="9" ${C}/><rect x="15" y="54" width="9" height="9" ${C}/><rect x="56" y="38" width="9" height="9" ${C}/><rect x="56" y="54" width="9" height="9" ${C}/><rect x="32" y="52" width="16" height="22.33" ${C}/>`,
+ kontor:`<rect x="18" y="6" width="44" height="68.33" ${W}/>${[0,1,2,3,4].map(r=>[0,1,2].map(c=>`<rect x="${24+c*12}" y="${12+r*10}" width="8" height="6" ${C}/>`).join('')).join('')}<rect x="34" y="62" width="12" height="12.33" ${C}/>`,
+ fabrikk:`<rect x="54" y="8" width="9" height="30" ${C}/><path d="M6 74.33V34l18 10V34l18 10V34l18 10h14v30.33z" ${C}/><rect x="13" y="54" width="9" height="9" fill="#fff"/><rect x="30" y="54" width="9" height="9" fill="#fff"/><rect x="47" y="54" width="9" height="9" fill="#fff"/>`,
+ bygg:`<rect x="20" y="6" width="5" height="68.33" ${C}/><rect x="10" y="6" width="62" height="5" ${C}/><path d="M25 11l12 0-12 12z" ${C}/><rect x="60" y="11" width="1.6" height="22" ${C}/><rect x="55" y="33" width="11" height="7" ${C}/><path d="M36 74.33V54l16-12 16 12v20.33z" ${W}/><rect x="47" y="60" width="10" height="14.33" ${C}/>`,
+ restaurant:`<rect x="6" y="64" width="68" height="5" rx="2" ${C}/><path d="M12 61a28 28 0 0 1 56 0z" ${W}/><circle cx="40" cy="28" r="4" ${C}/><path d="M22 54a19 19 0 0 1 12-18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>`,
+ butikk:`<rect x="10" y="30" width="60" height="44.33" ${W}/><path d="M6 14h68v16H6z" ${C}/>${[0,1,2,3,4,5].map(i=>`<path d="M${6+i*11.33} 30a5.67 5.67 0 0 0 11.33 0z" fill="${i%2?'currentColor':'#fff'}" stroke="currentColor" stroke-width="1.2"/>`).join('')}<rect x="17" y="44" width="22" height="16" ${C}/><rect x="48" y="44" width="14" height="30.33" ${C}/>`,
+ skole:`<rect x="38.8" y="6" width="2.4" height="18" ${C}/><path d="M41 6h14l-3 5 3 5H41z" ${C}/><path d="M6 40L40 22l34 18z" ${C}/><rect x="12" y="40" width="56" height="34.33" ${W}/><rect x="18" y="47" width="10" height="10" ${C}/><rect x="52" y="47" width="10" height="10" ${C}/><path d="M33 74.33V58a7 7 0 0 1 14 0v16.33z" ${C}/>`,
+ lager:`<path d="M4 32L40 12l36 20v6H4z" ${C}/><rect x="8" y="38" width="64" height="36.33" ${W}/><rect x="20" y="52" width="14" height="11" ${W}/><rect x="36" y="52" width="14" height="11" ${W}/><rect x="28" y="41" width="14" height="11" ${W}/><rect x="16" y="63" width="38" height="11.33" ${C}/>`,
+ bil:`<rect x="4" y="22" width="46" height="38" ${W}/><path d="M50 32h14l12 14v14H50z" ${C}/><path d="M55 36h8l7 9H55z" fill="#fff"/><rect x="4" y="58" width="72" height="5" ${C}/><circle cx="18" cy="66" r="8.33" ${C}/><circle cx="18" cy="66" r="3" fill="#fff"/><circle cx="62" cy="66" r="8.33" ${C}/><circle cx="62" cy="66" r="3" fill="#fff"/>`,
+ gard:`<path d="M8 74.33V36l14-18h36l14 18v38.33z" ${C}/><rect x="26" y="44" width="28" height="30.33" fill="#fff"/><path d="M26 44l28 30.33M54 44L26 74.33" stroke="currentColor" stroke-width="3"/><rect x="34" y="27" width="12" height="9" fill="#fff"/>`
+};
+/* Personikon: «user» fra Lucide (lucide-static 0.468.0, ISC-lisens), strek 1,6. Likt for alle yrker. */
+const PERSON = `<svg class="p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
+const svg = (b,cl='') => `<svg class="${cl}" viewBox="0 0 80 80" aria-hidden="true">${b}</svg>`;
+const MAP = {
+ '532':['sykehus','vanlig','Sykehjem og hjemmetjeneste'],'222':['sykehus','vanlig','Sykehus og sykehjem'],
+ '911':['kontor','vanlig','Kontorer, skoler, sykehus'],'311':['kontor','vanlig','Kontor og anlegg'],
+ '816':['fabrikk','vanlig','Næringsmiddelindustri'],'962':['lager','vanlig','Avfall, levering, lager'],
+ '432':['lager','vanlig','Lager og terminal'],'711':['bygg','hjelm','Byggeplass'],'713':['bygg','hjelm','Byggeplass'],
+ '941':['restaurant','kokk','Kjøkken'],'512':['restaurant','kokk','Kjøkken'],'513':['restaurant','vanlig','Restaurant og bar'],
+ '522':['butikk','vanlig','Butikk'],'531':['skole','vanlig','Barnehage og skole'],
+ '832':['bil','vanlig','På veien'],'833':['bil','vanlig','På veien'],'611':['gard','vanlig','Gård og gartneri']
+};
+const LG1 = new Set(['UA','UB','UCA','UD']); /* landgruppe 1: EU/EFTA, Storbritannia, USA, Canada, Australia, New Zealand */
+const regFarge = k => LG1.has(k) ? 'var(--lg1)' : 'var(--lg2)';
+const REG = {UA:'Norden',UB:'Vest-Europa',UCA:'Nye EU-land',UCB:'Europa ellers','2':'Afrika','400':'Asia','600sm':'Latin-Amerika',UD:'Nord-Amerika, Oseania'};
+
+const A = D.alle, last = A.serie[A.serie.length-1], first = A.serie[0];
+const andelAlle = last.innv/last.tot;
+const ar = r => r.serie[r.serie.length-1];
+const at = (r,y) => r.serie.find(s=>s.ar===y);
+const maxReg = Math.max(...Object.values(D.yrker).flatMap(r=>r.regioner.map(x=>x.n)));
+const maxTot = Math.max(...D.antall.map(k=>D.yrker[k].tot2025));
+const L0=35000, L1=75000;
+let mode='andel';
+const tt=document.getElementById('tt');
+
+/* Felles geometri: alle celler tegnes i en 60 enheter høy boks, grafikken midt på y=22, tekst på y=54 */
+const YM=22, YT=54;
+function lonnSvg(r){
+  const w=200,x=v=>(v-L0)/(L1-L0)*(w-16)+8;
+  return `<svg viewBox="0 0 ${w} 60"><line x1="8" x2="${w-8}" y1="${YM}" y2="${YM}" stroke="#d9dfe0" stroke-width="2"/>
+   <line x1="${x(A.lonn)}" x2="${x(A.lonn)}" y1="${YM-12}" y2="${YM+12}" stroke="#5b6c70" stroke-width="2"/>
+   <circle cx="${x(r.lonn)}" cy="${YM}" r="8" fill="var(--dot)"/>
+   <text x="${x(r.lonn)}" y="${YT}" font-size="15" text-anchor="middle" fill="#162327">${fmt(r.lonn)}</text></svg>`;
+}
+function stolpe(r){
+  const W=600, s=ar(r);
+  const sx = mode==='andel' ? v=>v*W : v=>v/maxTot*W;
+  const fill = mode==='andel' ? s.innv/s.tot : s.innv, full = mode==='andel' ? 1 : s.tot;
+  const ref = mode==='andel' ? `<line x1="${sx(andelAlle)}" x2="${sx(andelAlle)}" y1="4" y2="${YM+18}" stroke="#5b6c70" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>` : '';
+  return `<svg viewBox="0 0 ${W} 60" preserveAspectRatio="none">
+   <rect x="0" y="${YM-11}" width="${sx(full)}" height="22" fill="var(--rest)"/>
+   <rect x="0" y="${YM-11}" width="${sx(fill)}" height="22" fill="var(--fill)"/>${ref}</svg>`;
+}
+/* Tekst og markører legges i HTML-lag over SVG, så de ikke strekkes */
+function stolpeCelle(r,i){
+  const s=ar(r), rel = d => mode==='andel' ? d.innv/d.tot : d.innv/maxTot, v=rel(s),
+    lab = mode==='andel' ? `${pct(s.innv/s.tot)} % <span class="sek">(${fmt(s.innv)})</span>` : `${fmt(s.innv)} <span class="sek">(${pct(s.innv/s.tot)} %)</span>`;
+  const tri = [[2015,'t15'],[2020,'t20']].map(([y,c])=>`<span class="tri ${c}" style="left:${rel(at(r,y))*100}%">▼</span>`).join('');
+  const ref = (i===0 && mode==='andel') ? `<span class="ref" style="left:calc(${andelAlle*100}% + 4px)">alle yrker ${pct(andelAlle)} %</span>`:'';
+  return `<div class="stolpe${mode==='antall'?' ut':''}" style="position:relative">${stolpe(r)}${tri}<span class="verdi" data-v="${v}" style="left:calc(${v*100}% + 6px)">${lab}</span>${ref}</div>`;
+}
+function regioner(r){
+  const rad=n=>Math.max(3,Math.sqrt(n/maxReg)*18);
+  return `<svg viewBox="0 0 270 60">${r.regioner.slice(0,3).map((g,i)=>{const cx=45+i*90;
+    return `<circle cx="${cx}" cy="${YM}" r="${rad(g.n)}" fill="${regFarge(g.kode)}"/><text x="${cx}" y="${YT}" font-size="14" text-anchor="middle" fill="#162327">${esc(REG[g.kode])}</text>`}).join('')}</svg>`;
+}
+function kjonn(r){
+  const k=r.kvinner/(r.kvinner+r.menn), ka=r.kvinner_alle/(r.kvinner_alle+r.menn_alle), w=180;
+  return `<svg viewBox="0 0 ${w} 60"><rect x="0" y="${YM-9}" width="${k*w}" height="18" fill="var(--k)"/><rect x="${k*w}" y="${YM-9}" width="${(1-k)*w}" height="18" fill="var(--m)"/>
+   <line x1="${ka*w}" x2="${ka*w}" y1="${YM-15}" y2="${YM+15}" stroke="#162327" stroke-width="2"/>
+   <text x="0" y="${YT}" font-size="15" fill="#162327">${pct(k,0)} % kvinner</text></svg>`;
+}
+function detalj(r){
+  const s=r.serie, w=320, h=90, p=26, mx=Math.max(...s.map(d=>d.innv/d.tot))*1.15;
+  const x=i=>p+i*(w-2*p)/(s.length-1), y=v=>h-14-(v/mx)*(h-28);
+  const pts=s.map((d,i)=>`${x(i)},${y(d.innv/d.tot)}`).join(' ');
+  const ptsA=A.serie.map((d,i)=>`${x(i)},${y(d.innv/d.tot)}`).join(' ');
+  const lbl=[0,5,10].map(i=>`<text x="${x(i)}" y="${h}" font-size="10.5" text-anchor="middle" fill="#5b6c70">${s[i].ar}</text><text x="${x(i)}" y="${y(s[i].innv/s[i].tot)-7}" font-size="11" text-anchor="middle" font-weight="600">${pct(s[i].innv/s[i].tot)}</text>`).join('');
+  const s0=s[0], s1=ar(r), reg=r.regioner.map(g=>`${esc(REG[g.kode])} ${fmt(g.n)}`).join(' · ');
+  return `<svg viewBox="0 0 ${w} ${h+4}" style="width:${w}px;max-width:100%;height:auto"><line x1="${p}" x2="${w-p}" y1="${h-14}" y2="${h-14}" stroke="#a9b5b7"/>
+   <polyline points="${ptsA}" fill="none" stroke="#a9b5b7" stroke-width="1.5"/><polyline points="${pts}" fill="none" stroke="#00824d" stroke-width="2.5"/>${lbl}
+   <text x="${w-p+4}" y="${y(andelAlle)+4}" font-size="10.5" fill="#5b6c70">alle</text></svg>
+   <p>Andel innvandrere, prosent, 2015–2025. Grå linje: alle yrker.</p>
+   <p><b>${fmt(s0.innv)}</b> innvandrere i 2015, <b>${fmt(s1.innv)}</b> i 2025, av ${fmt(s1.tot)} sysselsatte i yrket. Kvinner ${fmt(r.kvinner)}, menn ${fmt(r.menn)}; blant alle sysselsatte i yrket er ${pct(r.kvinner_alle/(r.kvinner_alle+r.menn_alle),0)} % kvinner.</p>
+   <p>Alle verdensregioner: ${reg}.</p>
+   <p>Medianlønn ${fmt(r.lonn)} kr per måned, mot ${fmt(A.lonn)} kr for alle yrker (${r.lonn<A.lonn?fmt(A.lonn-r.lonn)+' kr lavere':fmt(r.lonn-A.lonn)+' kr høyere'}).</p>`;
+}
+
+function draw(){
+  const keys=D[mode];
+  document.getElementById('b-andel').setAttribute('aria-pressed',mode==='andel');
+  document.getElementById('b-antall').setAttribute('aria-pressed',mode==='antall');
+  document.getElementById('tittel').textContent = mode==='andel'
+    ? 'I ti yrker er minst én av tre sysselsatte innvandrer – og alle ti er lavere betalt enn snittet'
+    : 'Flest innvandrere jobber i pleie og omsorg, renhold og butikk';
+  document.getElementById('undertittel').textContent = mode==='andel'
+    ? `De ti yrkene med høyest andel innvandrere blant sysselsatte, av ${D.n_kandidater} yrker med minst 5 000 sysselsatte. Prosent, 4. kvartal 2025. Markørene viser 2020 (mørk) og 2015 (lys). Klikk på en rad for utviklingen.`
+    : `De ti yrkene med flest sysselsatte innvandrere. Den grønne stolpen er innvandrere, hele stolpen er alle sysselsatte i yrket. Antall personer, 4. kvartal 2025. Markørene viser 2020 (mørk) og 2015 (lys). Klikk på en rad for utviklingen.`;
+  document.getElementById('hd-stolpe').innerHTML = mode==='andel' ? 'Andel innvandrere blant sysselsatte, prosent. Stolpen: 2025, <span class="t20">▼</span> 2020, <span class="t15">▼</span> 2015' : 'Sysselsatte innvandrere, antall. Stolpen: 2025, <span class="t20">▼</span> 2020, <span class="t15">▼</span> 2015. Lys del: øvrige sysselsatte i yrket';
+  document.getElementById('hd-lonn').innerHTML = `<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--dot)"></span> yrket &nbsp;<span style="display:inline-block;width:1.5px;height:11px;background:#5b6c70;vertical-align:-1px"></span> alle yrker<br>skala 35 000–75 000 kr`;
+  document.getElementById('kpi').innerHTML = `<div><strong>${pct(first.innv/first.tot)} → ${pct(andelAlle)} %</strong>andel innvandrere, alle yrker, 2015–2025</div><div><strong>${fmt(last.innv)}</strong>sysselsatte innvandrere i 2025</div>`;
+  document.getElementById('rader').innerHTML = keys.map((k,i)=>{const r=D.yrker[k], m=MAP[k]||['kontor','vanlig',''];
+    return `<div class="row" tabindex="0" data-k="${esc(k)}" aria-expanded="false">
+     <div class="ic" title="${esc(m[2])}">${svg(ICON[m[0]])}${PERSON}</div>
+     <div class="nm">${esc(r.navn)}<small>${esc(m[2])}</small></div>
+     <div class="cell" data-l="Medianlønn per måned (strek: alle yrker)">${lonnSvg(r)}</div>
+     <div class="cell" data-l="${mode==='andel'?'Andel innvandrere':'Innvandrere av alle sysselsatte'}">${stolpeCelle(r,i)}</div>
+     <div class="cell" data-l="Flest fra">${regioner(r)}</div>
+     <div class="cell" data-l="Kvinner og menn blant innvandrerne">${kjonn(r)}</div>
+     <div class="det">${detalj(r)}</div></div>`}).join('');
+}
+document.getElementById('b-andel').onclick=()=>{mode='andel';draw()};
+const wrap=document.querySelector('.wrap'), bS=document.getElementById('b-skjerm');
+function skaler(){ if(!document.body.classList.contains('skjerm')){wrap.style.transform='';return}
+  const k=Math.min(innerWidth/1920, innerHeight/1080); wrap.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`; }
+function settSkjerm(p){ document.body.classList.toggle('skjerm',p); requestAnimationFrame(plasser); bS.setAttribute('aria-pressed',p); bS.textContent=p?'Vanlig visning':'16:9';
+  if(location.hash!==(p?'#skjerm':'') ) history.replaceState(null,'',p?'#skjerm':location.pathname); skaler(); }
+bS.onclick=()=>{const p=!document.body.classList.contains('skjerm'); settSkjerm(p);
+  if(p && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{});
+  if(!p && document.fullscreenElement) document.exitFullscreen().catch(()=>{}); };
+/* Tall som ville havnet under regionsirklene, legges inne i enden av den grønne stolpen */
+function plasser(){ document.querySelectorAll('.row').forEach(row=>{const v=row.querySelector('.verdi'), reg=row.children[4]; if(!v||!reg)return;
+  v.classList.remove('inne'); v.style.transform='translateY(-50%)';
+  if(innerWidth>900 && v.getBoundingClientRect().right > reg.getBoundingClientRect().left-4){ v.classList.add('inne'); v.style.transform='translate(calc(-100% - 12px),-50%)'; } }); }
+addEventListener('resize',()=>{skaler();plasser()});
+addEventListener('hashchange',()=>settSkjerm(location.hash==='#skjerm'));
+addEventListener('keydown',e=>{ if(e.target.closest&&e.target.closest('.row'))return;
+  if(e.key==='a')document.getElementById('b-andel').click(); if(e.key==='n')document.getElementById('b-antall').click();
+  if(e.key==='Escape'&&document.body.classList.contains('skjerm')&&!document.fullscreenElement) settSkjerm(false); });
+document.getElementById('b-antall').onclick=()=>{mode='antall';draw()};
+const rader=document.getElementById('rader');
+const toggle=e=>{const row=e.target.closest('.row'); if(!row||e.target.closest('.det'))return; row.classList.toggle('open'); row.setAttribute('aria-expanded',row.classList.contains('open'))};
+rader.addEventListener('click',toggle);
+rader.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(e)}});
+rader.addEventListener('mousemove',e=>{const row=e.target.closest('.row'); const cell=e.target.closest('.cell'); if(!row||!cell){tt.style.display='none';return}
+  const r=D.yrker[row.dataset.k], s=ar(r), idx=[...row.children].indexOf(cell); let h='';
+  if(idx===2) h=`<b>${esc(r.navn)}</b><br>Medianlønn ${fmt(r.lonn)} kr<br>Alle yrker ${fmt(A.lonn)} kr`;
+  if(idx===3) h=`<b>${esc(r.navn)}</b><br>${[2015,2020,2025].map(y=>{const d=at(r,y);return `${y}: ${pct(d.innv/d.tot)} % (${fmt(d.innv)} av ${fmt(d.tot)})`}).join('<br>')}`;
+  if(idx===4) h=`<b>Flest fra</b><br>${r.regioner.slice(0,3).map(g=>`${esc(REG[g.kode])}: ${fmt(g.n)}`).join('<br>')}`;
+  if(idx===5) h=`<b>Innvandrere i yrket</b><br>Kvinner ${fmt(r.kvinner)}, menn ${fmt(r.menn)}<br>Strek: kvinneandel blant alle sysselsatte i yrket, ${pct(r.kvinner_alle/(r.kvinner_alle+r.menn_alle),0)} %`;
+  if(!h){tt.style.display='none';return}
+  tt.innerHTML=h; tt.style.display='block'; tt.style.left=Math.min(e.clientX+14,innerWidth-270)+'px'; tt.style.top=(e.clientY+14)+'px'});
+rader.addEventListener('mouseleave',()=>tt.style.display='none');
+document.getElementById('foot').innerHTML=`
+ <p><b>Innvandrere</b> er født i utlandet av to utenlandskfødte foreldre. Norskfødte med innvandrerforeldre er ikke skilt ut etter yrke i Statistikkbanken og er derfor ikke med. Sysselsatte 15–74 år, 4. kvartal. Yrker på 3-siffernivå i STYRK-08, bare yrker med minst 5 000 sysselsatte i 2025.</p>
+ <p><b>Lønn:</b> median månedslønn 2025, alle sektorer, begge kjønn, omregnet til heltid. <b>Verdensregion:</b> de tre største av åtte regioner, sirkelareal etter antall. «Vest-Europa» er EU/EFTA-land fram til 2004 utenom Norden, «Europa ellers» er Europa utenfor EU/EFTA og Storbritannia. Fargen følger SSBs todelte landgruppe.</p>
+ <p>Ikonene for arbeidssted er egne utkast i SSB-ikonstil, ikke godkjent av profil. Personikonet er fra Lucide (ISC-lisens).</p>
+ <p>Kilde: SSB, tabell 12554 (sist oppdatert 05.03.2026) og 11418 (sist oppdatert 28.08.2026). Tastatur: a = andel, n = antall.</p>`;
+document.getElementById('hentet').textContent=D.hentet.split('-').reverse().join('.');
+draw();
+if(location.hash==='#skjerm') settSkjerm(true);
+plasser();
+}
+</script>
+</body>
+</html>
