@@ -17,6 +17,7 @@ Hver prototype tar én mye brukt statistikk og viser det viktigste på en pedago
 | [Navn](navn/) | `navn` | Til faglig kontroll | 23.10.2026 |
 | [Innvandrere og norskfødte med innvandrerforeldre](innvbef/) | `innvbef` | Under arbeid, ikke faglig kontrollert | 26.10.2026 |
 | [Innvandrere og norskfødte med innvandrerforeldre i kommunene (med kart)](innvbef-omrade/) | `innvbef-omrade` | Under arbeid, første tilbakemelding fra fag innarbeidet (0.3). Variant av `innvbef` med kommune og fylke som hovedvalg | 23.11.2026 |
+| [Innvandrere i utvalgte yrker](innvregsys/) | `innvregsys` | Under arbeid, innsiktsnotat skrevet, ikke faglig kontrollert. Enkel prototype med 16:9-visning | 14.12.2026 |
 | [Antall arbeidsforhold og lønn](arblonn/) | `arblonn` | Til faglig kontroll | 02.11.2026 |
 | [Pasienter i spesialisthelsetjenesten](pasient/) | `pasient` | Under arbeid, ikke faglig kontrollert | 02.11.2026 |
 | [Arealprofiler](arealprofiler/) | `arealprofiler` | Under arbeid, ikke faglig kontrollert. Alternativ til Tableau-appen | 06.11.2026 |
@@ -27,7 +28,6 @@ Hver prototype tar én mye brukt statistikk og viser det viktigste på en pedago
 | [Overnattinger](overnatting/) | `overnatting` | Til faglig kontroll. Reiselivsregion som hovedvalg, med kart | 24.11.2026 |
 | [Sykefravær](sykefratot/) | `sykefratot` | Til faglig kontroll. Kjønnsvelger, SSB og Nav, yrke og kommune | 26.11.2026 |
 | [Naturregnskap](naturregnskap/) | `naturregnskap` | Under arbeid, ikke faglig kontrollert. Ekte tall fra 25.11.2026, naturtype som hovedvalg | 27.11.2026 |
-| [Innvandrere i utvalgte yrker](innvregsys/) | `innvregsys` | Under arbeid, ikke faglig kontrollert. Enkel prototype med 16:9-visning | 14.12.2026 |
 
 ## Arbeidsprosess
 
