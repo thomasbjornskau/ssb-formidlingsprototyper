@@ -1,4 +1,4 @@
-Steg 1 i formidlingsprototype for innvregsys · versjon 1.0 · 14.12.2026 · Status: utkast
+Steg 1 i formidlingsprototype for innvregsys · versjon 1.0 · 14.12.2026 · Status: godkjent av Thomas
 
 # Innsiktsnotat: Innvandrere i utvalgte yrker (innvregsys)
 
