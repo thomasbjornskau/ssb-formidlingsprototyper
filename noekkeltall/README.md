@@ -30,3 +30,6 @@ Tre faner: **Årbok** (alle variabler), **Dagbok** (variabler med nylig oppdater
 ## Dokumenter
 
 - [docs/03-kildekart.md](docs/03-kildekart.md): tabeller, definisjonsvalg, kontroller og 26 hull og hindre
+
+## Lenkesjekk
+`python3 -I scripts/sjekk_lenker.py` på en maskin med nettilgang sjekker alle lenkene i `data/innhold.json` og skriver `data/lenkesjekk.json`. Den er ikke kjørt ennå, fordi byggesandkassen ikke når ssb.no.

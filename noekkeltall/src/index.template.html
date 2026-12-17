@@ -72,7 +72,6 @@ h1{font-weight:400;font-size:clamp(26px,4.2vw,40px);margin:0 0 16px;letter-spaci
 .vl b{display:block;font-size:21px;font-weight:700;line-height:1.1;white-space:nowrap}
 .ch{text-align:right}
 .ch b{display:block;font-weight:600;font-size:15px;white-space:nowrap}
-.neg b{color:var(--red)}
 .c-sp svg{display:block}
 .nav,.star{background:none;border:0;cursor:pointer;color:#8a8a80;font-size:20px;line-height:1;padding:8px 4px;border-radius:2px}
 .star{font-size:17px}
@@ -235,8 +234,8 @@ function row(x,ctx){
   <button class="star${on?' on':''}" data-act="star" aria-pressed="${on}" aria-label="Følg ${x.name}" title="Følg i Min bok">${on?'★':'☆'}</button>
   <button class="nmbtn" data-act="hub"><b>${x.name}${tag}</b><span class="sub">${x.desc}</span></button>
   <div class="vl"><b>${fv(x)}</b><span class="sub">${x.unit} · ${perOf(x)}</span></div>
-  <div class="ch c-ch1${x.c1<0?' neg':''}"><b>${fmtC(x.c1,x.cu)}</b><span class="sub">siden ${refOf(x.c1ref)}</span></div>
-  <div class="ch c-ch2${x.c2<0?' neg':''}"><b>${fmtC(x.c2,x.cu)}</b><span class="sub">${x.c2==null?'ingen femårsmåling':'siden '+refOf(x.c2ref)}</span></div>
+  <div class="ch c-ch1"><b>${fmtC(x.c1,x.cu)}</b><span class="sub">siden ${refOf(x.c1ref)}</span></div>
+  <div class="ch c-ch2"><b>${fmtC(x.c2,x.cu)}</b><span class="sub">${x.c2==null?'ingen femårsmåling':'siden '+refOf(x.c2ref)}</span></div>
   <div class="c-sp">${spark(x)}</div>
   <button class="nav" data-act="dash" aria-label="Vis ${x.name} i dashbord" title="Dashbord">→</button>
 </div>`;
@@ -286,7 +285,7 @@ function hubView(x){
   <button class="door u" data-go="innhold"><span class="dir">↑ Innhold</span><span class="sub">${contentOf(x).length} lenker til SSB.no</span></button>
   <button class="door l" data-go="nett"><span class="dir">← Nettverk</span><span class="sub">${relOf(x).length} relaterte variabler</span></button>
   <div class="core"><span class="sub">Nå</span><span class="big">${fv(x)}</span><span class="sub">${x.unit} · ${perOf(x)}</span>
-    <div class="chs"><div class="ch${x.c1<0?' neg':''}"><b>${fmtC(x.c1,x.cu)}</b><span class="sub">siden ${refOf(x.c1ref)}</span></div><div class="ch${x.c2<0?' neg':''}"><b>${fmtC(x.c2,x.cu)}</b><span class="sub">${x.c2==null?'ingen femårsmåling':'siden '+refOf(x.c2ref)}</span></div></div>
+    <div class="chs"><div class="ch"><b>${fmtC(x.c1,x.cu)}</b><span class="sub">siden ${refOf(x.c1ref)}</span></div><div class="ch"><b>${fmtC(x.c2,x.cu)}</b><span class="sub">${x.c2==null?'ingen femårsmåling':'siden '+refOf(x.c2ref)}</span></div></div>
     ${spark(x,200,40)}</div>
   <button class="door r" data-go="dash"><span class="dir">Dashbord →</span><span class="sub">Utvikling over tid og de viktigste visningene</span></button>
   <button class="door d" data-go="meta"><span class="dir">↓ Metadata</span><span class="sub">Definisjon, kilde og kvalitet</span></button>
