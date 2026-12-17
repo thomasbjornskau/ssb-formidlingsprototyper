@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nøkkeltall for Norge (prototype)</title>
+<meta name="description" content="Prototype: en nøkkeltallstabell i Tufte-stil som kan åpne et statistikknettsted. 33 variabler for allmennheten med ekte tall fra Statistikkbanken, endring og utvikling. Hver variabel åpner mot nettverk, dashbord, metadata og innhold.">
+<style>
+/* Layout: én smal spalte, tabell med rader som grid. Tufte: papirhvit, svart/grå skrift, én mørk rød, ingen rammer rundt tall. */
+:root{
+  --paper:#fffff8; --ink:#111110; --grey:#66665e; --faint:#b9b9ae; --rule:#dcdcd0; --red:#a00000;
+  --zebra:rgba(60,60,30,.035);
+  --font:"Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.3 var(--font);font-variant-numeric:tabular-nums lining-nums;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+</style>
+</head>
+<body>
+<main class="page">
+
+<style>
+.page{max-width:1120px;margin:0 auto;padding:26px 20px 90px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+h1{font-weight:400;font-size:clamp(26px,4.2vw,40px);margin:0 0 16px;letter-spacing:-.005em;line-height:1.15}
+.selwrap{position:relative;display:inline-block}
+.selwrap::after{content:"▾";position:absolute;right:2px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--grey);font-size:.7em}
+#aud{appearance:none;-webkit-appearance:none;font:inherit;color:inherit;background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:0 26px 1px 2px;cursor:pointer;font-style:italic}
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--rule)}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:6px 2px 9px;font-size:19px;color:var(--grey);cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.tabs sup{font-size:12px;font-weight:400;margin-left:2px}
+.meta{display:flex;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;color:var(--grey);font-size:13px;margin:9px 0 0}
+</style>
+<header>
+  <div class="top">
+    <h1>Statistikk for <span class="selwrap"><select id="aud" aria-label="Målgruppe">
+      <option value="1">allmennheten</option>
+      <option value="2" disabled>viderekomne</option>
+      <option value="3" disabled>eksperter</option>
+    </select></span></h1>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Visning">
+    <button role="tab" id="t-dag" data-tab="dag" aria-selected="false">Dagbok</button>
+    <button role="tab" id="t-ar" data-tab="ar" aria-selected="true">Årbok</button>
+    <button role="tab" id="t-min" data-tab="min" aria-selected="false">Min bok<sup id="mincount"></sup></button>
+  </div>
+  <p class="meta"><span id="count"></span><span><b>Prototype, ikke en offisiell SSB-publisering.</b> Tall fra Statistikkbanken, hentet <span id="hentet"></span>.</span></p>
+</header>
+
+<style>
+.emne{margin-top:36px}
+.emne>h2{font-size:25px;font-weight:600;margin:0 0 6px;display:flex;align-items:baseline;gap:14px}
+.emne>h2 small{font-size:13px;font-weight:400;color:var(--grey)}
+.area{font-variant:small-caps;letter-spacing:.08em;color:var(--grey);font-size:15px;margin:18px 0 2px;padding:0 4px 3px;border-bottom:1px solid var(--rule)}
+.dato{margin-top:26px}
+.row,.colhead{display:grid;grid-template-columns:30px 24px minmax(0,2.3fr) minmax(0,1.05fr) 88px 88px 128px 30px;column-gap:12px;align-items:center;padding:0 4px}
+.row{min-height:60px;padding-top:8px;padding-bottom:8px}
+.grp>.row:nth-child(odd){background:var(--zebra)}
+.colhead{font-size:12px;color:var(--grey);letter-spacing:.04em;padding-bottom:2px}
+.colhead .r{text-align:right}
+.nmbtn{background:none;border:0;padding:0;text-align:left;cursor:pointer;display:block;min-width:0}
+.nmbtn b{display:block;font-weight:600;font-size:16px}
+.sub{display:block;font-size:13px;color:var(--grey);line-height:1.25}
+.tag{font-weight:400;color:var(--grey);font-size:13px}
+.vl{text-align:right}
+.vl b{display:block;font-size:21px;font-weight:700;line-height:1.1;white-space:nowrap}
+.ch{text-align:right}
+.ch b{display:block;font-weight:600;font-size:15px;white-space:nowrap}
+.c-sp svg{display:block}
+.nav,.star{background:none;border:0;cursor:pointer;color:#8a8a80;font-size:20px;line-height:1;padding:8px 4px;border-radius:2px}
+.star{font-size:17px}
+.nav:hover,.star:hover,.star.on{color:var(--ink)}
+.rng{display:flex;gap:18px;margin:22px 4px 0}.rb{background:none;border:0;border-bottom:1.5px solid transparent;padding:2px 0;color:var(--grey);cursor:pointer;font-size:14px}.rb:hover{color:var(--ink)}.rb[aria-pressed="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.tom{color:var(--grey);margin:34px 4px;max-width:46ch}
+@media (max-width:900px){
+  .row,.colhead{grid-template-columns:26px 22px minmax(0,1fr) 92px 78px 104px 26px}
+  .c-ch2{display:none}
+}
+@media (max-width:600px){
+  .row,.colhead{grid-template-columns:24px 20px minmax(0,1fr) 86px 70px 24px;column-gap:8px}
+  .c-sp{display:none}
+  .vl b{font-size:18px}
+}
+</style>
+<section id="view" aria-live="polite"></section>
+
+<footer>
+<style>
+footer{margin-top:60px;color:var(--grey);font-size:13px;max-width:70ch}
+</style>
+<p>Prototypen viser 33 variabler for allmennheten, fordelt på 16 statistikkområder og tre emner. Samfunn er ikke tatt med. Endringene er regnet fra seriene i siden, fra uavrundede tall. Tall med ulik frekvens og ulik siste periode står side om side, så hver rad viser hvilken periode den gjelder. Pil mot venstre åpner nettverk, pil mot høyre åpner dashbord. Trykk på en variabel for å se alle fire retninger. Innholdsvisningen (↑) lenker til SSBs egne sider, samlet for hånd.</p>
+</footer>
+</main>
+
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovname">
+<style>
+.ov{position:fixed;inset:0;background:var(--paper);overflow:auto;z-index:10}
+.ov[hidden]{display:none}
+.ovin{max-width:1000px;margin:0 auto;padding:20px 20px 70px}
+.ovbar{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.back{background:none;border:0;cursor:pointer;color:var(--grey);font-size:14px;padding:4px 0}
+.back:hover{color:var(--ink)}
+.ovhead{margin-top:10px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+.ovhead .ar{font-variant:small-caps;letter-spacing:.08em;color:var(--grey);font-size:15px}
+.ovhead h2{margin:2px 0 2px;font-size:clamp(26px,4vw,36px);font-weight:600;line-height:1.1}
+.ovhead p{margin:0;color:var(--grey)}
+.compass{display:grid;grid-template-columns:repeat(3,auto);gap:0 6px;align-items:center;justify-items:center;font-size:14px}
+.compass button{background:none;border:0;border-bottom:1.5px solid transparent;cursor:pointer;color:var(--grey);padding:3px 6px;white-space:nowrap}
+.compass button:hover{color:var(--ink)}
+.compass button[aria-current="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.compass .u{grid-column:2;grid-row:1}.compass .l{grid-column:1;grid-row:2}.compass .c{grid-column:2;grid-row:2}.compass .r{grid-column:3;grid-row:2}.compass .d{grid-column:2;grid-row:3}
+.vbody{margin-top:26px}
+@keyframes inL{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+@keyframes inR{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+@keyframes inU{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
+@keyframes inD{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes inF{from{opacity:0}to{opacity:1}}
+.vbody.in-nett{animation:inL .5s ease-out}.vbody.in-dash{animation:inR .5s ease-out}.vbody.in-innhold{animation:inU .5s ease-out}.vbody.in-meta{animation:inD .5s ease-out}.vbody.in-hub{animation:inF .4s ease-out}
+.note{color:var(--grey);font-size:13px;margin:10px 0 0;max-width:70ch}
+.vbody h3{font-size:15px;font-weight:600;margin:0 0 6px}
+/* hub */
+.hub{display:grid;grid-template-columns:1fr 1.5fr 1fr;grid-template-areas:". u ." "l c r" ". d .";gap:14px;align-items:stretch}
+.door{background:none;border:1px solid var(--rule);border-radius:2px;padding:14px 16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.door:hover{border-color:var(--ink)}
+.door .dir{font-weight:600;font-size:17px}
+.door.u{grid-area:u}.door.l{grid-area:l}.door.r{grid-area:r;text-align:right}.door.d{grid-area:d}
+.core{grid-area:c;padding:10px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.core .big{font-size:clamp(34px,6vw,54px);font-weight:700;line-height:1}
+.core .chs{display:flex;gap:26px;margin-top:6px}
+.core .ch{text-align:center}
+.core .sub{max-width:34ch}
+.core svg{margin-top:8px}
+/* nett */
+.netwrap svg{width:100%;height:auto;display:block;overflow:visible}
+.node{cursor:pointer}
+.node:hover circle{fill:var(--ink)}
+.halo{paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+/* dash */
+.dashwrap svg{width:100%;height:auto;display:block;touch-action:pan-y}
+/* meta */
+.dl{display:grid;grid-template-columns:minmax(120px,210px) 1fr;gap:0 24px;max-width:760px}
+.dl dt{padding:9px 0;border-top:1px solid var(--rule);color:var(--grey);font-size:14px}
+.dl dd{margin:0;padding:9px 0;border-top:1px solid var(--rule)}
+.dl .ph{color:var(--grey);font-style:italic}
+.dl a{color:inherit}
+.tv{margin-top:18px;max-width:420px}.tv summary{cursor:pointer;color:var(--grey);font-size:14px}.tv table{border-collapse:collapse;width:100%;margin-top:8px;font-size:14px}.tv th,.tv td{padding:3px 6px;border-top:1px solid var(--rule);text-align:left}.tv th{color:var(--grey);font-weight:400}.tv .r{text-align:right}
+/* innhold */
+.cl{list-style:none;margin:0;padding:0;max-width:760px}
+.cl li{display:grid;grid-template-columns:120px 1fr;gap:6px 20px;padding:12px 0;border-top:1px solid var(--rule)}
+.cl .ty{font-variant:small-caps;letter-spacing:.08em;color:var(--grey);font-size:15px}
+.cl b{display:block;font-weight:600;font-size:17px}
+.cl a{color:inherit;text-decoration:none}
+.cl a:hover b,.cl a:focus-visible b{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}
+@media (max-width:700px){
+  .hub{grid-template-columns:1fr;grid-template-areas:"c" "u" "l" "r" "d"}
+  .door.r{text-align:left}
+  .cl li{grid-template-columns:1fr}
+  .dl{grid-template-columns:1fr}.dl dt{border-bottom:0;padding-bottom:0}.dl dd{border-top:0;padding-top:2px}
+}
+</style>
+<div class="ovin">
+  <div class="ovbar">
+    <button class="back" id="back">← Tilbake til tabellen (Esc)</button>
+    <nav class="compass" aria-label="Retninger">
+      <button class="u" data-go="innhold">↑ Innhold</button>
+      <button class="l" data-go="nett">← Nettverk</button>
+      <button class="c" data-go="hub">Oversikt</button>
+      <button class="r" data-go="dash">Dashbord →</button>
+      <button class="d" data-go="meta">↓ Metadata</button>
+    </nav>
+  </div>
+  <div class="ovhead">
+    <div><div class="ar" id="ovarea"></div><h2 id="ovname"></h2><p id="ovdesc"></p></div>
+  </div>
+  <div id="ovbody"></div>
+</div>
+</div>
+
+<script>
+/* ---------- Data: bakt inn av scripts/lag_data.py fra data/serier.json ---------- */
+const DATA={"hentet":"2026-12-17","variabler":[{"id":"folkemengde","emne":"Person","area":"Befolkning","name":"Folkemengde","desc":"Innbyggere i Norge 1. januar","unit":"personer","serunit":"personer","div":1,"dec":0,"val":5627400.0,"siste":"2026","sort":2027.0,"per":"1. januar {y}","c1":0.6,"c1ref":"2025","c2":4.4,"c2ref":"2021","cu":"%","noter":"Tallet gjelder 1. januar, ikke årsskiftet til neste år.","rel":["fruktbarhet","nettoinnv","innvandrere","igangsatte","sysselsatte"],"tabell":"05277","hentet":"2026-12-17","utregning":"ingen; region, alder og kjønn elimineres til totalt","frekvens":"årlig (1.1.)","ujevn":false,"oppdatert":"2026-08-31","innhold":[{"type":"Statistikk","tittel":"Befolkning","url":"https://www.ssb.no/befolkning/folketall/statistikk/befolkning"}],"ser":{"lab":["2016","2017","2018","2019","2020","2021","2022","2023","2024","2025","2026"],"t":[2016.0,2017.0,2018.0,2019.0,2020.0,2021.0,2022.0,2023.0,2024.0,2025.0,2026.0],"v":[5214001.0,5258328.0,5295637.0,5328240.0,5367601.0,5391386.0,5425297.0,5488984.0,5550204.0,5594340.0,5627400.0]}},{"id":"fruktbarhet","emne":"Person","area":"Befolkning","name":"Samlet fruktbarhetstall","desc":"Gjennomsnittlig antall barn per kvinne, gitt dagens fruktbarhet","unit":"barn per kvinne","serunit":"barn per kvinne","div":1,"dec":2,"val":1.48,"siste":"2025","sort":2026.0,"per":"{y}","c1":2.8,"c1ref":"2024","c2":0.0,"c2ref":"2020","cu":"%","noter":"Tallet sier hvor mange barn en kvinne ville fått hvis fruktbarheten i året gjaldt hele livet. Omkring 2,1 regnes som nivået der hver generasjon erstatter seg selv.","rel":["folkemengde","nettoinnv","igangsatte"],"tabell":"04232","hentet":"2026-12-17","utregning":"ingen","frekvens":"årlig","ujevn":false,"oppdatert":"2026-03-12","innhold":[{"type":"Statistikk","tittel":"Fødte","url":"https://www.ssb.no/befolkning/fodte-og-dode/statistikk/fodte"},{"type":"Artikkel","tittel":"Fruktbarheten fortsetter å øke","url":"https://www.ssb.no/befolkning/fodte-og-dode/statistikk/fodte/artikler/fruktbarheten-fortsetter-a-oke","dato":"12. mars 2026"},{"type":"Artikler","tittel":"Alle artikler om fødte","url":"https://www.ssb.no/befolkning/fodte-og-dode/statistikk/fodte/artikler"}],"ser":{"lab":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"t":[2015.0,2016.0,2017.0,2018.0,2019.0,2020.0,2021.0,2022.0,2023.0,2024.0,2025.0],"v":[1.73,1.71,1.62,1.56,1.53,1.48,1.55,1.41,1.4,1.44,1.48]}},{"id":"innvandrere","emne":"Person","area":"Innvandring","name":"Innvandrere","desc":"Andel av befolkningen som selv har innvandret","unit":"prosent","serunit":"prosent","div":1,"dec":1,"val":17.54,"siste":"2026","sort":2027.0,"per":"{y}","c1":0.3,"c1ref":"2025","c2":2.7,"c2ref":"2021","cu":"pp","noter":"Innvandrere er personer som selv har innvandret. Norskfødte barn av innvandrere er ikke regnet med.","rel":["nettoinnv","folkemengde","sysselsatte"],"tabell":"09817","hentet":"2026-12-17","utregning":"endring i prosentpoeng","frekvens":"årlig","ujevn":false,"oppdatert":"2026-03-05","innhold":[{"type":"Artikkel","tittel":"Nær en kvart million norskfødte med innvandrerforeldre","url":"https://www.ssb.no/befolkning/innvandrere/artikler/naer-en-kvart-million-norskfodte-med-innvandrerforeldre"},{"type":"Artikler","tittel":"Alle artikler om innvandrere og norskfødte med innvandrerforeldre","url":"https://www.ssb.no/befolkning/innvandrere/statistikk/innvandrere-og-norskfodte-med-innvandrerforeldre/artikler"}],"ser":{"lab":["2016","2017","2018","2019","2020","2021","2022","2023","2024","2025","2026"],"t":[2016.0,2017.0,2018.0,2019.0,2020.0,2021.0,2022.0,2023.0,2024.0,2025.0,2026.0],"v":[13.4,13.79,14.1,14.36,14.73,14.84,15.1,15.98,16.78,17.25,17.54]}},{"id":"nettoinnv","emne":"Person","area":"Innvandring","name":"Netto innvandring","desc":"Innvandring minus utvandring i løpet av året","unit":"personer","serunit":"personer","div":1,"dec":0,"val":22324.0,"siste":"2025","sort":2026.0,"per":"{y}","c1":-34.6,"c1ref":"2024","c2":97.0,"c2ref":"2020","cu":"%","noter":"Tallet svinger mye fra år til år, så prosentendringene blir store.","rel":["folkemengde","innvandrere","ledighet","igangsatte"],"tabell":"05394","hentet":"2026-12-17","utregning":"ingen; bruk kolonnen Netto","frekvens":"årlig (kvartalsvis i 11327)","ujevn":false,"oppdatert":"2026-03-13","innhold":[{"type":"Emneside","tittel":"Innvandring og innvandrere: befolkning","url":"https://www.ssb.no/innvandring-og-innvandrere/befolkning"}],"ser":{"lab":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"t":[2015.0,2016.0,2017.0,2018.0,2019.0,2020.0,2021.0,2022.0,2023.0,2024.0,2025.0],"v":[29802.0,26076.0,21349.0,18103.0,25327.0,11331.0,19650.0,57939.0,52578.0,34109.0,22324.0]}},{"id":"vgs","emne":"Person","area":"Utdanning","name":"Fullført videregående","desc":"Andel i et kull som har fullført videregående opplæring","unit":"prosent","serunit":"prosent","div":1,"dec":1,"val":81.83,"siste":"2019-2025","sort":2025.0,"per":"kull {y}","c1":-0.2,"c1ref":"2018-2024","c2":2.2,"c2ref":"2014-2020","cu":"pp","noter":"Tallet gjelder et kull (for eksempel 2019–2025), ikke et kalenderår. Prototypen har ennå ikke fått bekreftet nøyaktig hvordan kullene er avgrenset.","rel":["hoyere","ledighet","lonn"],"tabell":"14871","hentet":"2026-12-17","utregning":"andel fullført = (1a + 2a) / I alt (5); endring i prosentpoeng mellom kohorter; siste 5 år = kohorten 2014-2020","frekvens":"årlig (kohorter)","ujevn":false,"oppdatert":"2026-07-20","innhold":[{"type":"Statistikkbank","tittel":"Videregående: gjennomføring, tabelloversikt","url":"https://www.ssb.no/statbank/list/vgogjen"}],"ser":{"lab":["2014-2020","2015-2021","2016-2022","2017-2023","2018-2024","2019-2025"],"t":[2020.0,2021.0,2022.0,2023.0,2024.0,2025.0],"v":[79.64,80.44,81.12,82.36,82.07,81.83]}},{"id":"hoyere","emne":"Person","area":"Utdanning","name":"Høyere utdanning","desc":"Andel 25–66 år med utdanning på universitets- eller høgskolenivå","unit":"prosent","serunit":"prosent","div":1,"dec":1,"val":46.45,"siste":"2025","sort":2026.0,"per":"{y}","c1":0.7,"c1ref":"2024","c2":3.9,"c2ref":"2020","cu":"pp","noter":"Utdanningsnivå 6–8 (bachelor, master og doktorgrad), regnet ut her for alder 25–66. SSBs faktaside om utdanning oppgir 38,3 prosent for alle 16 år og eldre, som er et annet mål.","rel":["vgs","lonn","medianinntekt","sysselsatte"],"tabell":"09599","hentet":"2026-12-17","utregning":"andel 25–66 år = (nivå 6 + nivå 7-8) / alle, summert over aldersgruppene 25-29 til 60-66; endring i prosentpoeng","frekvens":"årlig","ujevn":false,"oppdatert":"2026-07-01","innhold":[{"type":"Statistikk","tittel":"Befolkningens utdanningsnivå","url":"https://www.ssb.no/utdanning/utdanningsniva"},{"type":"Artikler","tittel":"Alle artikler om befolkningens utdanningsnivå","url":"https://www.ssb.no/utdanning/utdanningsniva/statistikk/befolkningens-utdanningsniva/artikler"},{"type":"Faktaside","tittel":"Fakta om utdanning","url":"https://www.ssb.no/utdanning/faktaside/utdanning"}],"ser":{"lab":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"t":[2015.0,2016.0,2017.0,2018.0,2019.0,2020.0,2021.0,2022.0,2023.0,2024.0,2025.0],"v":[39.39,40.12,40.75,41.41,41.96,42.6,43.36,44.29,45.03,45.79,46.45]}},{"id":"sysselsatte","emne":"Person","area":"Arbeid og lønn","name":"Sysselsatte","desc":"Personer 15–74 år i arbeid, sesongjustert","unit":"tusen personer","serunit":"tusen personer","div":1,"dec":0,"val":2913.0,"siste":"2026M10","sort":2026.8333333333333,"per":"{m}","c1":-0.1,"c1ref":"2025M10","c2":3.4,"c2ref":"2021M10","cu":"%","noter":"Tallet kommer fra arbeidskraftundersøkelsen (AKU), en utvalgsundersøkelse med usikkerhet. Nasjonalregnskapet gir et høyere tall (3 069 000 i 3. kvartal 2026) fordi det bruker en annen definisjon og teller flere.","rel":["ledighet","lonn","indsyssel","folkemengde","innvandrere"],"tabell":"13760","hentet":"2026-12-17","utregning":"ingen","frekvens":"månedlig","ujevn":true,"oppdatert":"2026-11-25","innhold":[{"type":"Artikkel","tittel":"Fortsatt høy og stabil sysselsetting","url":"https://www.ssb.no/arbeid-og-lonn/sysselsetting/statistikk/arbeidskraftundersokelsen/artikler/fortsatt-hoy-og-stabil-sysselsetting"},{"type":"Artikler","tittel":"Alle artikler om arbeidskraftundersøkelsen","url":"https://www.ssb.no/arbeid-og-lonn/sysselsetting/statistikk/arbeidskraftundersokelsen/artikler"}],"ser":{"lab":["2016M10","2017M10","2018M10","2019M10","2020M10","2021M10","2022M10","2023M10","2024M10","2025M10","2025M12","2026M01","2026M02","2026M03","2026M04","2026M05","2026M06","2026M07","2026M08","2026M09","2026M10"],"t":[2016.75,2017.75,2018.75,2019.75,2020.75,2021.75,2022.75,2023.75,2024.75,2025.75,2025.9166666666667,2026.0,2026.0833333333333,2026.1666666666667,2026.25,2026.3333333333333,2026.4166666666667,2026.5,2026.5833333333333,2026.6666666666667,2026.75],"v":[2676.0,2684.0,2728.0,2750.0,2737.0,2818.0,2843.0,2871.0,2905.0,2917.0,2910.0,2900.0,2930.0,2917.0,2937.0,2912.0,2916.0,2942.0,2922.0,2929.0,2913.0]}},{"id":"ledighet","emne":"Person","area":"Arbeid og lønn","name":"Arbeidsledighet","desc":"Andel av arbeidsstyrken 15–74 år som er arbeidsledige, trend","unit":"prosent","serunit":"prosent","div":1,"dec":1,"val":4.7,"siste":"2026M10","sort":2026.8333333333333,"per":"{m}","c1":0.1,"c1ref":"2025M10","c2":0.9,"c2ref":"2021M10","cu":"pp","noter":"Tall fra arbeidskraftundersøkelsen, trend (slik SSB melder det). Det sesongjusterte månedstallet svinger mer, fra 4,1 i juli til 5,0 i september 2026. Små endringer kan være tilfeldig utvalgsvariasjon.","rel":["sysselsatte","lonn","nettoinnv","detaljhandel","boliglan"],"tabell":"13760","hentet":"2026-12-17","utregning":"ingen; trend (T)","frekvens":"månedlig","ujevn":true,"oppdatert":"2026-11-25","innhold":[{"type":"Artikkel","tittel":"Arbeidsledigheten på 4,7 prosent","url":"https://www.ssb.no/arbeid-og-lonn/sysselsetting/statistikk/arbeidskraftundersokelsen/artikler/arbeidsledigheten-pa-4-7-prosent"},{"type":"Artikler","tittel":"Alle artikler om arbeidskraftundersøkelsen","url":"https://www.ssb.no/arbeid-og-lonn/sysselsetting/statistikk/arbeidskraftundersokelsen/artikler"}],"ser":{"lab":["2016M10","2017M10","2018M10","2019M10","2020M10","2021M10","2022M10","2023M10","2024M10","2025M10","2025M12","2026M01","2026M02","2026M03","2026M04","2026M05","2026M06","2026M07","2026M08","2026M09","2026M10"],"t":[2016.75,2017.75,2018.75,2019.75,2020.75,2021.75,2022.75,2023.75,2024.75,2025.75,2025.9166666666667,2026.0,2026.0833333333333,2026.1666666666667,2026.25,2026.3333333333333,2026.4166666666667,2026.5,2026.5833333333333,2026.6666666666667,2026.75],"v":[4.7,4.1,3.9,4.1,5.3,3.8,3.4,3.7,4.0,4.6,4.6,4.6,4.7,4.7,4.7,4.6,4.6,4.6,4.6,4.6,4.7]}},{"id":"lonn","emne":"Person","area":"Arbeid og lønn","name":"Månedslønn","desc":"Gjennomsnittlig månedslønn, alle sektorer og næringer","unit":"kroner per måned","serunit":"kroner per måned","div":1,"dec":0,"val":62070.0,"siste":"2025","sort":2026.0,"per":"{y}","c1":4.5,"c1ref":"2024","c2":27.3,"c2ref":"2020","cu":"%","noter":"Gjennomsnitt, begge kjønn. Medianlønna er lavere: 55 800 kroner i 2025.","rel":["kpi","ledighet","medianinntekt","hoyere","bnp"],"tabell":"12524","hentet":"2026-12-17","utregning":"ingen","frekvens":"årlig","ujevn":false,"oppdatert":"2026-02-05","innhold":[{"type":"Statistikk","tittel":"Lønn","url":"https://www.ssb.no/arbeid-og-lonn/lonn-og-arbeidskraftkostnader/statistikk/lonn"}],"ser":{"lab":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"t":[2015.0,2016.0,2017.0,2018.0,2019.0,2020.0,2021.0,2022.0,2023.0,2024.0,2025.0],"v":[42580.0,43640.0,44660.0,46010.0,47720.0,48750.0,50790.0,53150.0,56360.0,59370.0,62070.0]}},{"id":"godhelse","emne":"Person","area":"Helse og omsorg","name":"Selvopplevd god helse","desc":"Andel 16–79 år som oppgir svært god eller god helse","unit":"prosent","serunit":"prosent","div":1,"dec":0,"val":76.0,"siste":"2025","sort":2026.0,"per":"{y}","c1":-3.0,"c1ref":"2019","c2":null,"c2ref":null,"cu":"pp","noter":"Fra levekårsundersøkelsen, som ikke gjøres hvert år: tallene gjelder 1998, 2002, 2005, 2008, 2012, 2015, 2019 og 2025. Derfor sammenlignes 2025 med 2019, og det finnes ingen femårsendring.","rel":["roking","lavinntekt","medianinntekt"],"tabell":"11190","hentet":"2026-12-17","utregning":"ingen; andel i prosent, hele tall","frekvens":"uregelmessig (levekårsundersøkelsen)","ujevn":true,"oppdatert":"2026-06-23","innhold":[{"type":"Statistikk","tittel":"Helseforhold, levekårsundersøkelsen","url":"https://www.ssb.no/helse/helseforhold-og-levevaner/statistikk/helseforhold-levekarsundersokelsen"},{"type":"Artikkel","tittel":"Levekårsundersøkelsen om helse 2025","url":"https://www.ssb.no/helse/helseforhold-og-levevaner/artikler/levekarsundersokelsen-om-helse-2025"}],"ser":{"lab":["1998","2002","2005","2008","2012","2015","2019","2025"],"t":[1998.0,2002.0,2005.0,2008.0,2012.0,2015.0,2019.0,2025.0],"v":[81.0,81.0,81.0,81.0,76.0,80.0,79.0,76.0]}},{"id":"roking","emne":"Person","area":"Helse og omsorg","name":"Daglig røyking","desc":"Andel 16–79 år som røyker daglig","unit":"prosent","serunit":"prosent","div":1,"dec":0,"val":6.0,"siste":"2026","sort":2027.0,"per":"{y}","c1":-1.0,"c1ref":"2025","c2":-2.0,"c2ref":"2021","cu":"pp","noter":"Utvalgsundersøkelse med rundt 4 660 respondenter, publisert som hele prosent. En endring på ett poeng er innenfor usikkerheten.","rel":["godhelse","medianinntekt"],"tabell":"05307","hentet":"2026-12-17","utregning":"ingen; endring i prosentpoeng","frekvens":"årlig","ujevn":false,"oppdatert":"2026-10-23","innhold":[{"type":"Statistikk","tittel":"Røykevaner (eldre adresse)","url":"https://www.ssb.no/helse/statistikker/royk/aar"}],"ser":{"lab":["2016","2017","2018","2019","2020","2021","2022","2023","2024","2025","2026"],"t":[2016.0,2017.0,2018.0,2019.0,2020.0,2021.0,2022.0,2023.0,2024.0,2025.0,2026.0],"v":[12.0,11.0,11.0,9.0,9.0,8.0,8.0,7.0,8.0,7.0,6.0]}},{"id":"medianinntekt","emne":"Person","area":"Inntekt og levekår","name":"Median husholdningsinntekt","desc":"Inntekt etter skatt per forbruksenhet, midterste husholdning","unit":"kroner","serunit":"kroner","div":1,"dec":0,"val":485200.0,"siste":"2024","sort":2025.0,"per":"{y}","c1":6.7,"c1ref":"2023","c2":27.7,"c2ref":"2019","cu":"%","noter":"Inntekten er justert for husholdningens størrelse (EU-skala). Endringen er ikke justert for prisvekst. Siste tall er for 2024.","rel":["lavinntekt","lonn","kpi","boligpris"],"tabell":"14484","hentet":"2026-12-17","utregning":"ingen","frekvens":"årlig","ujevn":false,"oppdatert":"2026-01-16","innhold":[{"type":"Statistikk","tittel":"Inntekt og formue for husholdninger","url":"https://www.ssb.no/inntekt-og-forbruk/inntekt-og-formue/statistikk/inntekts-og-formuesstatistikk-for-husholdninger"},{"type":"Artikler","tittel":"Alle artikler om inntekt og formue for husholdninger","url":"https://www.ssb.no/inntekt-og-forbruk/inntekt-og-formue/statistikk/inntekts-og-formuesstatistikk-for-husholdninger/artikler"}],"ser":{"lab":["2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024"],"t":[2014.0,2015.0,2016.0,2017.0,2018.0,2019.0,2020.0,2021.0,2022.0,2023.0,2024.0],"v":[332600.0,340000.0,345500.0,355100.0,366000.0,380000.0,385800.0,401100.0,421500.0,454900.0,485200.0]}},{"id":"lavinntekt","emne":"Person","area":"Inntekt og levekår","name":"Lavinntekt","desc":"Andel personer i husholdninger med inntekt under 60 prosent av medianen","unit":"prosent","serunit":"prosent","div":1,"dec":1,"val":11.1,"siste":"2024","sort":2025.0,"per":"{y}","c1":0.2,"c1ref":"2023","c2":-0.1,"c2ref":"2019","cu":"pp","noter":"EU-skala, 60-prosentgrensen, uten studenthusholdninger: 11,1 prosent i 2024 slik SSB melder det. Med studenter blir andelen 12,8 prosent. Siste tall er for 2024.","rel":["medianinntekt","lonn","godhelse"],"tabell":"06801","hentet":"2026-12-17","utregning":"endring i prosentpoeng","frekvens":"årlig","ujevn":false,"oppdatert":"2026-01-16","innhold":[{"type":"Artikkel","tittel":"Flere lever med lavinntekt","url":"https://www.ssb.no/inntekt-og-forbruk/inntekt-og-formue/statistikk/inntekts-og-formuesstatistikk-for-husholdninger/artikler/flere-lever-med-lavinntekt","dato":"16. januar 2026"},{"type":"Statistikk","tittel":"Inntekt og formue for husholdninger","url":"https://www.ssb.no/inntekt-og-forbruk/inntekt-og-formue/statistikk/inntekts-og-formuesstatistikk-for-husholdninger"},{"type":"Artikler","tittel":"Alle artikler om inntekt og formue for husholdninger","url":"https://www.ssb.no/inntekt-og-forbruk/inntekt-og-formue/statistikk/inntekts-og-formuesstatistikk-for-husholdninger/artikler"}],"ser":{"lab":["2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024"],"t":[2014.0,2015.0,2016.0,2017.0,2018.0,2019.0,2020.0,2021.0,2022.0,2023.0,2024.0],"v":[10.8,10.9,11.0,11.2,11.2,11.2,11.0,10.7,10.9,10.9,11.1]}},{"id":"oljeinv","emne":"Næringer","area":"Olje, gass og energi","name":"Investeringer i olje og gass","desc":"Sum av de fire siste kvartalene, løpende priser","unit":"mrd. kroner","serunit":"mrd. kroner per kvartal","div":1000,"dec":0,"val":264.659,"siste":"2026K3","sort":2026.75,"per":"4 kvartaler til {q}","c1":-2.0,"c1ref":"2025K3","c2":null,"c2ref":null,"cu":"%","noter":"Kvartalstallene svinger mye. Femårsendring er ikke regnet.","rel":["vareeksport","handelsbal","bnp","kraftprod"],"tabell":"09602","hentet":"2026-12-17","utregning":"sum av siste fire kvartaler","frekvens":"kvartalsvis","ujevn":false,"oppdatert":"2026-11-12","innhold":[{"type":"Statistikk","tittel":"Investeringer i olje og gass, industri, bergverk og kraftforsyning","url":"https://www.ssb.no/energi-og-industri/industri-og-bergverksdrift/statistikk/investeringer-i-olje-og-gass-industri-bergverk-og-kraftforsyning"},{"type":"Artikkel","tittel":"Moderat nedgang i oljeinvesteringene i 2026","url":"https://www.ssb.no/energi-og-industri/industri-og-bergverksdrift/statistikk/investeringer-i-olje-og-gass-industri-bergverk-og-kraftforsyning/artikler/moderat-nedgang-i-oljeinvesteringene-i-2026"},{"type":"Artikler","tittel":"Alle artikler om investeringer i olje og gass","url":"https://www.ssb.no/energi-og-industri/industri-og-bergverksdrift/statistikk/investeringer-i-olje-og-gass-industri-bergverk-og-kraftforsyning/artikler"}],"ser":{"lab":["2023K2","2023K3","2023K4","2024K1","2024K2","2024K3","2024K4","2025K1","2025K2","2025K3","2025K4","2026K1","2026K2","2026K3"],"t":[2023.25,2023.5,2023.75,2024.0,2024.25,2024.5,2024.75,2025.0,2025.25,2025.5,2025.75,2026.0,2026.25,2026.5],"v":[51.192,56.434,62.282,55.326,63.671,63.41,68.745,61.015,71.276,69.019,71.603,61.526,69.214,62.316]}},{"id":"kraftprod","emne":"Næringer","area":"Olje, gass og energi","name":"Kraftproduksjon","desc":"Samlet produksjon av elektrisk kraft","unit":"TWh","serunit":"TWh","div":1000,"dec":1,"val":161.793,"siste":"2025","sort":2026.0,"per":"{y}","c1":3.0,"c1ref":"2024","c2":4.9,"c2ref":"2020","cu":"%","noter":"Produksjon, ikke forbruk.","rel":["oljeinv","indprod","kpi"],"tabell":"08307","hentet":"2026-12-17","utregning":"GWh til TWh","frekvens":"årlig (14091 er månedlig)","ujevn":false,"oppdatert":"2026-05-08","innhold":[{"type":"Statistikk","tittel":"Elektrisitet","url":"https://www.ssb.no/energi-og-industri/energi/statistikk/elektrisitet"},{"type":"Artikkel","tittel":"Høyeste strømproduksjon noensinne","url":"https://www.ssb.no/energi-og-industri/energi/statistikk/elektrisitet/artikler/hoyeste-stromproduksjon-noensinne"},{"type":"Artikler","tittel":"Alle artikler om elektrisitet","url":"https://www.ssb.no/energi-og-industri/energi/statistikk/elektrisitet/artikler"}],"ser":{"lab":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"t":[2015.0,2016.0,2017.0,2018.0,2019.0,2020.0,2021.0,2022.0,2023.0,2024.0,2025.0],"v":[144.511,148.989,149.402,147.057,134.882,154.197,157.113,145.942,153.973,157.136,161.793]}},{"id":"indprod","emne":"Næringer","area":"Industri","name":"Industriproduksjon","desc":"Volumindeks for industri, sesongjustert, 2021 = 100","unit":"indeks (2021 = 100)","serunit":"indeks (2021 = 100)","div":1,"dec":1,"val":105.9,"siste":"2026M10","sort":2026.8333333333333,"per":"{m}","c1":-1.8,"c1ref":"2025M10","c2":5.0,"c2ref":"2021M10","cu":"%","noter":"Enkeltmåneder svinger: juni 2026 (113,1) er en toppmåned.","rel":["indsyssel","vareeksport","kraftprod"],"tabell":"07095","hentet":"2026-12-17","utregning":"ingen","frekvens":"månedlig","ujevn":true,"oppdatert":"2026-12-07","innhold":[{"type":"Artikkel","tittel":"Svak vekst i industriproduksjonen","url":"https://www.ssb.no/energi-og-industri/industri-og-bergverksdrift/statistikk/produksjonsindeks-for-olje-og-gass-industri-bergverk-og-kraftforsyning/artikler/svak-vekst-i-industriproduksjonen"}],"ser":{"lab":["2016M10","2017M10","2018M10","2019M10","2020M10","2021M10","2022M10","2023M10","2024M10","2025M10","2026M01","2026M02","2026M03","2026M04","2026M05","2026M06","2026M07","2026M08","2026M09","2026M10"],"t":[2016.75,2017.75,2018.75,2019.75,2020.75,2021.75,2022.75,2023.75,2024.75,2025.75,2026.0,2026.0833333333333,2026.1666666666667,2026.25,2026.3333333333333,2026.4166666666667,2026.5,2026.5833333333333,2026.6666666666667,2026.75],"v":[101.3,96.0,97.2,92.7,93.8,100.9,100.8,100.3,103.0,107.8,107.4,106.8,105.6,106.3,105.2,113.1,105.0,106.2,106.8,105.9]}},{"id":"indsyssel","emne":"Næringer","area":"Industri","name":"Sysselsatte i industri","desc":"Sysselsatte personer i industri, ujustert","unit":"tusen personer","serunit":"tusen personer","div":1,"dec":1,"val":238.8,"siste":"2026K3","sort":2026.75,"per":"{q}","c1":0.5,"c1ref":"2025K3","c2":7.3,"c2ref":"2021K3","cu":"%","noter":"Tallet er fra nasjonalregnskapet, ikke fra arbeidskraftundersøkelsen, og kan ikke sammenlignes med sysselsatte i alt.","rel":["indprod","sysselsatte","vareeksport"],"tabell":"09175","hentet":"2026-12-17","utregning":"ingen; samme kvartal ett og fem år tidligere (sesongjustert alternativ: SysselsSesJust)","frekvens":"kvartalsvis","ujevn":true,"oppdatert":"2026-11-26","innhold":[{"type":"Emneside","tittel":"Nasjonalregnskap","url":"https://www.ssb.no/nasjonalregnskap-og-konjunkturer/nasjonalregnskap"},{"type":"Artikler","tittel":"Alle artikler om nasjonalregnskap","url":"https://www.ssb.no/nasjonalregnskap-og-konjunkturer/nasjonalregnskap/statistikk/nasjonalregnskap/artikler"}],"ser":{"lab":["2016K3","2017K3","2018K3","2019K3","2020K3","2021K3","2022K3","2023K3","2024K1","2024K2","2024K3","2024K4","2025K1","2025K2","2025K3","2025K4","2026K1","2026K2","2026K3"],"t":[2016.5,2017.5,2018.5,2019.5,2020.5,2021.5,2022.5,2023.5,2024.0,2024.25,2024.5,2024.75,2025.0,2025.25,2025.5,2025.75,2026.0,2026.25,2026.5],"v":[221.7,219.4,222.6,227.7,219.2,222.5,228.4,230.8,226.5,228.2,233.2,231.7,230.5,233.2,237.6,235.9,233.7,234.9,238.8]}},{"id":"igangsatte","emne":"Næringer","area":"Bygg og anlegg","name":"Igangsatte boliger","desc":"Boliger med igangsettingstillatelse, januar–november","unit":"boliger","serunit":"boliger","div":1,"dec":0,"val":19566.0,"siste":"2026","sort":2027.0,"per":"januar–november {y}","c1":4.4,"c1ref":"2025","c2":-28.8,"c2ref":"2021","cu":"%","noter":"Summert januar–november hvert år for å sammenligne like perioder. Ujustert.","rel":["byggekost","boligpris","boliglan","folkemengde"],"tabell":"05808","hentet":"2026-12-17","utregning":"sum av januar–november mot samme periode tidligere år","frekvens":"månedlig","ujevn":false,"oppdatert":"2026-12-11","innhold":[{"type":"Statistikk","tittel":"Byggeareal (eldre adresse)","url":"https://www.ssb.no/bygg-bolig-og-eiendom/statistikker/byggeareal/aar"}],"ser":{"lab":["2016","2017","2018","2019","2020","2021","2022","2023","2024","2025","2026"],"t":[2016.0,2017.0,2018.0,2019.0,2020.0,2021.0,2022.0,2023.0,2024.0,2025.0,2026.0],"v":[33397.0,32858.0,29062.0,30131.0,27369.0,27485.0,27466.0,20921.0,18042.0,18742.0,19566.0]}},{"id":"byggekost","emne":"Næringer","area":"Bygg og anlegg","name":"Byggekostnader","desc":"Byggekostnadsindeks for boliger, 2015 = 100","unit":"indeks (2015 = 100)","serunit":"indeks (2015 = 100)","div":1,"dec":1,"val":162.1,"siste":"2026M11","sort":2026.9166666666667,"per":"{m}","c1":4.5,"c1ref":"2025M11","c2":22.8,"c2ref":"2021M11","cu":"%","noter":"Indeksen viser kostnadsutviklingen. Selve nivået (162,1) sier lite alene, endringen er det viktige.","rel":["igangsatte","boligpris","kpi"],"tabell":"08651","hentet":"2026-12-17","utregning":"ingen","frekvens":"månedlig","ujevn":true,"oppdatert":"2026-12-14","innhold":[{"type":"Emneside","tittel":"Byggekostnadsindekser","url":"https://www.ssb.no/priser-og-prisindekser/byggekostnadsindekser"}],"ser":{"lab":["2016M11","2017M11","2018M11","2019M11","2020M11","2021M11","2022M11","2023M11","2024M11","2025M11","2026M01","2026M02","2026M03","2026M04","2026M05","2026M06","2026M07","2026M08","2026M09","2026M10","2026M11"],"t":[2016.8333333333333,2017.8333333333333,2018.8333333333333,2019.8333333333333,2020.8333333333333,2021.8333333333333,2022.8333333333333,2023.8333333333333,2024.8333333333333,2025.8333333333333,2026.0,2026.0833333333333,2026.1666666666667,2026.25,2026.3333333333333,2026.4166666666667,2026.5,2026.5833333333333,2026.6666666666667,2026.75,2026.8333333333333],"v":[103.5,106.5,110.1,112.3,115.2,132.0,139.2,143.4,148.6,155.1,156.4,156.1,155.8,156.3,160.4,160.2,160.6,159.8,160.3,160.7,162.1]}},{"id":"sjomat","emne":"Næringer","area":"Jordbruk og fiskeri","name":"Eksport av sjømat","desc":"Eksport av fisk, krepsdyr og bløtdyr, januar–november","unit":"mrd. kroner","serunit":"mrd. kroner","div":1000000,"dec":1,"val":160.35943,"siste":"2026","sort":2027.0,"per":"januar–november {y}","c1":1.2,"c1ref":"2025","c2":52.8,"c2ref":"2021","cu":"%","noter":"Varegruppe 03, SSBs nærmeste mål. Ikke identisk med Sjømatrådets tall.","rel":["vareeksport","handelsbal","gardsbruk"],"tabell":"08806","hentet":"2026-12-17","utregning":"1000 kr til mrd. kr; hittil i år mot samme periode tidligere","frekvens":"månedlig","ujevn":false,"oppdatert":"2026-12-15","innhold":[{"type":"Statistikk","tittel":"Utenrikshandel med varer","url":"https://www.ssb.no/utenriksokonomi/utenrikshandel/statistikk/utenrikshandel-med-varer"},{"type":"Artikkel","tittel":"Handelsoverskuddet i 2025 på det laveste nivået på fire år","url":"https://www.ssb.no/utenriksokonomi/utenrikshandel/statistikk/utenrikshandel-med-varer/artikler/handelsoverskuddet-i-2025-pa-det-laveste-nivaet-pa-fire-ar"}],"ser":{"lab":["2016","2017","2018","2019","2020","2021","2022","2023","2024","2025","2026"],"t":[2016.0,2017.0,2018.0,2019.0,2020.0,2021.0,2022.0,2023.0,2024.0,2025.0,2026.0],"v":[80.983656,84.364484,88.051492,94.775414,93.259245,104.923548,133.363371,152.123389,153.478359,158.519358,160.35943]}},{"id":"gardsbruk","emne":"Næringer","area":"Jordbruk og fiskeri","name":"Gårdsbruk i drift","desc":"Jordbruksforetak med drift","unit":"gårdsbruk","serunit":"gårdsbruk","div":1,"dec":0,"val":36439.0,"siste":"2025","sort":2026.0,"per":"{y}","c1":-0.8,"c1ref":"2024","c2":-5.9,"c2ref":"2020","cu":"%","noter":"Antallet synker jevnt mens jordbruksarealet er nesten uendret, rundt 9,8 millioner dekar.","rel":["sjomat","kpi"],"tabell":"12659","hentet":"2026-12-17","utregning":"ingen","frekvens":"årlig","ujevn":false,"oppdatert":"2026-11-19","innhold":[{"type":"Statistikk","tittel":"Gardsbruk, jordbruksareal og husdyr","url":"https://www.ssb.no/jord-skog-jakt-og-fiskeri/jordbruk/statistikk/gardsbruk-jordbruksareal-og-husdyr"},{"type":"Artikkel","tittel":"Stabilt jordbruksareal trass færre jordbruksbedrifter","url":"https://www.ssb.no/jord-skog-jakt-og-fiskeri/jordbruk/artikler/stabilt-jordbruksareal-trass-faerre-jordbruksbedrifter"}],"ser":{"lab":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"t":[2015.0,2016.0,2017.0,2018.0,2019.0,2020.0,2021.0,2022.0,2023.0,2024.0,2025.0],"v":[42018.0,41121.0,40338.0,39678.0,39090.0,38713.0,38079.0,37921.0,37306.0,36721.0,36439.0]}},{"id":"detaljhandel","emne":"Næringer","area":"Handel og tjenester","name":"Detaljhandel","desc":"Volumindeks for detaljhandel, sesongjustert, 2021 = 100","unit":"indeks (2021 = 100)","serunit":"indeks (2021 = 100)","div":1,"dec":1,"val":95.7,"siste":"2026M10","sort":2026.8333333333333,"per":"{m}","c1":-0.3,"c1ref":"2025M10","c2":-4.2,"c2ref":"2021M10","cu":"%","noter":"Volum betyr at prisvekst er fjernet. Detaljhandel unntatt motorvogner, sesongjustert. SSBs tabell over utvalgte tall bruker kalenderjusterte tall (93,5 i oktober), som er et annet mål.","rel":["kpi","ledighet","boliglan","overnatting"],"tabell":"07129","hentet":"2026-12-17","utregning":"ingen","frekvens":"månedlig","ujevn":true,"oppdatert":"2026-11-27","innhold":[{"type":"Statistikk","tittel":"Varehandelsindeksen","url":"https://www.ssb.no/varehandel-og-tjenesteyting/varehandel/statistikk/varehandelsindeksen"},{"type":"Artikkel","tittel":"Detaljhandelen noe opp i oktober","url":"https://www.ssb.no/varehandel-og-tjenesteyting/varehandel/statistikk/varehandelsindeksen/artikler/detaljhandelen-noe-opp-i-oktober"}],"ser":{"lab":["2016M10","2017M10","2018M10","2019M10","2020M10","2021M10","2022M10","2023M10","2024M10","2025M10","2025M12","2026M01","2026M02","2026M03","2026M04","2026M05","2026M06","2026M07","2026M08","2026M09","2026M10"],"t":[2016.75,2017.75,2018.75,2019.75,2020.75,2021.75,2022.75,2023.75,2024.75,2025.75,2025.9166666666667,2026.0,2026.0833333333333,2026.1666666666667,2026.25,2026.3333333333333,2026.4166666666667,2026.5,2026.5833333333333,2026.6666666666667,2026.75],"v":[90.5,91.2,92.3,92.4,103.4,99.9,93.9,92.7,92.8,96.0,96.4,97.5,96.1,95.8,96.1,93.9,95.5,95.0,95.6,95.2,95.7]}},{"id":"overnatting","emne":"Næringer","area":"Handel og tjenester","name":"Hotellovernattinger","desc":"Overnattinger på hoteller og liknende, i måneden","unit":"overnattinger","serunit":"overnattinger","div":1,"dec":0,"val":2272048.0,"siste":"2026M10","sort":2026.8333333333333,"per":"{m}","c1":3.7,"c1ref":"2025M10","c2":18.3,"c2ref":"2021M10","cu":"%","noter":"Sesongen er sterk, så sammenlign samme måned i ulike år. Pandemiårene 2020 og 2021 kan gjøre lange sammenligninger skjeve.","rel":["detaljhandel","kpi"],"tabell":"14166","hentet":"2026-12-17","utregning":"sum av siste tolv måneder, eller bruk årstabellen","frekvens":"månedlig","ujevn":true,"oppdatert":"2026-12-03","innhold":[{"type":"Artikkel","tittel":"Fleire utanlandske overnattingar gav septemberrekord ved norske hotell","url":"https://www.ssb.no/transport-og-reiseliv/reiseliv/statistikk/overnattingar/artikler/fleire-utanlandske-overnattingar-gav-septemberrekord-ved-norske-hotell","dato":"4. november 2026"},{"type":"Artikkel","tittel":"Juli-rekord for hotellovernattingar","url":"https://www.ssb.no/transport-og-reiseliv/reiseliv/statistikk/overnattingar/artikler/juli-rekord-for-hotellovernattingar","dato":"3. september 2026"},{"type":"Artikler","tittel":"Alle artikler om overnattinger","url":"https://www.ssb.no/transport-og-reiseliv/reiseliv/statistikk/overnattingar/artikler"}],"ser":{"lab":["2016M10","2017M10","2018M10","2019M10","2020M10","2021M10","2022M10","2023M10","2024M10","2025M10","2025M12","2026M01","2026M02","2026M03","2026M04","2026M05","2026M06","2026M07","2026M08","2026M09","2026M10"],"t":[2016.75,2017.75,2018.75,2019.75,2020.75,2021.75,2022.75,2023.75,2024.75,2025.75,2025.9166666666667,2026.0,2026.0833333333333,2026.1666666666667,2026.25,2026.3333333333333,2026.4166666666667,2026.5,2026.5833333333333,2026.6666666666667,2026.75],"v":[1697024.0,1750379.0,1752369.0,1922998.0,1195882.0,1920075.0,1914572.0,1948695.0,2103792.0,2191114.0,1667793.0,1727297.0,1936598.0,2122477.0,1881634.0,2261999.0,2932899.0,4005330.0,3422946.0,2579128.0,2272048.0]}},{"id":"bnp","emne":"Økonomi","area":"Nasjonalregnskap","name":"BNP Fastlands-Norge","desc":"Verdiskaping utenom olje, gass og utenriks sjøfart","unit":"mrd. kroner","serunit":"mrd. kroner","div":1000,"dec":0,"val":4439.839,"siste":"2025","sort":2026.0,"per":"{y}","c1":5.1,"c1ref":"2024","c2":38.8,"c2ref":"2020","cu":"%","noter":"Løpende priser, så endringen (+5,1 prosent) inkluderer prisvekst. SSB melder veksten i faste priser: 1,8 prosent i 2025.","rel":["konsum","offkonsum","sysselsatte","vareeksport","oljeinv","skattetrykk"],"tabell":"09189","hentet":"2026-12-17","utregning":"mill. kr til mrd. kr","frekvens":"årlig","ujevn":false,"oppdatert":"2026-11-26","innhold":[{"type":"Statistikk","tittel":"Konjunkturtendensene","url":"https://www.ssb.no/nasjonalregnskap-og-konjunkturer/konjunkturer/statistikk/konjunkturtendensene"},{"type":"Artikkel","tittel":"Moderat vekst i fastlandsøkonomien i 1. kvartal","url":"https://www.ssb.no/nasjonalregnskap-og-konjunkturer/nasjonalregnskap/statistikk/nasjonalregnskap/artikler/moderat-vekst-i-fastlands%C3%B8konomien-i-1-kvartal"},{"type":"Artikkel","tittel":"Tilbake til normal vekst i norsk økonomi (2025)","url":"https://www.ssb.no/nasjonalregnskap-og-konjunkturer/nasjonalregnskap/statistikk/nasjonalregnskap/artikler/tilbake-til-normal-vekst-i-norsk-okonomi"},{"type":"Artikler","tittel":"Alle artikler om nasjonalregnskap","url":"https://www.ssb.no/nasjonalregnskap-og-konjunkturer/nasjonalregnskap/statistikk/nasjonalregnskap/artikler"}],"ser":{"lab":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"t":[2015.0,2016.0,2017.0,2018.0,2019.0,2020.0,2021.0,2022.0,2023.0,2024.0,2025.0],"v":[2706.992,2787.898,2904.06,3041.31,3193.754,3197.827,3458.085,3864.878,4021.611,4225.728,4439.839]}},{"id":"konsum","emne":"Økonomi","area":"Nasjonalregnskap","name":"Husholdningenes konsum","desc":"Det husholdningene bruker på varer og tjenester","unit":"mrd. kroner","serunit":"mrd. kroner","div":1000,"dec":0,"val":2205.808,"siste":"2025","sort":2026.0,"per":"{y}","c1":5.7,"c1ref":"2024","c2":39.3,"c2ref":"2020","cu":"%","noter":"Løpende priser, så endringen inkluderer prisvekst.","rel":["bnp","kpi","medianinntekt","detaljhandel"],"tabell":"09189","hentet":"2026-12-17","utregning":"mill. kr til mrd. kr","frekvens":"årlig","ujevn":false,"oppdatert":"2026-11-26","innhold":[{"type":"Emneside","tittel":"Nasjonalregnskap","url":"https://www.ssb.no/nasjonalregnskap-og-konjunkturer/nasjonalregnskap"},{"type":"Artikler","tittel":"Alle artikler om nasjonalregnskap","url":"https://www.ssb.no/nasjonalregnskap-og-konjunkturer/nasjonalregnskap/statistikk/nasjonalregnskap/artikler"}],"ser":{"lab":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"t":[2015.0,2016.0,2017.0,2018.0,2019.0,2020.0,2021.0,2022.0,2023.0,2024.0,2025.0],"v":[1388.259,1455.239,1524.005,1591.013,1644.839,1583.981,1710.697,1921.019,1988.969,2087.189,2205.808]}},{"id":"kpi","emne":"Økonomi","area":"Priser og kostnader","name":"Konsumprisindeks","desc":"Prisnivå for husholdningenes forbruk, 2025 = 100","unit":"indeks (2025 = 100)","serunit":"indeks (2025 = 100)","div":1,"dec":1,"val":104.2,"siste":"2026M11","sort":2026.9166666666667,"per":"{m}","c1":3.3,"c1ref":"2025M11","c2":21.4,"c2ref":"2021M11","cu":"%","noter":"Endringen siste tolv måneder er den vanlige «inflasjonen»: 3,3 prosent i november 2026. Indeksnivået alene sier lite.","rel":["lonn","boligpris","boliglan","detaljhandel","byggekost","konsum"],"tabell":"14700","hentet":"2026-12-17","utregning":"ingen","frekvens":"månedlig","ujevn":true,"oppdatert":"2026-12-10","innhold":[{"type":"Statistikk","tittel":"Konsumprisindeksen","url":"https://www.ssb.no/priser-og-prisindekser/konsumpriser/statistikk/konsumprisindeksen"},{"type":"Artikler","tittel":"Alle artikler om konsumprisindeksen","url":"https://www.ssb.no/priser-og-prisindekser/konsumpriser/statistikk/konsumprisindeksen/artikler"}],"ser":{"lab":["2016M11","2017M11","2018M11","2019M11","2020M11","2021M11","2022M11","2023M11","2024M11","2025M11","2026M01","2026M02","2026M03","2026M04","2026M05","2026M06","2026M07","2026M08","2026M09","2026M10","2026M11"],"t":[2016.8333333333333,2017.8333333333333,2018.8333333333333,2019.8333333333333,2020.8333333333333,2021.8333333333333,2022.8333333333333,2023.8333333333333,2024.8333333333333,2025.8333333333333,2026.0,2026.0833333333333,2026.1666666666667,2026.25,2026.3333333333333,2026.4166666666667,2026.5,2026.5833333333333,2026.6666666666667,2026.75,2026.8333333333333],"v":[76.2,77.0,79.7,81.0,81.6,85.8,91.4,95.7,98.0,100.9,101.6,102.2,102.4,102.8,103.0,102.8,103.8,103.5,104.0,104.3,104.2]}},{"id":"boligpris","emne":"Økonomi","area":"Priser og kostnader","name":"Boligpriser","desc":"Boligprisindeks, kvartalsvis, 2015 = 100","unit":"indeks (2015 = 100)","serunit":"indeks (2015 = 100)","div":1,"dec":1,"val":158.3,"siste":"2026K3","sort":2026.75,"per":"{q}","c1":3.3,"c1ref":"2025K3","c2":16.0,"c2ref":"2021K3","cu":"%","noter":"Indeksen følger prisutviklingen, ikke prisen på en bestemt bolig. Ikke justert for prisvekst.","rel":["igangsatte","boliglan","gjeld","kpi","medianinntekt","byggekost"],"tabell":"07221","hentet":"2026-12-17","utregning":"ingen","frekvens":"kvartalsvis","ujevn":true,"oppdatert":"2026-10-12","innhold":[{"type":"Statistikk","tittel":"Prisindeks for brukte boliger","url":"https://www.ssb.no/priser-og-prisindekser/boligpriser-og-boligprisindekser/statistikk/prisindeks-for-brukte-boliger"},{"type":"Artikkel","tittel":"Boligprisene opp 0,5 prosent","url":"https://www.ssb.no/priser-og-prisindekser/boligpriser-og-boligprisindekser/statistikk/prisindeks-for-brukte-boliger/artikler/endring-i-boligpris","dato":"12. oktober 2026"},{"type":"Artikkel","tittel":"Hvor mye dyrere har norske boliger blitt de siste 10 årene?","url":"https://www.ssb.no/priser-og-prisindekser/boligpriser-og-boligprisindekser/artikler/hvor-mye-dyrere-har-norske-boliger-blitt-de-siste-10-arene"}],"ser":{"lab":["2016K3","2017K3","2018K3","2019K3","2020K3","2021K3","2022K3","2023K3","2024K1","2024K2","2024K3","2024K4","2025K1","2025K2","2025K3","2025K4","2026K1","2026K2","2026K3"],"t":[2016.5,2017.5,2018.5,2019.5,2020.5,2021.5,2022.5,2023.5,2024.0,2024.25,2024.5,2024.75,2025.0,2025.25,2025.5,2025.75,2026.0,2026.25,2026.5],"v":[109.1,111.8,115.1,117.8,123.6,136.5,143.1,141.3,141.7,147.7,145.9,143.0,150.9,154.4,153.2,151.5,156.7,161.2,158.3]}},{"id":"skattetrykk","emne":"Økonomi","area":"Offentlig økonomi","name":"Skattetrykk","desc":"Skatter, avgifter og trygdepremier i prosent av BNP","unit":"prosent av BNP","serunit":"prosent av BNP","div":1,"dec":1,"val":38.8,"siste":"2025","sort":2026.0,"per":"{y}","c1":0.0,"c1ref":"2024","c2":1.3,"c2ref":"2020","cu":"pp","noter":"Regnet ut her fra skatter og avgifter til offentlig forvaltning delt på BNP, ikke et publisert tall. Toppen i 2022 skyldes petroleumsskatter.","rel":["bnp","offkonsum","medianinntekt"],"tabell":"14668 + 09189","hentet":"2026-12-17","utregning":"(skatter og avgifter) / BNP, begge i løpende priser","frekvens":"årlig","ujevn":false,"oppdatert":"2026-12-08","innhold":[{"type":"Statistikk","tittel":"Offentlig forvaltnings inntekter og utgifter","url":"https://www.ssb.no/offentlig-sektor/offentlig-forvaltning/statistikk/offentlig-forvaltnings-inntekter-og-utgifter"},{"type":"Rapport","tittel":"Skattetrykk og offentlige utgifter","url":"https://www.ssb.no/nasjonalregnskap-og-konjunkturer/konjunkturer/artikler/skattetrykk-og-offentlige-utgifter","dato":"31. mars 2025"}],"ser":{"lab":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"t":[2015.0,2016.0,2017.0,2018.0,2019.0,2020.0,2021.0,2022.0,2023.0,2024.0,2025.0],"v":[37.3,37.8,37.5,38.2,38.6,37.5,40.2,42.1,40.3,38.8,38.8]}},{"id":"offkonsum","emne":"Økonomi","area":"Offentlig økonomi","name":"Offentlig konsum","desc":"Det stat og kommuner bruker på tjenester og varer","unit":"mrd. kroner","serunit":"mrd. kroner","div":1000,"dec":0,"val":1250.454,"siste":"2025","sort":2026.0,"per":"{y}","c1":4.9,"c1ref":"2024","c2":37.1,"c2ref":"2020","cu":"%","noter":"Løpende priser, så endringen inkluderer prisvekst.","rel":["bnp","skattetrykk","konsum"],"tabell":"09189","hentet":"2026-12-17","utregning":"mill. kr til mrd. kr","frekvens":"årlig","ujevn":false,"oppdatert":"2026-11-26","innhold":[{"type":"Emneside","tittel":"Nasjonalregnskap","url":"https://www.ssb.no/nasjonalregnskap-og-konjunkturer/nasjonalregnskap"},{"type":"Artikler","tittel":"Alle artikler om nasjonalregnskap","url":"https://www.ssb.no/nasjonalregnskap-og-konjunkturer/nasjonalregnskap/statistikk/nasjonalregnskap/artikler"}],"ser":{"lab":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"t":[2015.0,2016.0,2017.0,2018.0,2019.0,2020.0,2021.0,2022.0,2023.0,2024.0,2025.0],"v":[729.819,760.928,797.581,832.681,872.845,912.226,979.065,1045.946,1124.01,1192.494,1250.454]}},{"id":"vareeksport","emne":"Økonomi","area":"Utenriksøkonomi","name":"Vareeksport","desc":"Eksport av varer, januar–november","unit":"mrd. kroner","serunit":"mrd. kroner","div":1000,"dec":0,"val":2031.317,"siste":"2026","sort":2027.0,"per":"januar–november {y}","c1":23.8,"c1ref":"2025","c2":60.1,"c2ref":"2021","cu":"%","noter":"Inkluderer skip og oljeplattformer. Mye av eksporten er olje og gass, så tallet svinger med prisene på dem.","rel":["handelsbal","sjomat","oljeinv","bnp"],"tabell":"08792","hentet":"2026-12-17","utregning":"hittil i år (januar–november) mot samme periode ett og fem år tidligere","frekvens":"månedlig","ujevn":false,"oppdatert":"2026-12-15","innhold":[{"type":"Statistikk","tittel":"Utenrikshandel med varer","url":"https://www.ssb.no/utenriksokonomi/utenrikshandel/statistikk/utenrikshandel-med-varer"},{"type":"Artikkel","tittel":"Høyeste handelsoverskudd på nesten ett år","url":"https://www.ssb.no/utenriksokonomi/utenrikshandel/statistikk/utenrikshandel-med-varer/artikler/hoyeste-handelsoverskudd-pa-nesten-ett-ar","dato":"januar 2026"}],"ser":{"lab":["2016","2017","2018","2019","2020","2021","2022","2023","2024","2025","2026"],"t":[2016.0,2017.0,2018.0,2019.0,2020.0,2021.0,2022.0,2023.0,2024.0,2025.0,2026.0],"v":[679.212,785.49,920.576,830.605,701.082,1268.403,2415.832,1727.3,1640.864,1640.804,2031.317]}},{"id":"handelsbal","emne":"Økonomi","area":"Utenriksøkonomi","name":"Handelsbalanse","desc":"Eksport minus import av varer, januar–november","unit":"mrd. kroner","serunit":"mrd. kroner","div":1000,"dec":0,"val":963.868,"siste":"2026","sort":2027.0,"per":"januar–november {y}","c1":54.9,"c1ref":"2025","c2":94.6,"c2ref":"2021","cu":"%","noter":"Overskuddet svinger med olje- og gassprisene. Importen økte 4,8 prosent siste år.","rel":["vareeksport","sjomat","oljeinv"],"tabell":"08792","hentet":"2026-12-17","utregning":"ingen; publisert som eksport minus import","frekvens":"månedlig","ujevn":false,"oppdatert":"2026-12-15","innhold":[{"type":"Statistikk","tittel":"Utenrikshandel med varer","url":"https://www.ssb.no/utenriksokonomi/utenrikshandel/statistikk/utenrikshandel-med-varer"},{"type":"Artikkel","tittel":"Høgaste overskot sidan 2022","url":"https://www.ssb.no/utenriksokonomi/utenriksregnskap/statistikk/utenriksregnskap/artikler/hogaste-overskot-sidan-2022"}],"ser":{"lab":["2016","2017","2018","2019","2020","2021","2022","2023","2024","2025","2026"],"t":[2016.0,2017.0,2018.0,2019.0,2020.0,2021.0,2022.0,2023.0,2024.0,2025.0,2026.0],"v":[99.486,154.414,263.563,134.121,-3.107,495.423,1477.766,755.861,642.23,622.076,963.868]}},{"id":"gjeld","emne":"Økonomi","area":"Kreditt og renter","name":"Husholdningsgjeld","desc":"Husholdningenes gjeldsrate, sesongjustert","unit":"prosent","serunit":"prosent","div":1,"dec":1,"val":204.0,"siste":"2026K3","sort":2026.75,"per":"{q}","c1":-4.7,"c1ref":"2025K3","c2":-24.4,"c2ref":"2021K3","cu":"pp","noter":"Gjeldsrate fra finansielle sektorregnskaper. Hva gjelden måles mot er ikke bekreftet i tabellens beskrivelse.","rel":["boliglan","boligpris","medianinntekt","kpi"],"tabell":"09477","hentet":"2026-12-17","utregning":"endring i prosentpoeng","frekvens":"kvartalsvis","ujevn":true,"oppdatert":"2026-12-03","innhold":[{"type":"Artikkel","tittel":"Stabil innenlandsk gjeldsvekst","url":"https://www.ssb.no/bank-og-finansmarked/finansielle-indikatorer/statistikk/kredittindikator/artikler/innenlandsk-gjeld"},{"type":"Artikler","tittel":"Alle artikler om kredittindikatoren","url":"https://www.ssb.no/bank-og-finansmarked/finansielle-indikatorer/statistikk/kredittindikator/artikler"}],"ser":{"lab":["2016K3","2017K3","2018K3","2019K3","2020K3","2021K3","2022K3","2023K3","2024K1","2024K2","2024K3","2024K4","2025K1","2025K2","2025K3","2025K4","2026K1","2026K2","2026K3"],"t":[2016.5,2017.5,2018.5,2019.5,2020.5,2021.5,2022.5,2023.5,2024.0,2024.25,2024.5,2024.75,2025.0,2025.25,2025.5,2025.75,2026.0,2026.25,2026.5],"v":[210.6,215.6,220.3,221.2,227.1,228.4,221.9,219.1,214.4,213.4,212.0,210.2,209.7,208.2,208.7,208.6,206.2,203.8,204.0]}},{"id":"boliglan","emne":"Økonomi","area":"Kreditt og renter","name":"Boliglånsrente","desc":"Rente på nye boliglån","unit":"prosent","serunit":"prosent","div":1,"dec":2,"val":5.39,"siste":"2026M10","sort":2026.8333333333333,"per":"{m}","c1":0.3,"c1ref":"2025M10","c2":3.5,"c2ref":"2021M10","cu":"pp","noter":"Rente på nye lån i et utvalg banker og kredittforetak, ikke gjennomsnittet for alle lån.","rel":["gjeld","boligpris","kpi","igangsatte"],"tabell":"10748","hentet":"2026-12-17","utregning":"endring i prosentpoeng","frekvens":"månedlig","ujevn":true,"oppdatert":"2026-11-27","innhold":[{"type":"Statistikk","tittel":"Renter i banker og kredittforetak","url":"https://www.ssb.no/bank-og-finansmarked/finansinstitusjoner-og-andre-finansielle-foretak/statistikk/renter-i-banker-og-kredittforetak"},{"type":"Artikkel","tittel":"Renteutvikling","url":"https://www.ssb.no/bank-og-finansmarked/finansinstitusjoner-og-andre-finansielle-foretak/statistikk/renter-i-banker-og-kredittforetak/artikler/renteutvikling","dato":"27. november 2026"}],"ser":{"lab":["2016M10","2017M10","2018M10","2019M10","2020M10","2021M10","2022M10","2023M10","2024M10","2025M10","2025M12","2026M01","2026M02","2026M03","2026M04","2026M05","2026M06","2026M07","2026M08","2026M09","2026M10"],"t":[2016.75,2017.75,2018.75,2019.75,2020.75,2021.75,2022.75,2023.75,2024.75,2025.75,2025.9166666666667,2026.0,2026.0833333333333,2026.1666666666667,2026.25,2026.3333333333333,2026.4166666666667,2026.5,2026.5833333333333,2026.6666666666667,2026.75],"v":[2.39,2.45,2.55,2.97,1.81,1.86,3.66,5.46,5.53,5.1,5.09,5.07,5.07,5.06,5.07,5.13,5.23,5.29,5.32,5.3,5.39]}}]};
+const D=DATA.variabler;
+const BY=Object.fromEntries(D.map(x=>[x.id,x]));
+const AREAS=[];D.forEach(x=>{let a=AREAS.find(a=>a.emne===x.emne&&a.area===x.area);if(!a)AREAS.push(a={emne:x.emne,area:x.area,items:[]});a.items.push(x)});
+const EMNER=['Person','Næringer','Økonomi'];
+const AUD=['allmennheten'];
+const MND=['januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember'];
+const MK=['jan.','feb.','mars','apr.','mai','juni','juli','aug.','sep.','okt.','nov.','des.'];
+/* Periode som tekst: 2026M10 -> oktober 2026, 2026K3 -> 3. kvartal 2026, kull 2018-2024 */
+function pl(p,kort){let m;
+  if(m=/^(\d{4})M(\d\d)$/.exec(p))return (kort?MK:MND)[+m[2]-1]+' '+m[1];
+  if(m=/^(\d{4})K(\d)$/.exec(p))return m[2]+'. kv'+(kort?'.':'artal')+' '+m[1];
+  if(/^\d{4}-\d{4}$/.test(p))return 'kull '+p.replace('-','–');
+  return p}
+function perOf(x){return x.per.replace('{y}',x.siste).replace('{m}',pl(x.siste)).replace('{q}',pl(x.siste,true))}
+function refOf(r){return /^\d{4}$/.test(r)?r:pl(r,true)}
+const REL=Object.fromEntries(D.map(x=>[x.id,x.rel]));
+
+/* ---------- Formatering ---------- */
+function fmtC(c,u){if(c==null)return '–';const a=Math.abs(c),t=(a>=10?a.toFixed(0):a.toFixed(1)).replace('.',','),s=c<0?'−':c>0?'+':'';return s+t+'\u00a0'+u}
+function fmtV(v,ref){const dec=ref.includes(',')?ref.split(',')[1].length:0;return v.toLocaleString('nb-NO',{minimumFractionDigits:dec,maximumFractionDigits:dec})}
+const nb=(v,dec)=>v.toLocaleString("nb-NO",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+const fv=x=>nb(x.val,x.dec);
+const fs=(v,x)=>nb(v,x.dec);
+const lc=s=>s[0].toLowerCase()+s.slice(1);
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+function spark(x,w=124,h=28){
+  const s=x.ser.v,t=x.ser.t,mn=Math.min(...s),mx=Math.max(...s),p=3,t0=t[0],t1=t[t.length-1];
+  const X=i=>p+(t[i]-t0)*(w-2*p)/((t1-t0)||1),Y=v=>h-p-(v-mn)/((mx-mn)||1)*(h-2*p);
+  const pts=s.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ');
+  const n=s.length-1;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="#33332e" stroke-width="1.1" stroke-linejoin="round"/><circle cx="${X(n).toFixed(1)}" cy="${Y(s[n]).toFixed(1)}" r="2.1" fill="#33332e"/></svg>`;
+}
+
+/* ---------- Tilstand ---------- */
+const KEY='nokkeltall-prototype-stjerner-v1';
+let stars;
+try{stars=new Set(JSON.parse(localStorage.getItem(KEY)||'null')||['ledighet','kpi','folkemengde','boligpris'])}catch(e){stars=new Set(['ledighet','kpi','folkemengde','boligpris'])}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...stars]))}catch(e){}};
+const st={tab:'ar',aud:1,cur:null,view:null,days:14};
+const $=id=>document.getElementById(id);
+
+/* ---------- Tabell ---------- */
+function row(x,ctx){
+  const on=stars.has(x.id),tag=ctx==='ar'?'':`<span class="tag"> · ${x.area}</span>`;
+  return `<div class="row" data-id="${x.id}">
+  <button class="nav" data-act="nett" aria-label="Vis ${x.name} i nettverk" title="Nettverk">←</button>
+  <button class="star${on?' on':''}" data-act="star" aria-pressed="${on}" aria-label="Følg ${x.name}" title="Følg i Min bok">${on?'★':'☆'}</button>
+  <button class="nmbtn" data-act="hub"><b>${x.name}${tag}</b><span class="sub">${x.desc}</span></button>
+  <div class="vl"><b>${fv(x)}</b><span class="sub">${x.unit} · ${perOf(x)}</span></div>
+  <div class="ch c-ch1"><b>${fmtC(x.c1,x.cu)}</b><span class="sub">siden ${refOf(x.c1ref)}</span></div>
+  <div class="ch c-ch2"><b>${fmtC(x.c2,x.cu)}</b><span class="sub">${x.c2==null?'ingen femårsmåling':'siden '+refOf(x.c2ref)}</span></div>
+  <div class="c-sp">${spark(x)}</div>
+  <button class="nav" data-act="dash" aria-label="Vis ${x.name} i dashbord" title="Dashbord">→</button>
+</div>`;
+}
+const COLHEAD=`<div class="colhead" aria-hidden="true"><span></span><span></span><span>Variabel</span><span class="r">Siste tall</span><span class="r c-ch1">Endring</span><span class="r c-ch2">Endring</span><span class="c-sp">Utvikling</span><span></span></div>`;
+
+function render(){
+  ['dag','ar','min'].forEach(t=>$('t-'+t).setAttribute('aria-selected',st.tab===t));
+  $('mincount').textContent=stars.size?stars.size:'';$('hentet').textContent=new Date(DATA.hentet+'T12:00').toLocaleDateString('nb-NO',{day:'numeric',month:'long',year:'numeric'});
+  let html='',n=0,label='';
+  if(st.tab==='ar'){
+    for(const e of EMNER){
+      let body='',cnt=0;
+      for(const a of AREAS.filter(a=>a.emne===e)){
+        const rows=a.items;if(!rows.length)continue;cnt+=rows.length;
+        body+=`<div class="area">${a.area}</div><div class="grp">${rows.map(r=>row(r,'ar')).join('')}</div>`;
+      }
+      n+=cnt;
+      html+=`<section class="emne"><h2>${e}<small>${cnt} variabler</small></h2>${COLHEAD}${body}</section>`;
+    }
+    label=`${n} variabler for ${AUD[st.aud-1]}`;
+  }else if(st.tab==='dag'){
+    const ref=new Date(DATA.hentet+'T12:00'),lim=new Date(ref-st.days*864e5).toISOString().slice(0,10);
+    const list=D.filter(x=>x.oppdatert>=lim).sort((a,b)=>b.oppdatert.localeCompare(a.oppdatert)||a.name.localeCompare(b.name,'nb'));
+    n=list.length;
+    const dl=d=>cap(new Date(d+'T12:00').toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long',year:'numeric'}));
+    const dager=[...new Set(list.map(x=>x.oppdatert))];
+    const rng=[[14,'siste 14 dager'],[30,'siste 30 dager'],[400,'alle']].map(([d,l])=>`<button class="rb" data-days="${d}" aria-pressed="${st.days===d}">${l}</button>`).join('');
+    html=`<div class="rng">${rng}</div>`+(n?`<section class="emne">${COLHEAD}`+dager.map(g=>`<div class="area dato">${dl(g)}</div><div class="grp">${list.filter(x=>x.oppdatert===g).map(r=>row(r,'dag')).join('')}</div>`).join('')+`</section>`:`<p class="tom">Ingen av tabellene bak variablene er oppdatert i dette tidsrommet.</p>`);
+    label=`${n} av ${D.length} variabler har tabeller oppdatert siste ${st.days>=400?'år':st.days+' dager'} før ${ref.toLocaleDateString('nb-NO',{day:'numeric',month:'long'})}. Datoen er tabellens siste oppdatering i Statistikkbanken, ikke nødvendigvis første publisering.`;
+  }else{
+    const list=D.filter(x=>stars.has(x.id));n=list.length;
+    if(!n)html=`<p class="tom">Ingen variabler ennå. Trykk ☆ ved en variabel i Årbok for å følge den her.</p>`;
+    else html=`<section class="emne">${COLHEAD}`+AREAS.map(a=>{const rows=list.filter(x=>x.emne===a.emne&&x.area===a.area);return rows.length?`<div class="area">${a.emne} · ${a.area}</div><div class="grp">${rows.map(r=>row(r,'min')).join('')}</div>`:''}).join('')+`</section>`;
+    label=`${n} variabler du følger`;
+  }
+  $('view').innerHTML=html;$('count').textContent=label;
+}
+
+/* ---------- De fire retningene ---------- */
+const relOf=x=>(REL[x.id]||[]).filter(i=>BY[i]).map(i=>BY[i]);
+const tabLenker=x=>x.tabell.split(/[^0-9]+/).filter(Boolean).map(t=>({type:'Statistikkbank',tittel:'Tabell '+t,url:'https://www.ssb.no/statbank/table/'+t}));
+const contentOf=x=>[...x.innhold,...tabLenker(x)];
+
+function hubView(x){
+  return `<div class="hub">
+  <button class="door u" data-go="innhold"><span class="dir">↑ Innhold</span><span class="sub">${contentOf(x).length} lenker til SSB.no</span></button>
+  <button class="door l" data-go="nett"><span class="dir">← Nettverk</span><span class="sub">${relOf(x).length} relaterte variabler</span></button>
+  <div class="core"><span class="sub">Nå</span><span class="big">${fv(x)}</span><span class="sub">${x.unit} · ${perOf(x)}</span>
+    <div class="chs"><div class="ch"><b>${fmtC(x.c1,x.cu)}</b><span class="sub">siden ${refOf(x.c1ref)}</span></div><div class="ch"><b>${fmtC(x.c2,x.cu)}</b><span class="sub">${x.c2==null?'ingen femårsmåling':'siden '+refOf(x.c2ref)}</span></div></div>
+    ${spark(x,200,40)}</div>
+  <button class="door r" data-go="dash"><span class="dir">Dashbord →</span><span class="sub">Utvikling over tid og de viktigste visningene</span></button>
+  <button class="door d" data-go="meta"><span class="dir">↓ Metadata</span><span class="sub">Definisjon, kilde og kvalitet</span></button>
+  </div>`;
+}
+
+function netView(x){
+  const rel=relOf(x),W=860,H=400,cx=W/2,cy=H/2,rx=250,ry=135,n=rel.length;
+  let lines='',nodes='';
+  rel.forEach((y,i)=>{
+    const a=-Math.PI/2+2*Math.PI*i/n+(n%2?0:Math.PI/n),c=Math.cos(a),s=Math.sin(a),px=cx+rx*c,py=cy+ry*s;
+    let anchor='middle',dx=0,ny=-1,vy=14;
+    if(c>0.35){anchor='start';dx=11}else if(c<-0.35){anchor='end';dx=-11}else if(s<0){ny=-24;vy=-9}else{ny=22;vy=37}
+    lines+=`<line x1="${cx}" y1="${cy}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="#b9b9ae" stroke-width="1"/>`;
+    nodes+=`<g class="node" data-net="${y.id}" tabindex="0" role="button" aria-label="Gå til ${y.name}"><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="#fffff8" stroke="#111110" stroke-width="1.3"/>
+      <text class="halo" x="${(px+dx).toFixed(1)}" y="${(py+ny).toFixed(1)}" text-anchor="${anchor}" font-size="14" font-weight="600" fill="#111110">${y.name}</text>
+      <text class="halo" x="${(px+dx).toFixed(1)}" y="${(py+vy).toFixed(1)}" text-anchor="${anchor}" font-size="12.5" fill="#66665e">${fv(y)} ${y.unit}</text></g>`;
+  });
+  const center=`<circle cx="${cx}" cy="${cy}" r="7" fill="#111110"/><text class="halo" x="${cx}" y="${cy+27}" text-anchor="middle" font-size="16" font-weight="700" fill="#111110">${x.name}</text><text class="halo" x="${cx}" y="${cy+44}" text-anchor="middle" font-size="12.5" fill="#66665e">${fv(x)} ${x.unit}</text>`;
+  return `<div class="netwrap"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Nettverk av variabler som henger sammen med ${x.name}">${lines}${center}${nodes}</svg></div>
+  <p class="note">Trykk på en variabel for å flytte nettverket dit. Relasjonene er håndplukket og ikke målt: de viser variabler som hører naturlig sammen, ikke korrelasjoner.</p>`;
+}
+
+const DG={W:860,H:270,l:14,r:170,t:34,b:34};
+function dgeo(x){const s=x.ser.v,t=x.ser.t,{W,H,l,r,t:T,b}=DG;let mn=Math.min(...s),mx=Math.max(...s);const pad=(mx-mn||1)*.12;mn-=pad;mx+=pad;
+  const t0=t[0],t1=t[t.length-1];return {s,t,X:i=>l+(t[i]-t0)*(W-l-r)/((t1-t0)||1),Y:v=>T+(H-T-b)*(1-(v-mn)/(mx-mn))}}
+function dashSVG(x){
+  const {W,H,l,r,t:T,b}=DG,{s,t,X,Y}=dgeo(x),n=s.length-1,lab=x.ser.lab;
+  const pts=s.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ');
+  const mark=(ref,dy)=>{const i=lab.indexOf(ref);if(i<0)return '';return `<circle cx="${X(i).toFixed(1)}" cy="${Y(s[i]).toFixed(1)}" r="3.2" fill="#fffff8" stroke="#111110" stroke-width="1.3"/><text class="halo" x="${X(i).toFixed(1)}" y="${(Y(s[i])+dy).toFixed(1)}" text-anchor="middle" font-size="12.5" fill="#66665e">${fs(s[i],x)}</text>`};
+  const dots=s.map((v,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="1.9" fill="#111110"/>`).join('');
+  const ref1=lab.indexOf(x.c1ref),ref5=x.c2ref?lab.indexOf(x.c2ref):-1;
+  return `<svg id="dsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Utvikling for ${x.name}, fra ${pl(lab[0])} til ${pl(lab[n])}">
+  <line x1="${l}" y1="${H-b}" x2="${W-r}" y2="${H-b}" stroke="#dcdcd0"/>
+  <text x="${l}" y="${H-b+20}" font-size="12.5" fill="#66665e">${pl(lab[0],true)}</text>
+  <text x="${W-r}" y="${H-b+20}" text-anchor="end" font-size="12.5" fill="#66665e">${pl(lab[n],true)}</text>
+  <polyline points="${pts}" fill="none" stroke="#111110" stroke-width="1.6" stroke-linejoin="round"/>${x.ujevn?dots:''}
+  ${ref5>=0?mark(x.c2ref,s[ref5]>=(s[ref5-1]??s[ref5])?18:-10):''}${ref1>=0?mark(x.c1ref,s[ref1]>=(s[ref1-1]??s[ref1])?18:-10):''}
+  <circle cx="${X(n)}" cy="${Y(s[n])}" r="4" fill="#111110"/>
+  <text x="${X(n)+12}" y="${Y(s[n])-3}" font-size="20" font-weight="700" fill="#111110">${fs(s[n],x)}</text>
+  <text x="${X(n)+12}" y="${Y(s[n])+14}" font-size="12.5" fill="#66665e">${x.serunit}</text>
+  <g id="hv" style="display:none"><line id="hl" y1="${T-8}" y2="${H-b}" stroke="#b9b9ae"/><circle id="hc" r="4" fill="#fffff8" stroke="#111110" stroke-width="1.4"/><text class="halo" id="ht" y="${T-14}" font-size="13" fill="#111110"></text></g>
+  <rect id="hr" x="${l}" y="0" width="${W-l-r}" height="${H}" fill="transparent"/></svg>`;
+}
+function dashView(x){
+  const lab=x.ser.lab,v=x.ser.v;
+  const tab=`<details class="tv"><summary>Vis tallene som tabell</summary><table><thead><tr><th>Periode</th><th class="r">${x.serunit}</th></tr></thead><tbody>${lab.map((p,i)=>`<tr><td>${pl(p)}</td><td class="r">${fs(v[i],x)}</td></tr>`).join('')}</tbody></table></details>`;
+  return `<div class="dashwrap"><h3>${x.name}, ${pl(lab[0],true)} til ${pl(lab[lab.length-1],true)}</h3>${dashSVG(x)}</div>
+  ${x.ujevn?`<p class="note">Punktene står med ujevne mellomrom: serien er de siste punktene pluss tilsvarende periode tidligere år. Linjen binder punktene sammen, og det er ikke vist tall mellom dem.</p>`:''}
+  ${tab}
+  <p class="note">Dashbordet har foreløpig bare tidsserien. Fordeling etter alder, kjønn og fylke kommer i neste steg.</p>`;
+}
+function wireDash(x){
+  const svg=$('dsvg');if(!svg)return;
+  const {W,H,l,r,t:T,b}=DG,{s,t,X,Y}=dgeo(x),lab=x.ser.lab;
+  const hv=$('hv'),hl=$('hl'),hc=$('hc'),ht=$('ht');
+  const mv=e=>{const bb=svg.getBoundingClientRect(),px=(e.clientX-bb.left)*W/bb.width;let i=0,d=1e9;s.forEach((_,k)=>{const dd=Math.abs(X(k)-px);if(dd<d){d=dd;i=k}});
+    hv.style.display='';hl.setAttribute('x1',X(i));hl.setAttribute('x2',X(i));hc.setAttribute('cx',X(i));hc.setAttribute('cy',Y(s[i]));
+    ht.textContent=`${pl(lab[i],true)}: ${fs(s[i],x)} ${x.serunit}`;ht.setAttribute('x',Math.max(110,Math.min(X(i),W-r-110)));ht.setAttribute('text-anchor','middle')};
+  const hr=$('hr');hr.addEventListener('pointermove',mv);hr.addEventListener('pointerdown',mv);hr.addEventListener('pointerleave',()=>hv.style.display='none');
+}
+function metaView(x){
+  const tabs=x.tabell.split(/[^0-9]+/).filter(Boolean).map(t=>`<a href="https://www.ssb.no/statbank/table/${t}" target="_blank" rel="noopener">${t}</a>`).join(' og ');
+  const rows=[['Definisjon',x.desc+'.'],['Benevning',x.unit],['Siste periode',perOf(x)],['Tabell sist oppdatert',new Date(x.oppdatert+'T12:00').toLocaleDateString('nb-NO',{day:'numeric',month:'long',year:'numeric'})],['Frekvens',x.frekvens],['Statistikkområde',`${x.emne} › ${x.area}`],['Tabell i Statistikkbanken',tabs],['Utregning',x.utregning],['Gode å vite',x.noter],['Hentet',new Date(x.hentet+'T12:00').toLocaleDateString('nb-NO',{day:'numeric',month:'long',year:'numeric'})]];
+  return `<dl class="dl">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl><p class="note">Tabellnummer, utregning og merknader er hentet fra prototypens kildekart. Kvalitetsbeskrivelser fra metadatasystemet er ikke koblet inn ennå.</p>`;
+}
+function contentView(x){
+  const li=c=>`<li><span class="ty">${c.type}</span><div><a href="${c.url}" target="_blank" rel="noopener"><b>${c.tittel}</b></a>${c.dato?`<span class="sub">${c.dato}</span>`:''}</div></li>`;
+  return `<ul class="cl">${contentOf(x).map(li).join('')}</ul><p class="note">Lenkene er samlet for hånd ${DATA.hentet.split('-').reverse().join('.')} fra søk på ssb.no, og er ikke prøvd i nettleser. Artiklene er valgt ut for hånd og er ikke koblet til SSBs publiseringskalender, så de blir eldre med tiden.</p>`;
+}
+
+/* ---------- Overlegg ---------- */
+function paintOv(dir){
+  const x=BY[st.cur];
+  $('ovarea').textContent=`${x.emne} · ${x.area}`;$('ovname').textContent=x.name;$('ovdesc').textContent=x.desc;
+  document.querySelectorAll('.compass button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===st.view));
+  const b=document.createElement('div');b.className='vbody in-'+st.view;
+  b.innerHTML=({hub:hubView,nett:netView,dash:dashView,meta:metaView,innhold:contentView})[st.view](x);
+  $('ovbody').replaceChildren(b);
+  if(st.view==='dash')wireDash(x);
+}
+let lastFocus=null;
+function openOv(id,view){lastFocus=document.activeElement;st.cur=id;st.view=view;$('ov').hidden=false;document.body.style.overflow='hidden';$('ov').scrollTop=0;paintOv();$('back').focus()}
+function go(view){st.view=view;$('ov').scrollTop=0;paintOv()}
+function closeOv(){$('ov').hidden=true;document.body.style.overflow='';if(lastFocus&&document.contains(lastFocus))lastFocus.focus()}
+
+/* ---------- Hendelser ---------- */
+$('aud').addEventListener('change',e=>{st.aud=+e.target.value;render()});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){st.tab=b.dataset.tab;render()}});
+$('view').addEventListener('click',e=>{
+  const rb=e.target.closest('[data-days]');if(rb){st.days=+rb.dataset.days;render();return}
+  const rowEl=e.target.closest('.row');if(!rowEl)return;
+  const id=rowEl.dataset.id,btn=e.target.closest('button'),act=btn?btn.dataset.act:'hub';
+  if(act==='star'){
+    if(stars.has(id))stars.delete(id);else stars.add(id);save();
+    if(st.tab==='min')render();else{btn.classList.toggle('on',stars.has(id));btn.textContent=stars.has(id)?'★':'☆';btn.setAttribute('aria-pressed',stars.has(id));$('mincount').textContent=stars.size||''}
+  }else openOv(id,act);
+});
+/* Sveip på en rad: fingeren mot høyre viser det som ligger til venstre (nettverk) */
+let tx=0,ty=0,tr=null;
+$('view').addEventListener('touchstart',e=>{tr=e.target.closest('.row');tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$('view').addEventListener('touchend',e=>{if(!tr)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>70&&Math.abs(dx)>1.6*Math.abs(dy))openOv(tr.dataset.id,dx>0?'nett':'dash');tr=null},{passive:true});
+$('back').addEventListener('click',closeOv);
+document.querySelector('.compass').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+$('ovbody').addEventListener('click',e=>{
+  const d=e.target.closest('[data-go]');if(d){go(d.dataset.go);return}
+  const n=e.target.closest('[data-net]');if(n){st.cur=n.dataset.net;paintOv()}
+});
+$('ovbody').addEventListener('keydown',e=>{const n=e.target.closest&&e.target.closest('[data-net]');if(n&&(e.key==='Enter'||e.key===' ')){e.preventDefault();st.cur=n.dataset.net;paintOv()}});
+document.addEventListener('keydown',e=>{
+  if($('ov').hidden)return;
+  if(e.key==='Escape')closeOv();
+  else if(e.key==='ArrowLeft'){go('nett')}
+  else if(e.key==='ArrowRight'){go('dash')}
+});
+render();
+</script>
+</body>
+</html>

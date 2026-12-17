@@ -1,0 +1,625 @@
+{
+ "versjon": 1,
+ "merknad": "Visning og tekster for de 33 variablene for allmennheten. Rekkefølgen er rekkefølgen i tabellen. div deler tallet i serien før visning, dec er antall desimaler, endring er enheten på endringstallene, noter er det brukeren bør vite. rel er relaterte variabler i nettverksvisningen.",
+ "variabler": [
+  {
+   "id": "folkemengde",
+   "emne": "Person",
+   "omraade": "Befolkning",
+   "navn": "Folkemengde",
+   "desc": "Innbyggere i Norge 1. januar",
+   "enhet": "personer",
+   "div": 1,
+   "dec": 0,
+   "endring": "%",
+   "per": "1. januar {y}",
+   "noter": "Tallet gjelder 1. januar, ikke årsskiftet til neste år.",
+   "rel": [
+    "fruktbarhet",
+    "nettoinnv",
+    "innvandrere",
+    "igangsatte",
+    "sysselsatte"
+   ]
+  },
+  {
+   "id": "fruktbarhet",
+   "emne": "Person",
+   "omraade": "Befolkning",
+   "navn": "Samlet fruktbarhetstall",
+   "desc": "Gjennomsnittlig antall barn per kvinne, gitt dagens fruktbarhet",
+   "enhet": "barn per kvinne",
+   "div": 1,
+   "dec": 2,
+   "endring": "%",
+   "per": "{y}",
+   "noter": "Tallet sier hvor mange barn en kvinne ville fått hvis fruktbarheten i året gjaldt hele livet. Omkring 2,1 regnes som nivået der hver generasjon erstatter seg selv.",
+   "rel": [
+    "folkemengde",
+    "nettoinnv",
+    "igangsatte"
+   ]
+  },
+  {
+   "id": "innvandrere",
+   "emne": "Person",
+   "omraade": "Innvandring",
+   "navn": "Innvandrere",
+   "desc": "Andel av befolkningen som selv har innvandret",
+   "enhet": "prosent",
+   "div": 1,
+   "dec": 1,
+   "endring": "pp",
+   "per": "{y}",
+   "noter": "Innvandrere er personer som selv har innvandret. Norskfødte barn av innvandrere er ikke regnet med.",
+   "rel": [
+    "nettoinnv",
+    "folkemengde",
+    "sysselsatte"
+   ]
+  },
+  {
+   "id": "nettoinnv",
+   "emne": "Person",
+   "omraade": "Innvandring",
+   "navn": "Netto innvandring",
+   "desc": "Innvandring minus utvandring i løpet av året",
+   "enhet": "personer",
+   "div": 1,
+   "dec": 0,
+   "endring": "%",
+   "per": "{y}",
+   "noter": "Tallet svinger mye fra år til år, så prosentendringene blir store.",
+   "rel": [
+    "folkemengde",
+    "innvandrere",
+    "ledighet",
+    "igangsatte"
+   ]
+  },
+  {
+   "id": "vgs",
+   "emne": "Person",
+   "omraade": "Utdanning",
+   "navn": "Fullført videregående",
+   "desc": "Andel i et kull som har fullført videregående opplæring",
+   "enhet": "prosent",
+   "div": 1,
+   "dec": 1,
+   "endring": "pp",
+   "per": "kull {y}",
+   "noter": "Tallet gjelder et kull (for eksempel 2019–2025), ikke et kalenderår. Prototypen har ennå ikke fått bekreftet nøyaktig hvordan kullene er avgrenset.",
+   "rel": [
+    "hoyere",
+    "ledighet",
+    "lonn"
+   ]
+  },
+  {
+   "id": "hoyere",
+   "emne": "Person",
+   "omraade": "Utdanning",
+   "navn": "Høyere utdanning",
+   "desc": "Andel 25–66 år med utdanning på universitets- eller høgskolenivå",
+   "enhet": "prosent",
+   "div": 1,
+   "dec": 1,
+   "endring": "pp",
+   "per": "{y}",
+   "noter": "Utdanningsnivå 6–8 (bachelor, master og doktorgrad), regnet ut her for alder 25–66. SSBs faktaside om utdanning oppgir 38,3 prosent for alle 16 år og eldre, som er et annet mål.",
+   "rel": [
+    "vgs",
+    "lonn",
+    "medianinntekt",
+    "sysselsatte"
+   ]
+  },
+  {
+   "id": "sysselsatte",
+   "emne": "Person",
+   "omraade": "Arbeid og lønn",
+   "navn": "Sysselsatte",
+   "desc": "Personer 15–74 år i arbeid, sesongjustert",
+   "enhet": "tusen personer",
+   "div": 1,
+   "dec": 0,
+   "endring": "%",
+   "per": "{m}",
+   "noter": "Tallet kommer fra arbeidskraftundersøkelsen (AKU), en utvalgsundersøkelse med usikkerhet. Nasjonalregnskapet gir et høyere tall (3 069 000 i 3. kvartal 2026) fordi det bruker en annen definisjon og teller flere.",
+   "rel": [
+    "ledighet",
+    "lonn",
+    "indsyssel",
+    "folkemengde",
+    "innvandrere"
+   ]
+  },
+  {
+   "id": "ledighet",
+   "emne": "Person",
+   "omraade": "Arbeid og lønn",
+   "navn": "Arbeidsledighet",
+   "desc": "Andel av arbeidsstyrken 15–74 år som er arbeidsledige, trend",
+   "enhet": "prosent",
+   "div": 1,
+   "dec": 1,
+   "endring": "pp",
+   "per": "{m}",
+   "noter": "Tall fra arbeidskraftundersøkelsen, trend (slik SSB melder det). Det sesongjusterte månedstallet svinger mer, fra 4,1 i juli til 5,0 i september 2026. Små endringer kan være tilfeldig utvalgsvariasjon.",
+   "rel": [
+    "sysselsatte",
+    "lonn",
+    "nettoinnv",
+    "detaljhandel",
+    "boliglan"
+   ]
+  },
+  {
+   "id": "lonn",
+   "emne": "Person",
+   "omraade": "Arbeid og lønn",
+   "navn": "Månedslønn",
+   "desc": "Gjennomsnittlig månedslønn, alle sektorer og næringer",
+   "enhet": "kroner per måned",
+   "div": 1,
+   "dec": 0,
+   "endring": "%",
+   "per": "{y}",
+   "noter": "Gjennomsnitt, begge kjønn. Medianlønna er lavere: 55 800 kroner i 2025.",
+   "rel": [
+    "kpi",
+    "ledighet",
+    "medianinntekt",
+    "hoyere",
+    "bnp"
+   ]
+  },
+  {
+   "id": "godhelse",
+   "emne": "Person",
+   "omraade": "Helse og omsorg",
+   "navn": "Selvopplevd god helse",
+   "desc": "Andel 16–79 år som oppgir svært god eller god helse",
+   "enhet": "prosent",
+   "div": 1,
+   "dec": 0,
+   "endring": "pp",
+   "per": "{y}",
+   "noter": "Fra levekårsundersøkelsen, som ikke gjøres hvert år: tallene gjelder 1998, 2002, 2005, 2008, 2012, 2015, 2019 og 2025. Derfor sammenlignes 2025 med 2019, og det finnes ingen femårsendring.",
+   "rel": [
+    "roking",
+    "lavinntekt",
+    "medianinntekt"
+   ]
+  },
+  {
+   "id": "roking",
+   "emne": "Person",
+   "omraade": "Helse og omsorg",
+   "navn": "Daglig røyking",
+   "desc": "Andel 16–79 år som røyker daglig",
+   "enhet": "prosent",
+   "div": 1,
+   "dec": 0,
+   "endring": "pp",
+   "per": "{y}",
+   "noter": "Utvalgsundersøkelse med rundt 4 660 respondenter, publisert som hele prosent. En endring på ett poeng er innenfor usikkerheten.",
+   "rel": [
+    "godhelse",
+    "medianinntekt"
+   ]
+  },
+  {
+   "id": "medianinntekt",
+   "emne": "Person",
+   "omraade": "Inntekt og levekår",
+   "navn": "Median husholdningsinntekt",
+   "desc": "Inntekt etter skatt per forbruksenhet, midterste husholdning",
+   "enhet": "kroner",
+   "div": 1,
+   "dec": 0,
+   "endring": "%",
+   "per": "{y}",
+   "noter": "Inntekten er justert for husholdningens størrelse (EU-skala). Endringen er ikke justert for prisvekst. Siste tall er for 2024.",
+   "rel": [
+    "lavinntekt",
+    "lonn",
+    "kpi",
+    "boligpris"
+   ]
+  },
+  {
+   "id": "lavinntekt",
+   "emne": "Person",
+   "omraade": "Inntekt og levekår",
+   "navn": "Lavinntekt",
+   "desc": "Andel personer i husholdninger med inntekt under 60 prosent av medianen",
+   "enhet": "prosent",
+   "div": 1,
+   "dec": 1,
+   "endring": "pp",
+   "per": "{y}",
+   "noter": "EU-skala, 60-prosentgrensen, uten studenthusholdninger: 11,1 prosent i 2024 slik SSB melder det. Med studenter blir andelen 12,8 prosent. Siste tall er for 2024.",
+   "rel": [
+    "medianinntekt",
+    "lonn",
+    "godhelse"
+   ]
+  },
+  {
+   "id": "oljeinv",
+   "emne": "Næringer",
+   "omraade": "Olje, gass og energi",
+   "navn": "Investeringer i olje og gass",
+   "desc": "Sum av de fire siste kvartalene, løpende priser",
+   "enhet": "mrd. kroner",
+   "div": 1000,
+   "dec": 0,
+   "endring": "%",
+   "per": "4 kvartaler til {q}",
+   "serie_enhet": "mrd. kroner per kvartal",
+   "noter": "Kvartalstallene svinger mye. Femårsendring er ikke regnet.",
+   "rel": [
+    "vareeksport",
+    "handelsbal",
+    "bnp",
+    "kraftprod"
+   ]
+  },
+  {
+   "id": "kraftprod",
+   "emne": "Næringer",
+   "omraade": "Olje, gass og energi",
+   "navn": "Kraftproduksjon",
+   "desc": "Samlet produksjon av elektrisk kraft",
+   "enhet": "TWh",
+   "div": 1000,
+   "dec": 1,
+   "endring": "%",
+   "per": "{y}",
+   "noter": "Produksjon, ikke forbruk.",
+   "rel": [
+    "oljeinv",
+    "indprod",
+    "kpi"
+   ]
+  },
+  {
+   "id": "indprod",
+   "emne": "Næringer",
+   "omraade": "Industri",
+   "navn": "Industriproduksjon",
+   "desc": "Volumindeks for industri, sesongjustert, 2021 = 100",
+   "enhet": "indeks (2021 = 100)",
+   "div": 1,
+   "dec": 1,
+   "endring": "%",
+   "per": "{m}",
+   "noter": "Enkeltmåneder svinger: juni 2026 (113,1) er en toppmåned.",
+   "rel": [
+    "indsyssel",
+    "vareeksport",
+    "kraftprod"
+   ]
+  },
+  {
+   "id": "indsyssel",
+   "emne": "Næringer",
+   "omraade": "Industri",
+   "navn": "Sysselsatte i industri",
+   "desc": "Sysselsatte personer i industri, ujustert",
+   "enhet": "tusen personer",
+   "div": 1,
+   "dec": 1,
+   "endring": "%",
+   "per": "{q}",
+   "noter": "Tallet er fra nasjonalregnskapet, ikke fra arbeidskraftundersøkelsen, og kan ikke sammenlignes med sysselsatte i alt.",
+   "rel": [
+    "indprod",
+    "sysselsatte",
+    "vareeksport"
+   ]
+  },
+  {
+   "id": "igangsatte",
+   "emne": "Næringer",
+   "omraade": "Bygg og anlegg",
+   "navn": "Igangsatte boliger",
+   "desc": "Boliger med igangsettingstillatelse, januar–november",
+   "enhet": "boliger",
+   "div": 1,
+   "dec": 0,
+   "endring": "%",
+   "per": "januar–november {y}",
+   "noter": "Summert januar–november hvert år for å sammenligne like perioder. Ujustert.",
+   "rel": [
+    "byggekost",
+    "boligpris",
+    "boliglan",
+    "folkemengde"
+   ]
+  },
+  {
+   "id": "byggekost",
+   "emne": "Næringer",
+   "omraade": "Bygg og anlegg",
+   "navn": "Byggekostnader",
+   "desc": "Byggekostnadsindeks for boliger, 2015 = 100",
+   "enhet": "indeks (2015 = 100)",
+   "div": 1,
+   "dec": 1,
+   "endring": "%",
+   "per": "{m}",
+   "noter": "Indeksen viser kostnadsutviklingen. Selve nivået (162,1) sier lite alene, endringen er det viktige.",
+   "rel": [
+    "igangsatte",
+    "boligpris",
+    "kpi"
+   ]
+  },
+  {
+   "id": "sjomat",
+   "emne": "Næringer",
+   "omraade": "Jordbruk og fiskeri",
+   "navn": "Eksport av sjømat",
+   "desc": "Eksport av fisk, krepsdyr og bløtdyr, januar–november",
+   "enhet": "mrd. kroner",
+   "div": 1000000,
+   "dec": 1,
+   "endring": "%",
+   "per": "januar–november {y}",
+   "noter": "Varegruppe 03, SSBs nærmeste mål. Ikke identisk med Sjømatrådets tall.",
+   "rel": [
+    "vareeksport",
+    "handelsbal",
+    "gardsbruk"
+   ]
+  },
+  {
+   "id": "gardsbruk",
+   "emne": "Næringer",
+   "omraade": "Jordbruk og fiskeri",
+   "navn": "Gårdsbruk i drift",
+   "desc": "Jordbruksforetak med drift",
+   "enhet": "gårdsbruk",
+   "div": 1,
+   "dec": 0,
+   "endring": "%",
+   "per": "{y}",
+   "noter": "Antallet synker jevnt mens jordbruksarealet er nesten uendret, rundt 9,8 millioner dekar.",
+   "rel": [
+    "sjomat",
+    "kpi"
+   ]
+  },
+  {
+   "id": "detaljhandel",
+   "emne": "Næringer",
+   "omraade": "Handel og tjenester",
+   "navn": "Detaljhandel",
+   "desc": "Volumindeks for detaljhandel, sesongjustert, 2021 = 100",
+   "enhet": "indeks (2021 = 100)",
+   "div": 1,
+   "dec": 1,
+   "endring": "%",
+   "per": "{m}",
+   "noter": "Volum betyr at prisvekst er fjernet. Detaljhandel unntatt motorvogner, sesongjustert. SSBs tabell over utvalgte tall bruker kalenderjusterte tall (93,5 i oktober), som er et annet mål.",
+   "rel": [
+    "kpi",
+    "ledighet",
+    "boliglan",
+    "overnatting"
+   ]
+  },
+  {
+   "id": "overnatting",
+   "emne": "Næringer",
+   "omraade": "Handel og tjenester",
+   "navn": "Hotellovernattinger",
+   "desc": "Overnattinger på hoteller og liknende, i måneden",
+   "enhet": "overnattinger",
+   "div": 1,
+   "dec": 0,
+   "endring": "%",
+   "per": "{m}",
+   "noter": "Sesongen er sterk, så sammenlign samme måned i ulike år. Pandemiårene 2020 og 2021 kan gjøre lange sammenligninger skjeve.",
+   "rel": [
+    "detaljhandel",
+    "kpi"
+   ]
+  },
+  {
+   "id": "bnp",
+   "emne": "Økonomi",
+   "omraade": "Nasjonalregnskap",
+   "navn": "BNP Fastlands-Norge",
+   "desc": "Verdiskaping utenom olje, gass og utenriks sjøfart",
+   "enhet": "mrd. kroner",
+   "div": 1000,
+   "dec": 0,
+   "endring": "%",
+   "per": "{y}",
+   "noter": "Løpende priser, så endringen (+5,1 prosent) inkluderer prisvekst. SSB melder veksten i faste priser: 1,8 prosent i 2025.",
+   "rel": [
+    "konsum",
+    "offkonsum",
+    "sysselsatte",
+    "vareeksport",
+    "oljeinv",
+    "skattetrykk"
+   ]
+  },
+  {
+   "id": "konsum",
+   "emne": "Økonomi",
+   "omraade": "Nasjonalregnskap",
+   "navn": "Husholdningenes konsum",
+   "desc": "Det husholdningene bruker på varer og tjenester",
+   "enhet": "mrd. kroner",
+   "div": 1000,
+   "dec": 0,
+   "endring": "%",
+   "per": "{y}",
+   "noter": "Løpende priser, så endringen inkluderer prisvekst.",
+   "rel": [
+    "bnp",
+    "kpi",
+    "medianinntekt",
+    "detaljhandel"
+   ]
+  },
+  {
+   "id": "kpi",
+   "emne": "Økonomi",
+   "omraade": "Priser og kostnader",
+   "navn": "Konsumprisindeks",
+   "desc": "Prisnivå for husholdningenes forbruk, 2025 = 100",
+   "enhet": "indeks (2025 = 100)",
+   "div": 1,
+   "dec": 1,
+   "endring": "%",
+   "per": "{m}",
+   "noter": "Endringen siste tolv måneder er den vanlige «inflasjonen»: 3,3 prosent i november 2026. Indeksnivået alene sier lite.",
+   "rel": [
+    "lonn",
+    "boligpris",
+    "boliglan",
+    "detaljhandel",
+    "byggekost",
+    "konsum"
+   ]
+  },
+  {
+   "id": "boligpris",
+   "emne": "Økonomi",
+   "omraade": "Priser og kostnader",
+   "navn": "Boligpriser",
+   "desc": "Boligprisindeks, kvartalsvis, 2015 = 100",
+   "enhet": "indeks (2015 = 100)",
+   "div": 1,
+   "dec": 1,
+   "endring": "%",
+   "per": "{q}",
+   "noter": "Indeksen følger prisutviklingen, ikke prisen på en bestemt bolig. Ikke justert for prisvekst.",
+   "rel": [
+    "igangsatte",
+    "boliglan",
+    "gjeld",
+    "kpi",
+    "medianinntekt",
+    "byggekost"
+   ]
+  },
+  {
+   "id": "skattetrykk",
+   "emne": "Økonomi",
+   "omraade": "Offentlig økonomi",
+   "navn": "Skattetrykk",
+   "desc": "Skatter, avgifter og trygdepremier i prosent av BNP",
+   "enhet": "prosent av BNP",
+   "div": 1,
+   "dec": 1,
+   "endring": "pp",
+   "per": "{y}",
+   "noter": "Regnet ut her fra skatter og avgifter til offentlig forvaltning delt på BNP, ikke et publisert tall. Toppen i 2022 skyldes petroleumsskatter.",
+   "rel": [
+    "bnp",
+    "offkonsum",
+    "medianinntekt"
+   ]
+  },
+  {
+   "id": "offkonsum",
+   "emne": "Økonomi",
+   "omraade": "Offentlig økonomi",
+   "navn": "Offentlig konsum",
+   "desc": "Det stat og kommuner bruker på tjenester og varer",
+   "enhet": "mrd. kroner",
+   "div": 1000,
+   "dec": 0,
+   "endring": "%",
+   "per": "{y}",
+   "noter": "Løpende priser, så endringen inkluderer prisvekst.",
+   "rel": [
+    "bnp",
+    "skattetrykk",
+    "konsum"
+   ]
+  },
+  {
+   "id": "vareeksport",
+   "emne": "Økonomi",
+   "omraade": "Utenriksøkonomi",
+   "navn": "Vareeksport",
+   "desc": "Eksport av varer, januar–november",
+   "enhet": "mrd. kroner",
+   "div": 1000,
+   "dec": 0,
+   "endring": "%",
+   "per": "januar–november {y}",
+   "noter": "Inkluderer skip og oljeplattformer. Mye av eksporten er olje og gass, så tallet svinger med prisene på dem.",
+   "rel": [
+    "handelsbal",
+    "sjomat",
+    "oljeinv",
+    "bnp"
+   ]
+  },
+  {
+   "id": "handelsbal",
+   "emne": "Økonomi",
+   "omraade": "Utenriksøkonomi",
+   "navn": "Handelsbalanse",
+   "desc": "Eksport minus import av varer, januar–november",
+   "enhet": "mrd. kroner",
+   "div": 1000,
+   "dec": 0,
+   "endring": "%",
+   "per": "januar–november {y}",
+   "noter": "Overskuddet svinger med olje- og gassprisene. Importen økte 4,8 prosent siste år.",
+   "rel": [
+    "vareeksport",
+    "sjomat",
+    "oljeinv"
+   ]
+  },
+  {
+   "id": "gjeld",
+   "emne": "Økonomi",
+   "omraade": "Kreditt og renter",
+   "navn": "Husholdningsgjeld",
+   "desc": "Husholdningenes gjeldsrate, sesongjustert",
+   "enhet": "prosent",
+   "div": 1,
+   "dec": 1,
+   "endring": "pp",
+   "per": "{q}",
+   "noter": "Gjeldsrate fra finansielle sektorregnskaper. Hva gjelden måles mot er ikke bekreftet i tabellens beskrivelse.",
+   "rel": [
+    "boliglan",
+    "boligpris",
+    "medianinntekt",
+    "kpi"
+   ]
+  },
+  {
+   "id": "boliglan",
+   "emne": "Økonomi",
+   "omraade": "Kreditt og renter",
+   "navn": "Boliglånsrente",
+   "desc": "Rente på nye boliglån",
+   "enhet": "prosent",
+   "div": 1,
+   "dec": 2,
+   "endring": "pp",
+   "per": "{m}",
+   "noter": "Rente på nye lån i et utvalg banker og kredittforetak, ikke gjennomsnittet for alle lån.",
+   "rel": [
+    "gjeld",
+    "boligpris",
+    "kpi",
+    "igangsatte"
+   ]
+  }
+ ]
+}
