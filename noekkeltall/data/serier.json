@@ -193,7 +193,7 @@
  },
  "lavinntekt": {
   "tabell": "06801",
-  "enhet": "%",
+  "enhet": "% (EU-skala 60 %, uten studenthusholdninger)",
   "periode": [
    "2014",
    "2015",
@@ -208,20 +208,20 @@
    "2024"
   ],
   "verdi": [
-   12.5,
-   12.6,
-   12.8,
-   13.0,
-   13.1,
-   13.1,
-   13.1,
-   12.6,
-   12.7,
-   12.6,
-   12.8
+   10.8,
+   10.9,
+   11.0,
+   11.2,
+   11.2,
+   11.2,
+   11.0,
+   10.7,
+   10.9,
+   10.9,
+   11.1
   ],
   "hentet": "2026-12-17",
-  "merknad": ""
+  "merknad": "EU2AlleB: EU-skala 60 prosent, alle personer, eksklusive studenthusholdninger. Rettet 17.12.2026 fra EU2Alle (12,8 i 2024) fordi SSB melder 11,1 prosent i 2024 uten studenthusholdninger."
  },
  "kraftprod": {
   "tabell": "08307",
@@ -497,7 +497,7 @@
  },
  "ledighet": {
   "tabell": "13760",
-  "enhet": "% av arbeidsstyrken, sesongjustert",
+  "enhet": "% av arbeidsstyrken, trend",
   "periode": [
    "2016M10",
    "2017M10",
@@ -522,30 +522,30 @@
    "2026M10"
   ],
   "verdi": [
-   4.9,
-   4.0,
-   4.0,
-   4.3,
-   5.5,
-   3.6,
-   3.1,
+   4.7,
+   4.1,
+   3.9,
+   4.1,
+   5.3,
+   3.8,
+   3.4,
    3.7,
-   4.1,
-   4.5,
-   4.2,
+   4.0,
    4.6,
-   4.8,
-   4.8,
    4.6,
-   4.5,
    4.6,
-   4.1,
+   4.7,
+   4.7,
+   4.7,
    4.6,
-   5.0,
-   4.6
+   4.6,
+   4.6,
+   4.6,
+   4.6,
+   4.7
   ],
   "hentet": "2026-12-17",
-  "merknad": "Kjønn 0, alder 15-74, justering S"
+  "merknad": "Kjønn 0, alder 15-74, justering T (trend). Valgt 17.12.2026 fordi SSBs AKU-artikler melder trend (4,7 i oktober, 4,6 i september)."
  },
  "sysselsatte": {
   "tabell": "13760",

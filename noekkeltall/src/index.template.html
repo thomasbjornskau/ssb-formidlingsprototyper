@@ -95,7 +95,7 @@ h1{font-weight:400;font-size:clamp(26px,4.2vw,40px);margin:0 0 16px;letter-spaci
 <style>
 footer{margin-top:60px;color:var(--grey);font-size:13px;max-width:70ch}
 </style>
-<p>Prototypen viser 33 variabler for allmennheten, fordelt på 16 statistikkområder og tre emner. Samfunn er ikke tatt med. Endringene er regnet fra seriene i siden, fra uavrundede tall. Tall med ulik frekvens og ulik siste periode står side om side, så hver rad viser hvilken periode den gjelder. Pil mot venstre åpner nettverk, pil mot høyre åpner dashbord. Trykk på en variabel for å se alle fire retninger. Innholdsvisningen (↑) har fortsatt plassholdere.</p>
+<p>Prototypen viser 33 variabler for allmennheten, fordelt på 16 statistikkområder og tre emner. Samfunn er ikke tatt med. Endringene er regnet fra seriene i siden, fra uavrundede tall. Tall med ulik frekvens og ulik siste periode står side om side, så hver rad viser hvilken periode den gjelder. Pil mot venstre åpner nettverk, pil mot høyre åpner dashbord. Trykk på en variabel for å se alle fire retninger. Innholdsvisningen (↑) lenker til SSBs egne sider, samlet for hånd.</p>
 </footer>
 </main>
 
@@ -156,6 +156,8 @@ footer{margin-top:60px;color:var(--grey);font-size:13px;max-width:70ch}
 .cl li{display:grid;grid-template-columns:120px 1fr;gap:6px 20px;padding:12px 0;border-top:1px solid var(--rule)}
 .cl .ty{font-variant:small-caps;letter-spacing:.08em;color:var(--grey);font-size:15px}
 .cl b{display:block;font-weight:600;font-size:17px}
+.cl a{color:inherit;text-decoration:none}
+.cl a:hover b,.cl a:focus-visible b{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}
 @media (max-width:700px){
   .hub{grid-template-columns:1fr;grid-template-areas:"c" "u" "l" "r" "d"}
   .door.r{text-align:left}
@@ -276,15 +278,12 @@ function render(){
 
 /* ---------- De fire retningene ---------- */
 const relOf=x=>(REL[x.id]||[]).filter(i=>BY[i]).map(i=>BY[i]);
-const contentOf=x=>[
-  ['Artikkel',`Slik har ${lc(x.name)} utviklet seg`,'Tallene og bakgrunnen for dem, forklart for allmennheten.'],
-  ['Statistikkside',`${x.area}: alle tall og tabeller`,'Samlet oversikt over det som er publisert på området.'],
-  ['Analyse',`Hva påvirker ${lc(x.name)}?`,'Fordypning for viderekomne og eksperter.'],
-  ['Metode',`Slik måler vi ${lc(x.name)}`,'Kilder, definisjoner og avgrensninger.']];
+const tabLenker=x=>x.tabell.split(/[^0-9]+/).filter(Boolean).map(t=>({type:'Statistikkbank',tittel:'Tabell '+t,url:'https://www.ssb.no/statbank/table/'+t}));
+const contentOf=x=>[...x.innhold,...tabLenker(x)];
 
 function hubView(x){
   return `<div class="hub">
-  <button class="door u" data-go="innhold"><span class="dir">↑ Innhold</span><span class="sub">${contentOf(x).length} plassholdere for artikler og publikasjoner</span></button>
+  <button class="door u" data-go="innhold"><span class="dir">↑ Innhold</span><span class="sub">${contentOf(x).length} lenker til SSB.no</span></button>
   <button class="door l" data-go="nett"><span class="dir">← Nettverk</span><span class="sub">${relOf(x).length} relaterte variabler</span></button>
   <div class="core"><span class="sub">Nå</span><span class="big">${fv(x)}</span><span class="sub">${x.unit} · ${perOf(x)}</span>
     <div class="chs"><div class="ch${x.c1<0?' neg':''}"><b>${fmtC(x.c1,x.cu)}</b><span class="sub">siden ${refOf(x.c1ref)}</span></div><div class="ch${x.c2<0?' neg':''}"><b>${fmtC(x.c2,x.cu)}</b><span class="sub">${x.c2==null?'ingen femårsmåling':'siden '+refOf(x.c2ref)}</span></div></div>
@@ -355,7 +354,8 @@ function metaView(x){
   return `<dl class="dl">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl><p class="note">Tabellnummer, utregning og merknader er hentet fra prototypens kildekart. Kvalitetsbeskrivelser fra metadatasystemet er ikke koblet inn ennå.</p>`;
 }
 function contentView(x){
-  return `<ul class="cl">${contentOf(x).map(c=>`<li><span class="ty">${c[0]}</span><div><b>${c[1]}</b><span class="sub">${c[2]}</span></div></li>`).join('')}</ul><p class="note">Plassholdere. Her skal artikler og publikasjoner som beskriver variabelen komme inn, hentet fra SSBs innholdsprodukter.</p>`;
+  const li=c=>`<li><span class="ty">${c.type}</span><div><a href="${c.url}" target="_blank" rel="noopener"><b>${c.tittel}</b></a>${c.dato?`<span class="sub">${c.dato}</span>`:''}</div></li>`;
+  return `<ul class="cl">${contentOf(x).map(li).join('')}</ul><p class="note">Lenkene er samlet for hånd ${DATA.hentet.split('-').reverse().join('.')} fra søk på ssb.no, og er ikke prøvd i nettleser. Artiklene er valgt ut for hånd og er ikke koblet til SSBs publiseringskalender, så de blir eldre med tiden.</p>`;
 }
 
 /* ---------- Overlegg ---------- */

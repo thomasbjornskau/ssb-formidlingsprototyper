@@ -64,11 +64,11 @@
  },
  "ledighet": {
   "siste": "2026M10",
-  "verdi": 4.6,
+  "verdi": 4.7,
   "enhet_endring": "pp",
   "c1": 0.1,
   "c1_ref": "2025M10",
-  "c5": 1.0,
+  "c5": 0.9,
   "c5_ref": "2021M10"
  },
  "lonn": {
@@ -109,11 +109,11 @@
  },
  "lavinntekt": {
   "siste": "2024",
-  "verdi": 12.8,
+  "verdi": 11.1,
   "enhet_endring": "pp",
   "c1": 0.2,
   "c1_ref": "2023",
-  "c5": -0.3,
+  "c5": -0.1,
   "c5_ref": "2019"
  },
  "oljeinv": {

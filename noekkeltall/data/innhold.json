@@ -1,0 +1,415 @@
+{
+ "hentet": "2026-12-17",
+ "merknad": "Lenkene er samlet for hånd 17.12.2026 fra søk på ssb.no. Bare adresser som kom opp i søkeresultatene er tatt med. Ingen er åpnet og kontrollert i nettleser.",
+ "innhold": {
+  "folkemengde": [
+   {
+    "type": "Statistikk",
+    "tittel": "Befolkning",
+    "url": "https://www.ssb.no/befolkning/folketall/statistikk/befolkning"
+   }
+  ],
+  "fruktbarhet": [
+   {
+    "type": "Statistikk",
+    "tittel": "Fødte",
+    "url": "https://www.ssb.no/befolkning/fodte-og-dode/statistikk/fodte"
+   },
+   {
+    "type": "Artikkel",
+    "tittel": "Fruktbarheten fortsetter å øke",
+    "url": "https://www.ssb.no/befolkning/fodte-og-dode/statistikk/fodte/artikler/fruktbarheten-fortsetter-a-oke",
+    "dato": "12. mars 2026"
+   },
+   {
+    "type": "Artikler",
+    "tittel": "Alle artikler om fødte",
+    "url": "https://www.ssb.no/befolkning/fodte-og-dode/statistikk/fodte/artikler"
+   }
+  ],
+  "innvandrere": [
+   {
+    "type": "Artikkel",
+    "tittel": "Nær en kvart million norskfødte med innvandrerforeldre",
+    "url": "https://www.ssb.no/befolkning/innvandrere/artikler/naer-en-kvart-million-norskfodte-med-innvandrerforeldre"
+   },
+   {
+    "type": "Artikler",
+    "tittel": "Alle artikler om innvandrere og norskfødte med innvandrerforeldre",
+    "url": "https://www.ssb.no/befolkning/innvandrere/statistikk/innvandrere-og-norskfodte-med-innvandrerforeldre/artikler"
+   }
+  ],
+  "nettoinnv": [
+   {
+    "type": "Emneside",
+    "tittel": "Innvandring og innvandrere: befolkning",
+    "url": "https://www.ssb.no/innvandring-og-innvandrere/befolkning"
+   }
+  ],
+  "vgs": [
+   {
+    "type": "Statistikkbank",
+    "tittel": "Videregående: gjennomføring, tabelloversikt",
+    "url": "https://www.ssb.no/statbank/list/vgogjen"
+   }
+  ],
+  "hoyere": [
+   {
+    "type": "Statistikk",
+    "tittel": "Befolkningens utdanningsnivå",
+    "url": "https://www.ssb.no/utdanning/utdanningsniva"
+   },
+   {
+    "type": "Artikler",
+    "tittel": "Alle artikler om befolkningens utdanningsnivå",
+    "url": "https://www.ssb.no/utdanning/utdanningsniva/statistikk/befolkningens-utdanningsniva/artikler"
+   },
+   {
+    "type": "Faktaside",
+    "tittel": "Fakta om utdanning",
+    "url": "https://www.ssb.no/utdanning/faktaside/utdanning"
+   }
+  ],
+  "sysselsatte": [
+   {
+    "type": "Artikkel",
+    "tittel": "Fortsatt høy og stabil sysselsetting",
+    "url": "https://www.ssb.no/arbeid-og-lonn/sysselsetting/statistikk/arbeidskraftundersokelsen/artikler/fortsatt-hoy-og-stabil-sysselsetting"
+   },
+   {
+    "type": "Artikler",
+    "tittel": "Alle artikler om arbeidskraftundersøkelsen",
+    "url": "https://www.ssb.no/arbeid-og-lonn/sysselsetting/statistikk/arbeidskraftundersokelsen/artikler"
+   }
+  ],
+  "ledighet": [
+   {
+    "type": "Artikkel",
+    "tittel": "Arbeidsledigheten på 4,7 prosent",
+    "url": "https://www.ssb.no/arbeid-og-lonn/sysselsetting/statistikk/arbeidskraftundersokelsen/artikler/arbeidsledigheten-pa-4-7-prosent"
+   },
+   {
+    "type": "Artikler",
+    "tittel": "Alle artikler om arbeidskraftundersøkelsen",
+    "url": "https://www.ssb.no/arbeid-og-lonn/sysselsetting/statistikk/arbeidskraftundersokelsen/artikler"
+   }
+  ],
+  "lonn": [
+   {
+    "type": "Statistikk",
+    "tittel": "Lønn",
+    "url": "https://www.ssb.no/arbeid-og-lonn/lonn-og-arbeidskraftkostnader/statistikk/lonn"
+   }
+  ],
+  "godhelse": [
+   {
+    "type": "Statistikk",
+    "tittel": "Helseforhold, levekårsundersøkelsen",
+    "url": "https://www.ssb.no/helse/helseforhold-og-levevaner/statistikk/helseforhold-levekarsundersokelsen"
+   },
+   {
+    "type": "Artikkel",
+    "tittel": "Levekårsundersøkelsen om helse 2025",
+    "url": "https://www.ssb.no/helse/helseforhold-og-levevaner/artikler/levekarsundersokelsen-om-helse-2025"
+   }
+  ],
+  "roking": [
+   {
+    "type": "Statistikk",
+    "tittel": "Røykevaner (eldre adresse)",
+    "url": "https://www.ssb.no/helse/statistikker/royk/aar"
+   }
+  ],
+  "medianinntekt": [
+   {
+    "type": "Statistikk",
+    "tittel": "Inntekt og formue for husholdninger",
+    "url": "https://www.ssb.no/inntekt-og-forbruk/inntekt-og-formue/statistikk/inntekts-og-formuesstatistikk-for-husholdninger"
+   },
+   {
+    "type": "Artikler",
+    "tittel": "Alle artikler om inntekt og formue for husholdninger",
+    "url": "https://www.ssb.no/inntekt-og-forbruk/inntekt-og-formue/statistikk/inntekts-og-formuesstatistikk-for-husholdninger/artikler"
+   }
+  ],
+  "lavinntekt": [
+   {
+    "type": "Artikkel",
+    "tittel": "Flere lever med lavinntekt",
+    "url": "https://www.ssb.no/inntekt-og-forbruk/inntekt-og-formue/statistikk/inntekts-og-formuesstatistikk-for-husholdninger/artikler/flere-lever-med-lavinntekt",
+    "dato": "16. januar 2026"
+   },
+   {
+    "type": "Statistikk",
+    "tittel": "Inntekt og formue for husholdninger",
+    "url": "https://www.ssb.no/inntekt-og-forbruk/inntekt-og-formue/statistikk/inntekts-og-formuesstatistikk-for-husholdninger"
+   },
+   {
+    "type": "Artikler",
+    "tittel": "Alle artikler om inntekt og formue for husholdninger",
+    "url": "https://www.ssb.no/inntekt-og-forbruk/inntekt-og-formue/statistikk/inntekts-og-formuesstatistikk-for-husholdninger/artikler"
+   }
+  ],
+  "oljeinv": [
+   {
+    "type": "Statistikk",
+    "tittel": "Investeringer i olje og gass, industri, bergverk og kraftforsyning",
+    "url": "https://www.ssb.no/energi-og-industri/industri-og-bergverksdrift/statistikk/investeringer-i-olje-og-gass-industri-bergverk-og-kraftforsyning"
+   },
+   {
+    "type": "Artikkel",
+    "tittel": "Moderat nedgang i oljeinvesteringene i 2026",
+    "url": "https://www.ssb.no/energi-og-industri/industri-og-bergverksdrift/statistikk/investeringer-i-olje-og-gass-industri-bergverk-og-kraftforsyning/artikler/moderat-nedgang-i-oljeinvesteringene-i-2026"
+   },
+   {
+    "type": "Artikler",
+    "tittel": "Alle artikler om investeringer i olje og gass",
+    "url": "https://www.ssb.no/energi-og-industri/industri-og-bergverksdrift/statistikk/investeringer-i-olje-og-gass-industri-bergverk-og-kraftforsyning/artikler"
+   }
+  ],
+  "kraftprod": [
+   {
+    "type": "Statistikk",
+    "tittel": "Elektrisitet",
+    "url": "https://www.ssb.no/energi-og-industri/energi/statistikk/elektrisitet"
+   },
+   {
+    "type": "Artikkel",
+    "tittel": "Høyeste strømproduksjon noensinne",
+    "url": "https://www.ssb.no/energi-og-industri/energi/statistikk/elektrisitet/artikler/hoyeste-stromproduksjon-noensinne"
+   },
+   {
+    "type": "Artikler",
+    "tittel": "Alle artikler om elektrisitet",
+    "url": "https://www.ssb.no/energi-og-industri/energi/statistikk/elektrisitet/artikler"
+   }
+  ],
+  "indprod": [
+   {
+    "type": "Artikkel",
+    "tittel": "Svak vekst i industriproduksjonen",
+    "url": "https://www.ssb.no/energi-og-industri/industri-og-bergverksdrift/statistikk/produksjonsindeks-for-olje-og-gass-industri-bergverk-og-kraftforsyning/artikler/svak-vekst-i-industriproduksjonen"
+   }
+  ],
+  "indsyssel": [
+   {
+    "type": "Emneside",
+    "tittel": "Nasjonalregnskap",
+    "url": "https://www.ssb.no/nasjonalregnskap-og-konjunkturer/nasjonalregnskap"
+   },
+   {
+    "type": "Artikler",
+    "tittel": "Alle artikler om nasjonalregnskap",
+    "url": "https://www.ssb.no/nasjonalregnskap-og-konjunkturer/nasjonalregnskap/statistikk/nasjonalregnskap/artikler"
+   }
+  ],
+  "bnp": [
+   {
+    "type": "Statistikk",
+    "tittel": "Konjunkturtendensene",
+    "url": "https://www.ssb.no/nasjonalregnskap-og-konjunkturer/konjunkturer/statistikk/konjunkturtendensene"
+   },
+   {
+    "type": "Artikkel",
+    "tittel": "Moderat vekst i fastlandsøkonomien i 1. kvartal",
+    "url": "https://www.ssb.no/nasjonalregnskap-og-konjunkturer/nasjonalregnskap/statistikk/nasjonalregnskap/artikler/moderat-vekst-i-fastlands%C3%B8konomien-i-1-kvartal"
+   },
+   {
+    "type": "Artikkel",
+    "tittel": "Tilbake til normal vekst i norsk økonomi (2025)",
+    "url": "https://www.ssb.no/nasjonalregnskap-og-konjunkturer/nasjonalregnskap/statistikk/nasjonalregnskap/artikler/tilbake-til-normal-vekst-i-norsk-okonomi"
+   },
+   {
+    "type": "Artikler",
+    "tittel": "Alle artikler om nasjonalregnskap",
+    "url": "https://www.ssb.no/nasjonalregnskap-og-konjunkturer/nasjonalregnskap/statistikk/nasjonalregnskap/artikler"
+   }
+  ],
+  "konsum": [
+   {
+    "type": "Emneside",
+    "tittel": "Nasjonalregnskap",
+    "url": "https://www.ssb.no/nasjonalregnskap-og-konjunkturer/nasjonalregnskap"
+   },
+   {
+    "type": "Artikler",
+    "tittel": "Alle artikler om nasjonalregnskap",
+    "url": "https://www.ssb.no/nasjonalregnskap-og-konjunkturer/nasjonalregnskap/statistikk/nasjonalregnskap/artikler"
+   }
+  ],
+  "offkonsum": [
+   {
+    "type": "Emneside",
+    "tittel": "Nasjonalregnskap",
+    "url": "https://www.ssb.no/nasjonalregnskap-og-konjunkturer/nasjonalregnskap"
+   },
+   {
+    "type": "Artikler",
+    "tittel": "Alle artikler om nasjonalregnskap",
+    "url": "https://www.ssb.no/nasjonalregnskap-og-konjunkturer/nasjonalregnskap/statistikk/nasjonalregnskap/artikler"
+   }
+  ],
+  "igangsatte": [
+   {
+    "type": "Statistikk",
+    "tittel": "Byggeareal (eldre adresse)",
+    "url": "https://www.ssb.no/bygg-bolig-og-eiendom/statistikker/byggeareal/aar"
+   }
+  ],
+  "byggekost": [
+   {
+    "type": "Emneside",
+    "tittel": "Byggekostnadsindekser",
+    "url": "https://www.ssb.no/priser-og-prisindekser/byggekostnadsindekser"
+   }
+  ],
+  "sjomat": [
+   {
+    "type": "Statistikk",
+    "tittel": "Utenrikshandel med varer",
+    "url": "https://www.ssb.no/utenriksokonomi/utenrikshandel/statistikk/utenrikshandel-med-varer"
+   },
+   {
+    "type": "Artikkel",
+    "tittel": "Handelsoverskuddet i 2025 på det laveste nivået på fire år",
+    "url": "https://www.ssb.no/utenriksokonomi/utenrikshandel/statistikk/utenrikshandel-med-varer/artikler/handelsoverskuddet-i-2025-pa-det-laveste-nivaet-pa-fire-ar"
+   }
+  ],
+  "vareeksport": [
+   {
+    "type": "Statistikk",
+    "tittel": "Utenrikshandel med varer",
+    "url": "https://www.ssb.no/utenriksokonomi/utenrikshandel/statistikk/utenrikshandel-med-varer"
+   },
+   {
+    "type": "Artikkel",
+    "tittel": "Høyeste handelsoverskudd på nesten ett år",
+    "url": "https://www.ssb.no/utenriksokonomi/utenrikshandel/statistikk/utenrikshandel-med-varer/artikler/hoyeste-handelsoverskudd-pa-nesten-ett-ar",
+    "dato": "januar 2026"
+   }
+  ],
+  "handelsbal": [
+   {
+    "type": "Statistikk",
+    "tittel": "Utenrikshandel med varer",
+    "url": "https://www.ssb.no/utenriksokonomi/utenrikshandel/statistikk/utenrikshandel-med-varer"
+   },
+   {
+    "type": "Artikkel",
+    "tittel": "Høgaste overskot sidan 2022",
+    "url": "https://www.ssb.no/utenriksokonomi/utenriksregnskap/statistikk/utenriksregnskap/artikler/hogaste-overskot-sidan-2022"
+   }
+  ],
+  "detaljhandel": [
+   {
+    "type": "Statistikk",
+    "tittel": "Varehandelsindeksen",
+    "url": "https://www.ssb.no/varehandel-og-tjenesteyting/varehandel/statistikk/varehandelsindeksen"
+   },
+   {
+    "type": "Artikkel",
+    "tittel": "Detaljhandelen noe opp i oktober",
+    "url": "https://www.ssb.no/varehandel-og-tjenesteyting/varehandel/statistikk/varehandelsindeksen/artikler/detaljhandelen-noe-opp-i-oktober"
+   }
+  ],
+  "overnatting": [
+   {
+    "type": "Artikkel",
+    "tittel": "Fleire utanlandske overnattingar gav septemberrekord ved norske hotell",
+    "url": "https://www.ssb.no/transport-og-reiseliv/reiseliv/statistikk/overnattingar/artikler/fleire-utanlandske-overnattingar-gav-septemberrekord-ved-norske-hotell",
+    "dato": "4. november 2026"
+   },
+   {
+    "type": "Artikkel",
+    "tittel": "Juli-rekord for hotellovernattingar",
+    "url": "https://www.ssb.no/transport-og-reiseliv/reiseliv/statistikk/overnattingar/artikler/juli-rekord-for-hotellovernattingar",
+    "dato": "3. september 2026"
+   },
+   {
+    "type": "Artikler",
+    "tittel": "Alle artikler om overnattinger",
+    "url": "https://www.ssb.no/transport-og-reiseliv/reiseliv/statistikk/overnattingar/artikler"
+   }
+  ],
+  "kpi": [
+   {
+    "type": "Statistikk",
+    "tittel": "Konsumprisindeksen",
+    "url": "https://www.ssb.no/priser-og-prisindekser/konsumpriser/statistikk/konsumprisindeksen"
+   },
+   {
+    "type": "Artikler",
+    "tittel": "Alle artikler om konsumprisindeksen",
+    "url": "https://www.ssb.no/priser-og-prisindekser/konsumpriser/statistikk/konsumprisindeksen/artikler"
+   }
+  ],
+  "boligpris": [
+   {
+    "type": "Statistikk",
+    "tittel": "Prisindeks for brukte boliger",
+    "url": "https://www.ssb.no/priser-og-prisindekser/boligpriser-og-boligprisindekser/statistikk/prisindeks-for-brukte-boliger"
+   },
+   {
+    "type": "Artikkel",
+    "tittel": "Boligprisene opp 0,5 prosent",
+    "url": "https://www.ssb.no/priser-og-prisindekser/boligpriser-og-boligprisindekser/statistikk/prisindeks-for-brukte-boliger/artikler/endring-i-boligpris",
+    "dato": "12. oktober 2026"
+   },
+   {
+    "type": "Artikkel",
+    "tittel": "Hvor mye dyrere har norske boliger blitt de siste 10 årene?",
+    "url": "https://www.ssb.no/priser-og-prisindekser/boligpriser-og-boligprisindekser/artikler/hvor-mye-dyrere-har-norske-boliger-blitt-de-siste-10-arene"
+   }
+  ],
+  "skattetrykk": [
+   {
+    "type": "Statistikk",
+    "tittel": "Offentlig forvaltnings inntekter og utgifter",
+    "url": "https://www.ssb.no/offentlig-sektor/offentlig-forvaltning/statistikk/offentlig-forvaltnings-inntekter-og-utgifter"
+   },
+   {
+    "type": "Rapport",
+    "tittel": "Skattetrykk og offentlige utgifter",
+    "url": "https://www.ssb.no/nasjonalregnskap-og-konjunkturer/konjunkturer/artikler/skattetrykk-og-offentlige-utgifter",
+    "dato": "31. mars 2025"
+   }
+  ],
+  "gjeld": [
+   {
+    "type": "Artikkel",
+    "tittel": "Stabil innenlandsk gjeldsvekst",
+    "url": "https://www.ssb.no/bank-og-finansmarked/finansielle-indikatorer/statistikk/kredittindikator/artikler/innenlandsk-gjeld"
+   },
+   {
+    "type": "Artikler",
+    "tittel": "Alle artikler om kredittindikatoren",
+    "url": "https://www.ssb.no/bank-og-finansmarked/finansielle-indikatorer/statistikk/kredittindikator/artikler"
+   }
+  ],
+  "boliglan": [
+   {
+    "type": "Statistikk",
+    "tittel": "Renter i banker og kredittforetak",
+    "url": "https://www.ssb.no/bank-og-finansmarked/finansinstitusjoner-og-andre-finansielle-foretak/statistikk/renter-i-banker-og-kredittforetak"
+   },
+   {
+    "type": "Artikkel",
+    "tittel": "Renteutvikling",
+    "url": "https://www.ssb.no/bank-og-finansmarked/finansinstitusjoner-og-andre-finansielle-foretak/statistikk/renter-i-banker-og-kredittforetak/artikler/renteutvikling",
+    "dato": "27. november 2026"
+   }
+  ],
+  "gardsbruk": [
+   {
+    "type": "Statistikk",
+    "tittel": "Gardsbruk, jordbruksareal og husdyr",
+    "url": "https://www.ssb.no/jord-skog-jakt-og-fiskeri/jordbruk/statistikk/gardsbruk-jordbruksareal-og-husdyr"
+   },
+   {
+    "type": "Artikkel",
+    "tittel": "Stabilt jordbruksareal trass færre jordbruksbedrifter",
+    "url": "https://www.ssb.no/jord-skog-jakt-og-fiskeri/jordbruk/artikler/stabilt-jordbruksareal-trass-faerre-jordbruksbedrifter"
+   }
+  ]
+ }
+}

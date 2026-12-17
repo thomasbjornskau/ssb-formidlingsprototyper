@@ -268,8 +268,6 @@
      "15-74"
     ],
     "Justering": [
-     "S",
-     "3MGG",
      "T"
     ],
     "ContentsCode": [
@@ -279,7 +277,7 @@
      "top(n)"
     ]
    },
-   "utregning": "ingen",
+   "utregning": "ingen; trend (T)",
    "test": {
     "2026M06": 4.6,
     "2026M07": 4.1,
@@ -287,7 +285,7 @@
     "2026M09": 5.0,
     "2026M10": 4.6
    },
-   "merknad": "Sesongjusterte månedstall svinger 0,4 til 0,9 prosentpoeng. Vurder trend (T) eller glidende gjennomsnitt (3MGG) som hovedtall. VALGT 17.12.: sesongjustert månedstall (S) som hovedtall, fordi 3-måneders gjennomsnitt (3MGG) ikke finnes for siste måned (.. for 2026M10; 4,8 for september). Trend vises i dashbordet."
+   "merknad": "RETTET 17.12.2026: hovedtall er trend (T), ikke sesongjustert (S). SSBs AKU-artikler melder trend: 4,7 % i oktober og 4,6 % i september. Sesongjustert månedstall (S) var 4,6 i oktober og 5,0 i september, 3-måneders gjennomsnitt (3MGG) mangler for oktober (`..`), ikke sesongjustert (IS) 4,4. Den første kilden brukte S, som svinger mer."
   },
   {
    "id": "lonn",
@@ -425,7 +423,7 @@
    "siste_periode": "2024",
    "filter": {
     "ContentsCode": [
-     "EU2Alle"
+     "EU2AlleB"
     ],
     "Tid": [
      "top(n)"
@@ -437,7 +435,7 @@
     "2023": 12.6,
     "2024": 12.8
    },
-   "merknad": "Koden er lest fra csv-overskriften. EU1Alle gir 7,0 og EU2Alle gir 12,8; bekreft at EU2 er 60-prosentgrensen. Nyeste år er 2024. BEKREFTET 17.12.: EU2Alle = EU-skala 60 prosent, alle personer. Valgt som hovedtall."
+   "merknad": "RETTET 17.12.2026: hovedtall er EU2AlleB (EU-skala 60 %, uten studenthusholdninger), 11,1 % i 2024, slik SSB melder det i «Flere lever med lavinntekt». EU2Alle (med studenter) gir 12,8 %, EU1Alle 7,0 %. Første valg i prototypen var EU2Alle."
   },
   {
    "id": "oljeinv",

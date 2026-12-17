@@ -103,11 +103,25 @@ def lag():
     serier = json.loads((DATA / "serier.json").read_text(encoding="utf8"))
     vis = json.loads((DATA / "variabler.json").read_text(encoding="utf8"))["variabler"]
     opp = json.loads((DATA / "oppdatert.json").read_text(encoding="utf8"))["tabeller"]
+    innh = json.loads((DATA / "innhold.json").read_text(encoding="utf8"))["innhold"]
     ids = [v["id"] for v in vis]
     if len(ids) != len(set(ids)):
         feil("dobbel id i variabler.json")
     if set(ids) != set(serier) or set(ids) != set(kilder):
         feil(f"variabler, serier og kilder er ikke de samme: {set(ids) ^ set(serier)} {set(ids) ^ set(kilder)}")
+    if set(innh) != set(ids):
+        feil(f"innhold.json og variabler.json er ikke de samme: {set(innh) ^ set(ids)}")
+    for vid, liste in innh.items():
+        if not liste:
+            feil(f"{vid}: ingen innholdslenker")
+        urls = [c["url"] for c in liste]
+        if len(urls) != len(set(urls)):
+            feil(f"{vid}: dobbel lenke i innhold.json")
+        for c in liste:
+            if not c["url"].startswith("https://www.ssb.no/") or " " in c["url"]:
+                feil(f"{vid}: ugyldig lenke {c['url']}")
+            if not c.get("tittel") or not c.get("type"):
+                feil(f"{vid}: lenke uten tittel eller type")
     ut, nye = [], {}
     for v in vis:
         vid, s = v["id"], serier[v["id"]]
@@ -135,7 +149,7 @@ def lag():
             "c1": c1, "c1ref": r1, "c2": c5, "c2ref": r5, "cu": v["endring"],
             "noter": v["noter"], "rel": v["rel"], "tabell": s["tabell"], "hentet": s["hentet"],
             "utregning": kilder[vid]["utregning"], "frekvens": kilder[vid]["frekvens"],
-            "ujevn": ujevn, "oppdatert": oppdatert,
+            "ujevn": ujevn, "oppdatert": oppdatert, "innhold": innh[vid],
             "ser": {"lab": s["periode"], "t": t, "v": [round(x / v["div"], 6) for x in s["verdi"]]},
         })
     return ut, nye
