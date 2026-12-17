@@ -1,0 +1,45 @@
+# Sjekker innholdslenkene i noekkeltall/data/innhold.json mot ssb.no hver mandag,
+# bygger på nytt (lenker som feiler skjules i bygget) og committer endringene til main.
+# Kan også startes for hånd: Actions > Lenkesjekk > Run workflow.
+# Hvis mer enn halvparten av lenkene feiler, antas det at ssb.no blokkerer GitHub eller at nettet er nede,
+# og ingenting committes.
+name: Lenkesjekk
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sjekk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sjekk lenkene
+        id: sjekk
+        run: |
+          set +e
+          python3 -I noekkeltall/scripts/sjekk_lenker.py
+          echo "kode=$?" >> "$GITHUB_OUTPUT"
+      - name: Stopp hvis sjekken ikke var til å stole på
+        if: steps.sjekk.outputs.kode == '2'
+        run: |
+          echo "::error::Mer enn halvparten av lenkene feilet. Ingenting er committet."
+          exit 1
+      - name: Bygg på nytt
+        run: python felles/bygg.py noekkeltall
+      - name: Commit hvis noe er endret
+        run: |
+          git config user.name "lenkesjekk"
+          git config user.email "actions@users.noreply.github.com"
+          git add noekkeltall/data/lenkesjekk.json noekkeltall/index.html
+          if git diff --cached --quiet; then echo "Ingen endringer"; else
+            git commit -m "noekkeltall: lenkesjekk $(date -u +%F)"
+            git push
+          fi
