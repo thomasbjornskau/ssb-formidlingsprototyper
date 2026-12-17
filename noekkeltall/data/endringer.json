@@ -1,0 +1,299 @@
+{
+ "folkemengde": {
+  "siste": "2026",
+  "verdi": 5627400,
+  "enhet_endring": "%",
+  "c1": 0.6,
+  "c1_ref": "2025",
+  "c5": 4.4,
+  "c5_ref": "2021"
+ },
+ "fruktbarhet": {
+  "siste": "2025",
+  "verdi": 1.48,
+  "enhet_endring": "%",
+  "c1": 2.8,
+  "c1_ref": "2024",
+  "c5": 0.0,
+  "c5_ref": "2020"
+ },
+ "innvandrere": {
+  "siste": "2026",
+  "verdi": 17.54,
+  "enhet_endring": "pp",
+  "c1": 0.3,
+  "c1_ref": "2025",
+  "c5": 2.7,
+  "c5_ref": "2021"
+ },
+ "nettoinnv": {
+  "siste": "2025",
+  "verdi": 22324,
+  "enhet_endring": "%",
+  "c1": -34.6,
+  "c1_ref": "2024",
+  "c5": 97.0,
+  "c5_ref": "2020"
+ },
+ "vgs": {
+  "siste": "2019-2025",
+  "verdi": 81.83,
+  "enhet_endring": "pp",
+  "c1": -0.2,
+  "c1_ref": "2018-2024",
+  "c5": 2.2,
+  "c5_ref": "2014-2020"
+ },
+ "hoyere": {
+  "siste": "2025",
+  "verdi": 46.45,
+  "enhet_endring": "pp",
+  "c1": 0.7,
+  "c1_ref": "2024",
+  "c5": 3.9,
+  "c5_ref": "2020"
+ },
+ "sysselsatte": {
+  "siste": "2026M10",
+  "verdi": 2913,
+  "enhet_endring": "%",
+  "c1": -0.1,
+  "c1_ref": "2025M10",
+  "c5": 3.4,
+  "c5_ref": "2021M10"
+ },
+ "ledighet": {
+  "siste": "2026M10",
+  "verdi": 4.6,
+  "enhet_endring": "pp",
+  "c1": 0.1,
+  "c1_ref": "2025M10",
+  "c5": 1.0,
+  "c5_ref": "2021M10"
+ },
+ "lonn": {
+  "siste": "2025",
+  "verdi": 62070,
+  "enhet_endring": "%",
+  "c1": 4.5,
+  "c1_ref": "2024",
+  "c5": 27.3,
+  "c5_ref": "2020"
+ },
+ "godhelse": {
+  "siste": "2025",
+  "verdi": 76,
+  "enhet_endring": "pp",
+  "c1": -3.0,
+  "c1_ref": "2019",
+  "c5": null,
+  "c5_ref": null
+ },
+ "roking": {
+  "siste": "2026",
+  "verdi": 6,
+  "enhet_endring": "pp",
+  "c1": -1.0,
+  "c1_ref": "2025",
+  "c5": -2.0,
+  "c5_ref": "2021"
+ },
+ "medianinntekt": {
+  "siste": "2024",
+  "verdi": 485200,
+  "enhet_endring": "%",
+  "c1": 6.7,
+  "c1_ref": "2023",
+  "c5": 27.7,
+  "c5_ref": "2019"
+ },
+ "lavinntekt": {
+  "siste": "2024",
+  "verdi": 12.8,
+  "enhet_endring": "pp",
+  "c1": 0.2,
+  "c1_ref": "2023",
+  "c5": -0.3,
+  "c5_ref": "2019"
+ },
+ "oljeinv": {
+  "siste": "2026K3",
+  "verdi": 264659,
+  "enhet_endring": "%",
+  "c1": -2.0,
+  "c1_ref": "2025K3",
+  "c5": null,
+  "c5_ref": null
+ },
+ "kraftprod": {
+  "siste": "2025",
+  "verdi": 161793,
+  "enhet_endring": "%",
+  "c1": 3.0,
+  "c1_ref": "2024",
+  "c5": 4.9,
+  "c5_ref": "2020"
+ },
+ "indprod": {
+  "siste": "2026M10",
+  "verdi": 105.9,
+  "enhet_endring": "%",
+  "c1": -1.8,
+  "c1_ref": "2025M10",
+  "c5": 5.0,
+  "c5_ref": "2021M10"
+ },
+ "indsyssel": {
+  "siste": "2026K3",
+  "verdi": 238.8,
+  "enhet_endring": "%",
+  "c1": 0.5,
+  "c1_ref": "2025K3",
+  "c5": 7.3,
+  "c5_ref": "2021K3"
+ },
+ "igangsatte": {
+  "siste": "2026",
+  "verdi": 19566,
+  "enhet_endring": "%",
+  "c1": 4.4,
+  "c1_ref": "2025",
+  "c5": -28.8,
+  "c5_ref": "2021"
+ },
+ "byggekost": {
+  "siste": "2026M11",
+  "verdi": 162.1,
+  "enhet_endring": "%",
+  "c1": 4.5,
+  "c1_ref": "2025M11",
+  "c5": 22.8,
+  "c5_ref": "2021M11"
+ },
+ "sjomat": {
+  "siste": "2026",
+  "verdi": 160359430,
+  "enhet_endring": "%",
+  "c1": 1.2,
+  "c1_ref": "2025",
+  "c5": 52.8,
+  "c5_ref": "2021"
+ },
+ "gardsbruk": {
+  "siste": "2025",
+  "verdi": 36439,
+  "enhet_endring": "%",
+  "c1": -0.8,
+  "c1_ref": "2024",
+  "c5": -5.9,
+  "c5_ref": "2020"
+ },
+ "detaljhandel": {
+  "siste": "2026M10",
+  "verdi": 95.7,
+  "enhet_endring": "%",
+  "c1": -0.3,
+  "c1_ref": "2025M10",
+  "c5": -4.2,
+  "c5_ref": "2021M10"
+ },
+ "overnatting": {
+  "siste": "2026M10",
+  "verdi": 2272048,
+  "enhet_endring": "%",
+  "c1": 3.7,
+  "c1_ref": "2025M10",
+  "c5": 18.3,
+  "c5_ref": "2021M10"
+ },
+ "bnp": {
+  "siste": "2025",
+  "verdi": 4439839,
+  "enhet_endring": "%",
+  "c1": 5.1,
+  "c1_ref": "2024",
+  "c5": 38.8,
+  "c5_ref": "2020"
+ },
+ "konsum": {
+  "siste": "2025",
+  "verdi": 2205808,
+  "enhet_endring": "%",
+  "c1": 5.7,
+  "c1_ref": "2024",
+  "c5": 39.3,
+  "c5_ref": "2020"
+ },
+ "kpi": {
+  "siste": "2026M11",
+  "verdi": 104.2,
+  "enhet_endring": "%",
+  "c1": 3.3,
+  "c1_ref": "2025M11",
+  "c5": 21.4,
+  "c5_ref": "2021M11"
+ },
+ "boligpris": {
+  "siste": "2026K3",
+  "verdi": 158.3,
+  "enhet_endring": "%",
+  "c1": 3.3,
+  "c1_ref": "2025K3",
+  "c5": 16.0,
+  "c5_ref": "2021K3"
+ },
+ "skattetrykk": {
+  "siste": "2025",
+  "verdi": 38.8,
+  "enhet_endring": "pp",
+  "c1": 0.0,
+  "c1_ref": "2024",
+  "c5": 1.3,
+  "c5_ref": "2020"
+ },
+ "offkonsum": {
+  "siste": "2025",
+  "verdi": 1250454,
+  "enhet_endring": "%",
+  "c1": 4.9,
+  "c1_ref": "2024",
+  "c5": 37.1,
+  "c5_ref": "2020"
+ },
+ "vareeksport": {
+  "siste": "2026",
+  "verdi": 2031317,
+  "enhet_endring": "%",
+  "c1": 23.8,
+  "c1_ref": "2025",
+  "c5": 60.1,
+  "c5_ref": "2021"
+ },
+ "handelsbal": {
+  "siste": "2026",
+  "verdi": 963868,
+  "enhet_endring": "%",
+  "c1": 54.9,
+  "c1_ref": "2025",
+  "c5": 94.6,
+  "c5_ref": "2021"
+ },
+ "gjeld": {
+  "siste": "2026K3",
+  "verdi": 204.0,
+  "enhet_endring": "pp",
+  "c1": -4.7,
+  "c1_ref": "2025K3",
+  "c5": -24.4,
+  "c5_ref": "2021K3"
+ },
+ "boliglan": {
+  "siste": "2026M10",
+  "verdi": 5.39,
+  "enhet_endring": "pp",
+  "c1": 0.3,
+  "c1_ref": "2025M10",
+  "c5": 3.5,
+  "c5_ref": "2021M10"
+ }
+}

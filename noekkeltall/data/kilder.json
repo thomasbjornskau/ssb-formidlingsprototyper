@@ -1,0 +1,1040 @@
+{
+ "versjon": "0.1",
+ "dato": "2026-12-17",
+ "merknad": "Kildekart for de 33 variablene som vises for allmennheten. status: verifisert = spørring testet og tall hentet; kandidat = tabell funnet, filter ikke ferdig; ikke_funnet = ingen tabell funnet ennå. Hent flere statistikkvariabler per spørring som csv (json-stat2 gjennom tilkoblingen mister rader).",
+ "datasett": [
+  {
+   "id": "folkemengde",
+   "emne": "Person",
+   "omraade": "Befolkning",
+   "begrep": "Folkemengde",
+   "status": "verifisert",
+   "tabell": "05277",
+   "frekvens": "årlig (1.1.)",
+   "siste_periode": "2026",
+   "filter": {
+    "ContentsCode": [
+     "*"
+    ],
+    "Tid": [
+     "top(n)"
+    ]
+   },
+   "utregning": "ingen; region, alder og kjønn elimineres til totalt",
+   "test": {
+    "2024": 5550204,
+    "2025": 5594340,
+    "2026": 5627400
+   },
+   "merknad": "Tallet er per 1. januar, ikke ved årets slutt. Endring 2025 til 2026: +0,6 %. Femårsverdi (2021) ikke hentet."
+  },
+  {
+   "id": "fruktbarhet",
+   "emne": "Person",
+   "omraade": "Befolkning",
+   "begrep": "Samlet fruktbarhetstall",
+   "status": "verifisert",
+   "tabell": "04232",
+   "frekvens": "årlig",
+   "siste_periode": "2025",
+   "filter": {
+    "Region": [
+     "0"
+    ],
+    "ContentsCode": [
+     "SamlFruktbarhets"
+    ],
+    "Tid": [
+     "top(n)"
+    ]
+   },
+   "utregning": "ingen",
+   "test": {
+    "2020": 1.48,
+    "2021": 1.55,
+    "2022": 1.41,
+    "2023": 1.4,
+    "2024": 1.44,
+    "2025": 1.48
+   },
+   "merknad": "Endring siste år +2,8 %, siste 5 år 0,0 %. Eksempeltallene i skissen (fall på 13 %) stemmer ikke."
+  },
+  {
+   "id": "innvandrere",
+   "emne": "Person",
+   "omraade": "Innvandring",
+   "begrep": "Innvandrere",
+   "status": "verifisert",
+   "tabell": "09817",
+   "frekvens": "årlig",
+   "siste_periode": "2026",
+   "filter": {
+    "Region": [
+     "0"
+    ],
+    "InnvandrKat": [
+     "B"
+    ],
+    "Landbakgrunn": [
+     "999"
+    ],
+    "ContentsCode": [
+     "AndelBefolkning"
+    ],
+    "Tid": [
+     "top(n)"
+    ]
+   },
+   "utregning": "endring i prosentpoeng",
+   "test": {
+    "2021": 14.84,
+    "2024": 16.78,
+    "2025": 17.25,
+    "2026": 17.54
+   },
+   "merknad": "Landbakgrunn er obligatorisk variabel. Kategori B er innvandrere alene, B-C inkluderer norskfødte med innvandrerforeldre."
+  },
+  {
+   "id": "nettoinnv",
+   "emne": "Person",
+   "omraade": "Innvandring",
+   "begrep": "Netto innvandring",
+   "status": "verifisert",
+   "tabell": "05394",
+   "frekvens": "årlig (kvartalsvis i 11327)",
+   "siste_periode": "2025",
+   "filter": {
+    "ContentsCode": [
+     "*"
+    ],
+    "Tid": [
+     "top(n)"
+    ]
+   },
+   "utregning": "ingen; bruk kolonnen Netto",
+   "test": {
+    "2023": 52578,
+    "2024": 34109,
+    "2025": 22324
+   },
+   "merknad": "Endring siste år -34,6 %. Statsborgerskap elimineres til totalt. Femårsverdi ikke hentet."
+  },
+  {
+   "id": "vgs",
+   "emne": "Person",
+   "omraade": "Utdanning",
+   "begrep": "Fullført videregående",
+   "status": "verifisert",
+   "tabell": "14871",
+   "frekvens": "årlig (kohorter)",
+   "siste_periode": "2019-2025",
+   "filter": {
+    "FullforingVGO": [
+     "5",
+     "1a",
+     "2a"
+    ],
+    "ContentsCode": [
+     "Personer"
+    ],
+    "Tid": [
+     "*"
+    ]
+   },
+   "utregning": "andel fullført = (1a + 2a) / I alt (5); endring i prosentpoeng mellom kohorter; siste 5 år = kohorten 2014-2020",
+   "test": {
+    "personer_2019-2025": {
+     "alle": 65293,
+     "fullfort_normert": 47042,
+     "fullfort_over_normert": 6385
+    },
+    "andel_fullfort_prosent": {
+     "2014-2020": 79.64,
+     "2018-2024": 82.07,
+     "2019-2025": 81.83
+    }
+   },
+   "merknad": "Andel som har fullført videregående med studie- eller yrkeskompetanse (på normert tid eller senere): 81,8 % for kohorten 2019–2025, −0,2 pp mot 2018–2024 og +2,2 pp mot 2014–2020. Tid er et intervall (kohort), ikke et år; tolkningen «startet vg1 første år, status etter fem/seks år» må bekreftes mot Om statistikken. Andel på normert tid alene er 72,0 %. Gruppene 4b (planlagt grunnkompetanse, 2,6 %) og de som fortsatt er i opplæring regnes ikke som fullført."
+  },
+  {
+   "id": "hoyere",
+   "emne": "Person",
+   "omraade": "Utdanning",
+   "begrep": "Høyere utdanning",
+   "status": "verifisert",
+   "tabell": "09599",
+   "frekvens": "årlig",
+   "siste_periode": "2025",
+   "filter": {
+    "UtdanNivaa": [
+     "TOT",
+     "6",
+     "7-8"
+    ],
+    "Alder": [
+     "25-29",
+     "30-34",
+     "35-39",
+     "40-49",
+     "50-59",
+     "60-66"
+    ],
+    "ContentsCode": [
+     "InnvNo"
+    ],
+    "Tid": [
+     "top(11)"
+    ]
+   },
+   "utregning": "andel 25–66 år = (nivå 6 + nivå 7-8) / alle, summert over aldersgruppene 25-29 til 60-66; endring i prosentpoeng",
+   "test": {
+    "antall_16plus": {
+     "2020": {
+      "kort": 1082406,
+      "lang": 465623,
+      "alle": 4412630
+     },
+     "2024": {
+      "kort": 1170834,
+      "lang": 577596,
+      "alle": 4627189
+     },
+     "2025": {
+      "kort": 1180349,
+      "lang": 606586,
+      "alle": 4669454
+     }
+    },
+    "andel_prosent": {
+     "2015": 31.97,
+     "2020": 35.08,
+     "2023": 37.22,
+     "2024": 37.79,
+     "2025": 38.27
+    }
+   },
+   "merknad": "VALGT 17.12.: 25–66 år (ikke 16+). 46.45 % i 2025, 0.7 pp siste år, 3.9 pp siden 2020. Regnes fra antall; publisert prosent er avrundet."
+  },
+  {
+   "id": "sysselsatte",
+   "emne": "Person",
+   "omraade": "Arbeid og lønn",
+   "begrep": "Sysselsatte",
+   "status": "verifisert",
+   "tabell": "13760",
+   "frekvens": "månedlig",
+   "siste_periode": "2026M10",
+   "filter": {
+    "Kjonn": [
+     "0"
+    ],
+    "Alder": [
+     "15-74"
+    ],
+    "Justering": [
+     "S"
+    ],
+    "ContentsCode": [
+     "Sysselsatte"
+    ],
+    "Tid": [
+     "top(n)"
+    ]
+   },
+   "utregning": "ingen",
+   "test": {
+    "2026M06": 2916,
+    "2026M07": 2942,
+    "2026M08": 2922,
+    "2026M09": 2929,
+    "2026M10": 2913
+   },
+   "merknad": "Enhet 1000 personer. Alternativ: 11154 (nasjonalregnskap, 2 952 000 i 2026K3). Velg én definisjon. Nasjonalregnskapet (09175) gir 3 068,9 tusen i 2026K3 (personer, inkl. utenlandske arbeidstakere i Norge); AKU og NR er ulike definisjoner. VALGT 17.12.: AKU som hovedtall (samme kilde som ledighet). Industri bruker nasjonalregnskapet og merkes slik."
+  },
+  {
+   "id": "ledighet",
+   "emne": "Person",
+   "omraade": "Arbeid og lønn",
+   "begrep": "Arbeidsledighet",
+   "status": "verifisert",
+   "tabell": "13760",
+   "frekvens": "månedlig",
+   "siste_periode": "2026M10",
+   "filter": {
+    "Kjonn": [
+     "0"
+    ],
+    "Alder": [
+     "15-74"
+    ],
+    "Justering": [
+     "S",
+     "3MGG",
+     "T"
+    ],
+    "ContentsCode": [
+     "ArbledProsArbstyrk"
+    ],
+    "Tid": [
+     "top(n)"
+    ]
+   },
+   "utregning": "ingen",
+   "test": {
+    "2026M06": 4.6,
+    "2026M07": 4.1,
+    "2026M08": 4.6,
+    "2026M09": 5.0,
+    "2026M10": 4.6
+   },
+   "merknad": "Sesongjusterte månedstall svinger 0,4 til 0,9 prosentpoeng. Vurder trend (T) eller glidende gjennomsnitt (3MGG) som hovedtall. VALGT 17.12.: sesongjustert månedstall (S) som hovedtall, fordi 3-måneders gjennomsnitt (3MGG) ikke finnes for siste måned (.. for 2026M10; 4,8 for september). Trend vises i dashbordet."
+  },
+  {
+   "id": "lonn",
+   "emne": "Person",
+   "omraade": "Arbeid og lønn",
+   "begrep": "Månedslønn",
+   "status": "verifisert",
+   "tabell": "12524",
+   "frekvens": "årlig",
+   "siste_periode": "2025",
+   "filter": {
+    "MaaleMetode": [
+     "02",
+     "01"
+    ],
+    "ContentsCode": [
+     "Manedslonn"
+    ],
+    "Tid": [
+     "from(2015)"
+    ]
+   },
+   "utregning": "ingen",
+   "test": {
+    "gjennomsnitt": {
+     "2020": 48750,
+     "2023": 56360,
+     "2024": 59370,
+     "2025": 62070
+    },
+    "median": {
+     "2024": 53490,
+     "2025": 55800
+    }
+   },
+   "merknad": "Gjennomsnittlig månedslønn, alle sektorer, næringer, begge kjønn, alle arbeidstider (eliminerte variabler gir totalen; bekreft mot publisert tall). Endring siste år +4,5 %, siste 5 år +27,3 %. Median 55 800 (+4,3 %). Obligatoriske variabler: MaaleMetode, ContentsCode, Tid. Tabellen dekker 2015–2025, oppdatert 2026-02-05. Månedslønn er lønn per måned for lønnstakere, ikke inntekt per innbygger."
+  },
+  {
+   "id": "godhelse",
+   "emne": "Person",
+   "omraade": "Helse og omsorg",
+   "begrep": "Selvopplevd god helse",
+   "status": "verifisert",
+   "tabell": "11190",
+   "frekvens": "uregelmessig (levekårsundersøkelsen)",
+   "siste_periode": "2025",
+   "filter": {
+    "Levekaar": [
+     "61"
+    ],
+    "ContentsCode": [
+     "Sykelighet"
+    ],
+    "Tid": [
+     "*"
+    ]
+   },
+   "utregning": "ingen; andel i prosent, hele tall",
+   "test": {
+    "1998": 81,
+    "2008": 81,
+    "2012": 76,
+    "2015": 80,
+    "2019": 79,
+    "2025": 76,
+    "antall_svar_2025": 5711
+   },
+   "merknad": "Andel som oppgir svært god eller god helse (begge kjønn, alle aldre 16–79): 76 % i 2025, −3 pp mot 2019 og −5 pp mot 2008. Tabellen har bare åtte år (1998, 2002, 2005, 2008, 2012, 2015, 2019, 2025), så «siste år» betyr forrige måling (2019, seks år tilbake) og «siste 5 år» finnes ikke. Hele prosent. Utvalgsundersøkelse (5 711 svar i 2025). Dårlig helse: kode 62 (8 %)."
+  },
+  {
+   "id": "roking",
+   "emne": "Person",
+   "omraade": "Helse og omsorg",
+   "begrep": "Daglig røyking",
+   "status": "verifisert",
+   "tabell": "05307",
+   "frekvens": "årlig",
+   "siste_periode": "2026",
+   "filter": {
+    "Alder": [
+     "999C"
+    ],
+    "ContentsCode": [
+     "Dagroyk"
+    ],
+    "Tid": [
+     "top(n)"
+    ]
+   },
+   "utregning": "ingen; endring i prosentpoeng",
+   "test": {
+    "2015": 13,
+    "2020": 9,
+    "2021": 8,
+    "2024": 8,
+    "2025": 7,
+    "2026": 6,
+    "antall_respondenter_2026": 4660
+   },
+   "merknad": "Andel dagligrøykere, 16–79 år: 6 % i 2026, −1 pp siste år og −2 pp siden 2021 (13 % i 2015). Publisert som hele prosent, så en endring på ett poeng er innenfor utvalgsusikkerheten (4 660 respondenter). Av-og-til-røykere (AvogTil) er 9 %. Eliminert kjønn gir begge kjønn."
+  },
+  {
+   "id": "medianinntekt",
+   "emne": "Person",
+   "omraade": "Inntekt og levekår",
+   "begrep": "Median husholdningsinntekt",
+   "status": "verifisert",
+   "tabell": "14484",
+   "frekvens": "årlig",
+   "siste_periode": "2024",
+   "filter": {
+    "ContentsCode": [
+     "InntSkattNominellEU"
+    ],
+    "Tid": [
+     "top(n)"
+    ]
+   },
+   "utregning": "ingen",
+   "test": {
+    "2022": 421500,
+    "2023": 454900,
+    "2024": 485200
+   },
+   "merknad": "Koden er lest fra csv-overskriften, bekreft mot metadata. Husholdningstype elimineres. Nyeste år er 2024."
+  },
+  {
+   "id": "lavinntekt",
+   "emne": "Person",
+   "omraade": "Inntekt og levekår",
+   "begrep": "Lavinntekt",
+   "status": "verifisert",
+   "tabell": "06801",
+   "frekvens": "årlig",
+   "siste_periode": "2024",
+   "filter": {
+    "ContentsCode": [
+     "EU2Alle"
+    ],
+    "Tid": [
+     "top(n)"
+    ]
+   },
+   "utregning": "endring i prosentpoeng",
+   "test": {
+    "2022": 12.7,
+    "2023": 12.6,
+    "2024": 12.8
+   },
+   "merknad": "Koden er lest fra csv-overskriften. EU1Alle gir 7,0 og EU2Alle gir 12,8; bekreft at EU2 er 60-prosentgrensen. Nyeste år er 2024. BEKREFTET 17.12.: EU2Alle = EU-skala 60 prosent, alle personer. Valgt som hovedtall."
+  },
+  {
+   "id": "oljeinv",
+   "emne": "Næringer",
+   "omraade": "Olje, gass og energi",
+   "begrep": "Investeringer i olje og gass",
+   "status": "verifisert",
+   "tabell": "09602",
+   "frekvens": "kvartalsvis",
+   "siste_periode": "2026K3",
+   "filter": {
+    "ContentsCode": [
+     "*"
+    ],
+    "Tid": [
+     "top(n)"
+    ]
+   },
+   "utregning": "sum av siste fire kvartaler",
+   "test": {
+    "2025K4": 71603,
+    "2026K1": 61526,
+    "2026K2": 69214,
+    "2026K3": 62316
+   },
+   "merknad": "Mill. kr. Sum siste fire kvartaler: 264 659. Bekreft at investeringsart elimineres til totalt."
+  },
+  {
+   "id": "kraftprod",
+   "emne": "Næringer",
+   "omraade": "Olje, gass og energi",
+   "begrep": "Kraftproduksjon",
+   "status": "verifisert",
+   "tabell": "08307",
+   "frekvens": "årlig (14091 er månedlig)",
+   "siste_periode": "2025",
+   "filter": {
+    "ContentsCode": [
+     "ProdTotal"
+    ],
+    "Tid": [
+     "top(n)"
+    ]
+   },
+   "utregning": "GWh til TWh",
+   "test": {
+    "2023": 153973,
+    "2024": 157136,
+    "2025": 161793
+   },
+   "merknad": "Endring siste år +3,0 %."
+  },
+  {
+   "id": "indprod",
+   "emne": "Næringer",
+   "omraade": "Industri",
+   "begrep": "Industriproduksjon",
+   "status": "verifisert",
+   "tabell": "07095",
+   "frekvens": "månedlig",
+   "siste_periode": "2026M10",
+   "filter": {
+    "ContentsCode": [
+     "Sesongjustert"
+    ],
+    "Tid": [
+     "top(n)"
+    ]
+   },
+   "utregning": "ingen",
+   "test": {
+    "2026M08": 106.2
+   },
+   "merknad": "Indeks 2021=100. Bare august hentet pga. radtapet. Bekreft at næring/varetype elimineres til industri i alt."
+  },
+  {
+   "id": "indsyssel",
+   "emne": "Næringer",
+   "omraade": "Industri",
+   "begrep": "Sysselsatte i industri",
+   "status": "verifisert",
+   "tabell": "09175",
+   "frekvens": "kvartalsvis",
+   "siste_periode": "2026K3",
+   "filter": {
+    "NACE": [
+     "nr23ind"
+    ],
+    "ContentsCode": [
+     "Sysselsatte"
+    ],
+    "Tid": [
+     "top(n)"
+    ]
+   },
+   "utregning": "ingen; samme kvartal ett og fem år tidligere (sesongjustert alternativ: SysselsSesJust)",
+   "test": {
+    "ujustert_1000": {
+     "2021K3": 222.5,
+     "2025K3": 237.6,
+     "2026K2": 234.9,
+     "2026K3": 238.8
+    },
+    "sesongjustert_1000": {
+     "2021K3": 219.3,
+     "2025K3": 234.6,
+     "2026K3": 235.9
+    }
+   },
+   "merknad": "Nasjonalregnskapets industri (nr23ind), sysselsatte personer, 1000. 238,8 i 2026K3: +0,5 % siste år, +7,3 % siden 2021K3 (sesongjustert +0,6 % og +7,6 %). 11154 (AKU) er forkastet: industrigruppene har undertrykte celler (..) og summen blir ikke pålitelig. NB: 09175 gir 3 068,9 i alt, AKU (13760) 2 913 for sysselsatte. To definisjoner i samme tabell, forklar eller bruk én."
+  },
+  {
+   "id": "igangsatte",
+   "emne": "Næringer",
+   "omraade": "Bygg og anlegg",
+   "begrep": "Igangsatte boliger",
+   "status": "verifisert",
+   "tabell": "05808",
+   "frekvens": "månedlig",
+   "siste_periode": "2026M11",
+   "filter": {
+    "ContentsCode": [
+     "BoligIgang"
+    ],
+    "Tid": [
+     "2021M01..2021M11",
+     "2025M01..2026M11"
+    ]
+   },
+   "utregning": "sum av januar–november mot samme periode tidligere år",
+   "test": {
+    "hittil_i_aar_jan_nov": {
+     "2021": 27485,
+     "2025": 18742,
+     "2026": 19566
+    },
+    "hele_2025": 20343
+   },
+   "merknad": "Igangsettingstillatelser for boliger, ujustert: 19 566 januar–november 2026, +4,4 % mot 2025 og −28,8 % mot 2021. Sesongjustert (BoligIgang2) og trend (BoligIgang3) finnes. Ikke hittil-i-år-tabellen 08843 (den er fordelt på region og bygningstype). Sjekk at 05808 inkluderer tilbygg/påbygg: tittelen sier «tilbygg/påbygg inkludert» for bruksareal; boligtallet er antall boliger. Tallene revideres."
+  },
+  {
+   "id": "byggekost",
+   "emne": "Næringer",
+   "omraade": "Bygg og anlegg",
+   "begrep": "Byggekostnader",
+   "status": "verifisert",
+   "tabell": "08651",
+   "frekvens": "månedlig",
+   "siste_periode": "2026M11",
+   "filter": {
+    "ContentsCode": [
+     "Byggindeks",
+     "EndrForrAar"
+    ],
+    "Tid": [
+     "top(n)"
+    ]
+   },
+   "utregning": "ingen",
+   "test": {
+    "2021M11": 132.0,
+    "2025M11": 155.1,
+    "2026M11": 162.1,
+    "EndrForrAar_2026M11": 4.5
+   },
+   "merknad": "Indeks 2015=100. Siste: 162,1 (2026M11), +4,5 % siste år (155,1) og +22,8 % siden 2021M11 (132,0). Publisert tolvmånedersendring finnes som egen statistikkvariabel (EndrForrAar). Rettet 17.12.: tidligere angitt 160,3 for 2026M09 med endring 4,5, men 4,5 gjelder november."
+  },
+  {
+   "id": "sjomat",
+   "emne": "Næringer",
+   "omraade": "Jordbruk og fiskeri",
+   "begrep": "Eksport av sjømat",
+   "status": "verifisert",
+   "tabell": "08806",
+   "frekvens": "månedlig",
+   "siste_periode": "2026M11",
+   "filter": {
+    "ImpEks": [
+     "2"
+    ],
+    "Land": [
+     "00"
+    ],
+    "SITC": [
+     "03"
+    ],
+    "ContentsCode": [
+     "VerdiHittiliAar"
+    ],
+    "Tid": [
+     "2021M11",
+     "2025M11",
+     "2026M11"
+    ]
+   },
+   "utregning": "1000 kr til mrd. kr; hittil i år mot samme periode tidligere",
+   "test": {
+    "hittil_i_aar_1000kr": {
+     "2021M11": 104923548,
+     "2025M11": 158519358,
+     "2026M11": 160359430
+    },
+    "hele_2025": 173910752
+   },
+   "merknad": "Varegruppe 03 (fisk, krepsdyr, bløtdyr) er SSBs nærmeste mål på sjømateksport: 160,4 mrd. kr januar–november 2026, +1,2 % mot 2025, +52,8 % mot 2021. Ikke identisk med Sjømatrådets tall. Kobling til 14720 (fiskeart) finnes."
+  },
+  {
+   "id": "gardsbruk",
+   "emne": "Næringer",
+   "omraade": "Jordbruk og fiskeri",
+   "begrep": "Gårdsbruk i drift",
+   "status": "verifisert",
+   "tabell": "12659",
+   "frekvens": "årlig",
+   "siste_periode": "2025",
+   "filter": {
+    "ContentsCode": [
+     "*"
+    ],
+    "Tid": [
+     "top(n)"
+    ]
+   },
+   "utregning": "ingen",
+   "test": {
+    "2023": 37306,
+    "2024": 36721,
+    "2025": 36439
+   },
+   "merknad": "Endring siste år -0,8 %. Region og driftsform elimineres til totalt."
+  },
+  {
+   "id": "detaljhandel",
+   "emne": "Næringer",
+   "omraade": "Handel og tjenester",
+   "begrep": "Detaljhandel",
+   "status": "verifisert",
+   "tabell": "07129",
+   "frekvens": "månedlig",
+   "siste_periode": "2026M10",
+   "filter": {
+    "NACE": [
+     "47"
+    ],
+    "ContentsCode": [
+     "VolumSesong"
+    ],
+    "Tid": [
+     "top(n)"
+    ]
+   },
+   "utregning": "ingen",
+   "test": {
+    "VolumSesong": {
+     "2021M10": 99.9,
+     "2025M10": 96.0,
+     "2026M10": 95.7
+    },
+    "VolumInTremd_2026M10": 95.5
+   },
+   "merknad": "Varehandelsindeksen, detaljhandel unntatt motorvogner (47), volumindeks sesongjustert, 2021=100: 95,7 i oktober 2026, −0,3 % siste år og −4,2 % mot oktober 2021. Treårs glidende gjennomsnitt: 95,5. Verdiindeks finnes også (VerdiinSesong). Indeks med baseår 2021: vis endring, ikke nivå."
+  },
+  {
+   "id": "overnatting",
+   "emne": "Næringer",
+   "omraade": "Handel og tjenester",
+   "begrep": "Hotellovernattinger",
+   "status": "verifisert",
+   "tabell": "14166 (månedlig) eller 14167 (årlig)",
+   "frekvens": "månedlig",
+   "siste_periode": "2026M10",
+   "filter": {
+    "ContentsCode": [
+     "*"
+    ],
+    "Tid": [
+     "top(n)"
+    ]
+   },
+   "utregning": "sum av siste tolv måneder, eller bruk årstabellen",
+   "test": {
+    "2026M08": 3422946,
+    "2026M09": 2579128,
+    "2026M10": 2272048
+   },
+   "merknad": "Region og formål elimineres til totalt."
+  },
+  {
+   "id": "bnp",
+   "emne": "Økonomi",
+   "omraade": "Nasjonalregnskap",
+   "begrep": "BNP Fastlands-Norge",
+   "status": "verifisert",
+   "tabell": "09189 (årlig), 09190 (kvartalsvis)",
+   "frekvens": "årlig",
+   "siste_periode": "2025",
+   "filter": {
+    "Makrost": [
+     "bnpb.nr23_9fn"
+    ],
+    "ContentsCode": [
+     "Priser"
+    ],
+    "Tid": [
+     "top(n)"
+    ]
+   },
+   "utregning": "mill. kr til mrd. kr",
+   "test": {
+    "2023": 4021611,
+    "2024": 4225728,
+    "2025": 4439839
+   },
+   "merknad": "Løpende priser. Endring siste år +5,1 %. 12880 blander regnskap og prognoser og bør ikke brukes."
+  },
+  {
+   "id": "konsum",
+   "emne": "Økonomi",
+   "omraade": "Nasjonalregnskap",
+   "begrep": "Husholdningenes konsum",
+   "status": "verifisert",
+   "tabell": "09189",
+   "frekvens": "årlig",
+   "siste_periode": "2025",
+   "filter": {
+    "Makrost": [
+     "koh.nr61_"
+    ],
+    "ContentsCode": [
+     "Priser"
+    ],
+    "Tid": [
+     "top(n)"
+    ]
+   },
+   "utregning": "mill. kr til mrd. kr",
+   "test": {
+    "2023": 1988969,
+    "2024": 2087189,
+    "2025": 2205808
+   },
+   "merknad": "Endring siste år +5,7 %. Koden koh.nrpriv inkluderer også ideelle organisasjoner."
+  },
+  {
+   "id": "kpi",
+   "emne": "Økonomi",
+   "omraade": "Priser og kostnader",
+   "begrep": "Konsumprisindeks",
+   "status": "verifisert",
+   "tabell": "14700",
+   "frekvens": "månedlig",
+   "siste_periode": "2026M11",
+   "filter": {
+    "VareTjenesteGrp": [
+     "00"
+    ],
+    "ContentsCode": [
+     "KpiIndMnd",
+     "Tolvmanedersendring"
+    ],
+    "Tid": [
+     "top(n)"
+    ]
+   },
+   "utregning": "ingen",
+   "test": {
+    "2021M11": 85.8,
+    "2025M11": 100.9,
+    "2026M08": 103.5,
+    "2026M09": 104.0,
+    "2026M10": 104.3,
+    "2026M11": 104.2
+   },
+   "merknad": "Indeks 2025=100, ikke 2015=100. Siste: 104,2 (2026M11), tolvmånedersendring 3,3 % (november; oktober 3,6 %). Siden 2021M11 (85,8): +21,4 %. Variabelkoden er VareTjenesteGrp. Rettet 17.12.: tolvmånedersendringen 3,3 gjelder november, ikke oktober."
+  },
+  {
+   "id": "boligpris",
+   "emne": "Økonomi",
+   "omraade": "Priser og kostnader",
+   "begrep": "Boligpriser",
+   "status": "verifisert",
+   "tabell": "07221",
+   "frekvens": "kvartalsvis",
+   "siste_periode": "2026K3",
+   "filter": {
+    "ContentsCode": [
+     "Boligindeks"
+    ],
+    "Tid": [
+     "top(n)"
+    ]
+   },
+   "utregning": "ingen",
+   "test": {
+    "2021K3": 136.5,
+    "2025K3": 153.2,
+    "2026K3": 158.3
+   },
+   "merknad": "Indeks 2015=100. Endring siste år +3,3 %, siste 5 år +16,0 % (samme kvartal). Bekreft at region og boligtype elimineres til hele landet og alle boliger. Sesongjustert variant: SesJustBoligindeks."
+  },
+  {
+   "id": "skattetrykk",
+   "emne": "Økonomi",
+   "omraade": "Offentlig økonomi",
+   "begrep": "Skattetrykk",
+   "status": "verifisert",
+   "tabell": "14668 + 09189",
+   "frekvens": "årlig",
+   "siste_periode": "2025",
+   "filter": {
+    "Art": [
+     "A1",
+     "A2",
+     "A3",
+     "A4"
+    ],
+    "Sektor": [
+     "C_OFF"
+    ],
+    "Tid": [
+     "top(n)"
+    ]
+   },
+   "utregning": "(skatter og avgifter) / BNP, begge i løpende priser",
+   "test": {
+    "2025": {
+     "A1_skatt_inntekt_formue": 1101464,
+     "A2_avgifter": 552385,
+     "A3_kapitalskatter": 60,
+     "A4_trygde_pensjonspremier": 512855,
+     "BNP_markedsverdi": 5584944,
+     "BNP_fastland": 4439839
+    },
+    "andel_A1_A3_av_BNP": {
+     "2020": 26.7,
+     "2024": 29.6,
+     "2025": 29.6
+    },
+    "andel_A1_A4_av_BNP": {
+     "2020": 37.5,
+     "2024": 38.8,
+     "2025": 38.8
+    }
+   },
+   "merknad": "VALGT 17.12.: (A1+A2+A3+A4) / BNP i alt, kalt «Skatter, avgifter og trygdepremier i prosent av BNP». 38.8 % i 2025 (2020: 37.5, 2022: 42.1). Utregnet, ikke publisert; SSBs egen definisjon er ikke kontrollert. Toppen i 2022 skyldes petroleumsskatter."
+  },
+  {
+   "id": "offkonsum",
+   "emne": "Økonomi",
+   "omraade": "Offentlig økonomi",
+   "begrep": "Offentlig konsum",
+   "status": "verifisert",
+   "tabell": "09189",
+   "frekvens": "årlig",
+   "siste_periode": "2025",
+   "filter": {
+    "Makrost": [
+     "koo.nroff"
+    ],
+    "ContentsCode": [
+     "Priser"
+    ],
+    "Tid": [
+     "top(n)"
+    ]
+   },
+   "utregning": "mill. kr til mrd. kr",
+   "test": {
+    "2023": 1124010,
+    "2024": 1192494,
+    "2025": 1250454
+   },
+   "merknad": "Endring siste år +4,9 %."
+  },
+  {
+   "id": "vareeksport",
+   "emne": "Økonomi",
+   "omraade": "Utenriksøkonomi",
+   "begrep": "Vareeksport",
+   "status": "verifisert",
+   "tabell": "08792",
+   "frekvens": "månedlig",
+   "siste_periode": "2026M11",
+   "filter": {
+    "HovedVareStrommer": [
+     "Etot"
+    ],
+    "ContentsCode": [
+     "VerdiUjustert",
+     "VerdiUjustHittiliAar"
+    ],
+    "Tid": [
+     "2021M11",
+     "2025M11",
+     "2026M11"
+    ]
+   },
+   "utregning": "hittil i år (januar–november) mot samme periode ett og fem år tidligere",
+   "test": {
+    "hittil_i_aar_mill_kr": {
+     "2021M11": 1268403,
+     "2025M11": 1640804,
+     "2026M11": 2031317
+    },
+    "hele_2025": 1778791
+   },
+   "merknad": "Eksport i alt, mill. kr, ujustert, inkl. skip og oljeplattformer (Etotuso utelukker dem, 2 030 343). Hittil i år til november 2026: +23,8 % mot 2025, +60,1 % mot 2021. Kvartals-/månedsverdier svinger sterkt med olje- og gasspriser. 12024 (årlig) stemmer med 08792 for hele 2025 (1 778 791)."
+  },
+  {
+   "id": "handelsbal",
+   "emne": "Økonomi",
+   "omraade": "Utenriksøkonomi",
+   "begrep": "Handelsbalanse",
+   "status": "verifisert",
+   "tabell": "08792",
+   "frekvens": "månedlig",
+   "siste_periode": "2026M11",
+   "filter": {
+    "HovedVareStrommer": [
+     "Hbtot"
+    ],
+    "ContentsCode": [
+     "VerdiUjustHittiliAar"
+    ],
+    "Tid": [
+     "2021M11",
+     "2025M11",
+     "2026M11"
+    ]
+   },
+   "utregning": "ingen; publisert som eksport minus import",
+   "test": {
+    "hittil_i_aar_mill_kr": {
+     "2021M11": 495423,
+     "2025M11": 622076,
+     "2026M11": 963868
+    },
+    "hele_2025": 660852
+   },
+   "merknad": "Handelsbalansen varer, total eksport minus total import. Hittil i år til november 2026: +54,9 % mot 2025, +94,6 % mot 2021. Import hittil i år 1 067 449 (+4,8 %). Alternativ uten skip og oljeplattformer: Hbtotuso 963 747. Nesten hele overskuddet er olje og gass."
+  },
+  {
+   "id": "gjeld",
+   "emne": "Økonomi",
+   "omraade": "Kreditt og renter",
+   "begrep": "Husholdningsgjeld",
+   "status": "verifisert",
+   "tabell": "09477",
+   "frekvens": "kvartalsvis",
+   "siste_periode": "2026K3",
+   "filter": {
+    "Justering": [
+     "S"
+    ],
+    "ContentsCode": [
+     "Gjeldsrate"
+    ],
+    "Tid": [
+     "top(n)"
+    ]
+   },
+   "utregning": "endring i prosentpoeng",
+   "test": {
+    "S": {
+     "2021K3": 228.4,
+     "2025K3": 208.7,
+     "2026K2": 203.8,
+     "2026K3": 204.0
+    },
+    "U_2026K3": 203.7
+   },
+   "merknad": "Husholdningenes gjeldsrate (finansielle sektorregnskaper): 204,0 % i 2026K3, −4,7 pp siste år og −24,4 pp siden 2021K3. Hva gjeldsraten måles mot (sannsynligvis disponibel inntekt) står ikke i tabelltittelen: bekreft i metadata/Om statistikken før teksten skrives. Alternativ: 06718 (lånegjeld i mill. kr, månedlig)."
+  },
+  {
+   "id": "boliglan",
+   "emne": "Økonomi",
+   "omraade": "Kreditt og renter",
+   "begrep": "Boliglånsrente",
+   "status": "verifisert",
+   "tabell": "10748",
+   "frekvens": "månedlig",
+   "siste_periode": "2026M10",
+   "filter": {
+    "ContentsCode": [
+     "RenterNyeBolig"
+    ],
+    "Tid": [
+     "top(n)"
+    ]
+   },
+   "utregning": "endring i prosentpoeng",
+   "test": {
+    "2026M08": 5.32,
+    "2026M09": 5.3,
+    "2026M10": 5.39
+   },
+   "merknad": "Renter på nye boliglån, utvalg av banker og kredittforetak. Ikke gjennomsnitt for alle lån. Bekreft hva utlånstype, sektor og bindingstid elimineres til."
+  }
+ ]
+}
