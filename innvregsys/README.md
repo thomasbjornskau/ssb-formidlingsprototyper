@@ -25,6 +25,7 @@ Et spesialuttrekk fra fagseksjonen kan fylle disse hullene i en senere versjon.
 
 ## Dokumenter
 
+- `docs/01-innsikt.md`: innsiktsnotat med nøkkelbudskap, misforståelser (H1–H9) og spørsmål til fagkontakten
 - `docs/04-byggenotat.md`: valg, kontroller og hva som skal kvalitetssikres
 - `docs/grafikk/`: skjermbilder i 16:9 og variantark for land og kjønn
 
