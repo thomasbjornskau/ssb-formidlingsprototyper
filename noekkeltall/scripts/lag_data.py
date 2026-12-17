@@ -105,6 +105,16 @@ def lag():
     opp = json.loads((DATA / "oppdatert.json").read_text(encoding="utf8"))["tabeller"]
     innh = json.loads((DATA / "innhold.json").read_text(encoding="utf8"))["innhold"]
     ids = [v["id"] for v in vis]
+    # lenker som feilet i data/lenkesjekk.json (kjørt med scripts/sjekk_lenker.py) skjules; uten fila vises alle
+    sjekk = DATA / "lenkesjekk.json"
+    if sjekk.exists():
+        res = json.loads(sjekk.read_text(encoding="utf8"))["lenker"]
+        skjult = {u for u, r in res.items() if not (isinstance(r["status"], int) and 200 <= r["status"] < 400)}
+        for vid in innh:
+            innh[vid] = [c for c in innh[vid] if c["url"] not in skjult]
+        print(f"lenkesjekk: {len(skjult)} lenker skjult")
+    else:
+        print("lenkesjekk: data/lenkesjekk.json finnes ikke, alle lenker vises")
     if len(ids) != len(set(ids)):
         feil("dobbel id i variabler.json")
     if set(ids) != set(serier) or set(ids) != set(kilder):
@@ -112,8 +122,6 @@ def lag():
     if set(innh) != set(ids):
         feil(f"innhold.json og variabler.json er ikke de samme: {set(innh) ^ set(ids)}")
     for vid, liste in innh.items():
-        if not liste:
-            feil(f"{vid}: ingen innholdslenker")
         urls = [c["url"] for c in liste]
         if len(urls) != len(set(urls)):
             feil(f"{vid}: dobbel lenke i innhold.json")

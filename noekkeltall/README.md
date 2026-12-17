@@ -33,3 +33,4 @@ Tre faner: **Årbok** (alle variabler), **Dagbok** (variabler med nylig oppdater
 
 ## Lenkesjekk
 `python3 -I scripts/sjekk_lenker.py` på en maskin med nettilgang sjekker alle lenkene i `data/innhold.json` og skriver `data/lenkesjekk.json`. Den er ikke kjørt ennå, fordi byggesandkassen ikke når ssb.no.
+Bygget leser `data/lenkesjekk.json` hvis den finnes og skjuler lenker som ikke svarer med 200–399. Uten fila vises alle. Tabelllenkene til Statistikkbanken vises alltid.
