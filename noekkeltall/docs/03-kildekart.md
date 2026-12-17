@@ -89,7 +89,7 @@ De øvrige endringene har ikke noe publisert tall å sammenlikne med.
 2. **Definisjonsvalg tatt 17. desember 2026** (Thomas ba Claude velge selv): lavinntekt = EU-skala 60 prosent (bekreftet mot metadata, hull 3 er lukket); sysselsatte = AKU, industri = nasjonalregnskapet og merket slik (hull 11); høyere utdanning = 25–66 år, regnet fra antall, 46,45 % i 2025 mot 38,27 % for 16+ (hull 12); fullført videregående = studie- eller yrkeskompetanse (1a + 2a), kullet vises i raden (hull 13); skattetrykk = (A1+A2+A3+A4) / BNP i alt, 38,8 % i 2025 (hull 14); arbeidsledighet = sesongjustert månedstall, fordi 3-månedersgjennomsnittet mangler for siste måned (`..` for 2026M10, 4,8 for september). Valgene kan snus; de ligger i `data/variabler.json` og `data/kilder.json`.
 3. Tre filtre er lest fra csv-overskrifter og ikke bekreftet mot metadata: median inntekt (`InntSkattNominellEU`), lavinntekt (`EU2Alle`, hvilken grense?) og investeringer i olje og gass (hva investeringsart elimineres til).
 4. Tre tabeller med eliminerte variabler der totalen ikke er sjekket: industriproduksjon (07095), boligpris (07221), boliglånsrente (10748).
-5. Dagbok kan drives av tabellens oppdateringsdato fra søket. Oppdateringsdato er ikke det samme som publiseringsdato for statistikken.
+5. Dagbok drives av tabellens oppdateringsdato fra søket (hull 23). Oppdateringsdato er ikke det samme som publiseringsdato for statistikken.
 6. Femårsverdier er hentet for bare noen få variabler. De fleste mangler.
 7. Boliglånsrenten er fra et utvalg banker og kredittforetak, ikke alle lån.
 
@@ -109,7 +109,7 @@ De øvrige endringene har ikke noe publisert tall å sammenlikne med.
 21. Rettelser 17.12.: byggekostnadene var først oppgitt som 160,3 (2026M09) med tolvmånedersendring 4,5. Riktig er 162,1 i november med 4,5; i september var endringen 4,1. KPI-endringen 3,3 gjelder november, ikke oktober (3,6).
 22. Serier med uregelmessige eller korte tidspunkter: god helse (åtte målinger), videregående (seks kohorter) og oljeinvesteringer (14 kvartaler) har færre enn 11 punkter, og sparkline blir kortere.
 
-23. Dagbok er i prototypen sortert etter siste periode i tallene, ikke etter publiseringsdato. Tabellenes oppdateringstidspunkt (for eksempel 03.12.2026 for 09477) er ikke hentet for alle 33 tabeller ennå.
+23. Dagbok bruker tabellens oppdateringstidspunkt (`updated` i ssb_search, lagret i `data/oppdatert.json`, hentet 17.12.2026), ikke publiseringsdato for statistikken. En revisjon gir også ny dato, og tabeller med to kilder (skattetrykk) bruker den nyeste. Eksempel: tabell 05277 (folkemengde 1.1.2026) står med 31.08.2026, selv om tallet kom tidligere. Siste 14 dager gir 10 av 33 variabler, siste 30 dager 19. Dagbok er et øyeblikksbilde fra hentedatoen og blir ikke oppdatert av seg selv; ekte Dagbok krever at siden henter `updated` på nytt, eller at et skript kjøres ved hver publisering.
 24. Gjeldsraten er ikke bekreftet mot tabellens beskrivelse (hull 17 gjelder fortsatt). Tabell 09477 oppgir bare «gjelds- og fordringsrater (prosent)».
 25. Skattetrykk: toppen i 2022 (42,1 %) skyldes petroleumsskatter i telleren. Det er et argument for å vise også Fastlands-variant, men den gir 48,8 % og er ikke SSBs mål.
 26. Fargen rød betyr her bare negativ endring. Fallende arbeidsledighet og fallende røyking er gode nyheter, men vises rødt. Må problematiseres.

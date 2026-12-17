@@ -4,6 +4,7 @@ Kjøres av felles/bygg.py. Stopper med feil hvis en kontroll ikke går opp:
 - hver av de 33 variablene i variabler.json har en serie, og seriene har like mange perioder som verdier
 - endringstallene regnes på nytt fra seriene (uavrundede verdier) og må stemme med data/endringer.json
 - noen publiserte eller håndtelte tall gjenskapes: folkemengde, KPI, byggekostnader, olje, skattetrykk, høyere utdanning
+- hver tabell har et oppdateringstidspunkt i data/oppdatert.json, og ingen er nyere enn hentedatoen
 - alle relaterte variabler i nettverket finnes
 
 Bruk `python scripts/lag_data.py --skriv-endringer` for å skrive data/endringer.json på nytt fra seriene.
@@ -101,6 +102,7 @@ def lag():
     kilder = {x["id"]: x for x in json.loads((DATA / "kilder.json").read_text(encoding="utf8"))["datasett"]}
     serier = json.loads((DATA / "serier.json").read_text(encoding="utf8"))
     vis = json.loads((DATA / "variabler.json").read_text(encoding="utf8"))["variabler"]
+    opp = json.loads((DATA / "oppdatert.json").read_text(encoding="utf8"))["tabeller"]
     ids = [v["id"] for v in vis]
     if len(ids) != len(set(ids)):
         feil("dobbel id i variabler.json")
@@ -121,6 +123,11 @@ def lag():
         gap = [b - a for a, b in zip(t, t[1:])]
         ujevn = max(gap) > 1.25 * min(gap) if gap else False
         siste = s["periode"][-1]
+        tabeller = re.findall(r"\d{5}", s["tabell"])
+        mangler = [x for x in tabeller if x not in opp]
+        if mangler:
+            feil(f"{vid}: mangler oppdateringstidspunkt for tabell {mangler}")
+        oppdatert = max(opp[x] for x in tabeller)[:10]
         ut.append({
             "id": vid, "emne": v["emne"], "area": v["omraade"], "name": v["navn"], "desc": v["desc"],
             "unit": v["enhet"], "serunit": v.get("serie_enhet", v["enhet"]), "div": v["div"], "dec": v["dec"],
@@ -128,7 +135,7 @@ def lag():
             "c1": c1, "c1ref": r1, "c2": c5, "c2ref": r5, "cu": v["endring"],
             "noter": v["noter"], "rel": v["rel"], "tabell": s["tabell"], "hentet": s["hentet"],
             "utregning": kilder[vid]["utregning"], "frekvens": kilder[vid]["frekvens"],
-            "ujevn": ujevn,
+            "ujevn": ujevn, "oppdatert": oppdatert,
             "ser": {"lab": s["periode"], "t": t, "v": [round(x / v["div"], 6) for x in s["verdi"]]},
         })
     return ut, nye
@@ -165,6 +172,10 @@ def kontroller(ut, nye):
     for x in ut:
         if len(x["ser"]["v"]) < 5 or any(v is None for v in x["ser"]["v"]):
             feil(f"{x['id']}: serien har hull")
+    # 3b. oppdateringsdatoene er ikke etter hentedatoen
+    for x in ut:
+        if x["oppdatert"] > "2026-12-17":
+            feil(f"{x['id']}: oppdatert {x['oppdatert']} er etter hentedatoen")
     # 4. endringer for prosentpoeng-variabler gir mening: ikke større enn 100
     for x in ut:
         if x["cu"] == "pp" and any(c is not None and abs(c) > 100 for c in (x["c1"], x["c2"])):

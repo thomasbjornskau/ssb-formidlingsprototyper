@@ -77,6 +77,7 @@ h1{font-weight:400;font-size:clamp(26px,4.2vw,40px);margin:0 0 16px;letter-spaci
 .nav,.star{background:none;border:0;cursor:pointer;color:#8a8a80;font-size:20px;line-height:1;padding:8px 4px;border-radius:2px}
 .star{font-size:17px}
 .nav:hover,.star:hover,.star.on{color:var(--ink)}
+.rng{display:flex;gap:18px;margin:22px 4px 0}.rb{background:none;border:0;border-bottom:1.5px solid transparent;padding:2px 0;color:var(--grey);cursor:pointer;font-size:14px}.rb:hover{color:var(--ink)}.rb[aria-pressed="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
 .tom{color:var(--grey);margin:34px 4px;max-width:46ch}
 @media (max-width:900px){
   .row,.colhead{grid-template-columns:26px 22px minmax(0,1fr) 92px 78px 104px 26px}
@@ -221,7 +222,7 @@ const KEY='nokkeltall-prototype-stjerner-v1';
 let stars;
 try{stars=new Set(JSON.parse(localStorage.getItem(KEY)||'null')||['ledighet','kpi','folkemengde','boligpris'])}catch(e){stars=new Set(['ledighet','kpi','folkemengde','boligpris'])}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...stars]))}catch(e){}};
-const st={tab:'ar',aud:1,cur:null,view:null};
+const st={tab:'ar',aud:1,cur:null,view:null,days:14};
 const $=id=>document.getElementById(id);
 
 /* ---------- Tabell ---------- */
@@ -256,11 +257,14 @@ function render(){
     }
     label=`${n} variabler for ${AUD[st.aud-1]}`;
   }else if(st.tab==='dag'){
-    const list=D.slice().sort((a,b)=>b.sort-a.sort||a.name.localeCompare(b.name,'nb'));
+    const ref=new Date(DATA.hentet+'T12:00'),lim=new Date(ref-st.days*864e5).toISOString().slice(0,10);
+    const list=D.filter(x=>x.oppdatert>=lim).sort((a,b)=>b.oppdatert.localeCompare(a.oppdatert)||a.name.localeCompare(b.name,'nb'));
     n=list.length;
-    const grp=[...new Set(list.map(x=>x.sort))];
-    html=`<section class="emne">${COLHEAD}`+grp.map(g=>{const rows=list.filter(x=>x.sort===g);return `<div class="area dato">${pl(rows[0].siste)}</div><div class="grp">${rows.map(r=>row(r,'dag')).join('')}</div>`}).join('')+`</section>`;
-    label=`${n} variabler, nyeste tall øverst. Sortert etter siste periode i tallene, ikke publiseringsdato.`;
+    const dl=d=>cap(new Date(d+'T12:00').toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long',year:'numeric'}));
+    const dager=[...new Set(list.map(x=>x.oppdatert))];
+    const rng=[[14,'siste 14 dager'],[30,'siste 30 dager'],[400,'alle']].map(([d,l])=>`<button class="rb" data-days="${d}" aria-pressed="${st.days===d}">${l}</button>`).join('');
+    html=`<div class="rng">${rng}</div>`+(n?`<section class="emne">${COLHEAD}`+dager.map(g=>`<div class="area dato">${dl(g)}</div><div class="grp">${list.filter(x=>x.oppdatert===g).map(r=>row(r,'dag')).join('')}</div>`).join('')+`</section>`:`<p class="tom">Ingen av tabellene bak variablene er oppdatert i dette tidsrommet.</p>`);
+    label=`${n} av ${D.length} variabler har tabeller oppdatert siste ${st.days>=400?'år':st.days+' dager'} før ${ref.toLocaleDateString('nb-NO',{day:'numeric',month:'long'})}. Datoen er tabellens siste oppdatering i Statistikkbanken, ikke nødvendigvis første publisering.`;
   }else{
     const list=D.filter(x=>stars.has(x.id));n=list.length;
     if(!n)html=`<p class="tom">Ingen variabler ennå. Trykk ☆ ved en variabel i Årbok for å følge den her.</p>`;
@@ -347,7 +351,7 @@ function wireDash(x){
 }
 function metaView(x){
   const tabs=x.tabell.split(/[^0-9]+/).filter(Boolean).map(t=>`<a href="https://www.ssb.no/statbank/table/${t}" target="_blank" rel="noopener">${t}</a>`).join(' og ');
-  const rows=[['Definisjon',x.desc+'.'],['Benevning',x.unit],['Siste periode',perOf(x)],['Frekvens',x.frekvens],['Statistikkområde',`${x.emne} › ${x.area}`],['Tabell i Statistikkbanken',tabs],['Utregning',x.utregning],['Gode å vite',x.noter],['Hentet',new Date(x.hentet+'T12:00').toLocaleDateString('nb-NO',{day:'numeric',month:'long',year:'numeric'})]];
+  const rows=[['Definisjon',x.desc+'.'],['Benevning',x.unit],['Siste periode',perOf(x)],['Tabell sist oppdatert',new Date(x.oppdatert+'T12:00').toLocaleDateString('nb-NO',{day:'numeric',month:'long',year:'numeric'})],['Frekvens',x.frekvens],['Statistikkområde',`${x.emne} › ${x.area}`],['Tabell i Statistikkbanken',tabs],['Utregning',x.utregning],['Gode å vite',x.noter],['Hentet',new Date(x.hentet+'T12:00').toLocaleDateString('nb-NO',{day:'numeric',month:'long',year:'numeric'})]];
   return `<dl class="dl">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl><p class="note">Tabellnummer, utregning og merknader er hentet fra prototypens kildekart. Kvalitetsbeskrivelser fra metadatasystemet er ikke koblet inn ennå.</p>`;
 }
 function contentView(x){
@@ -373,6 +377,7 @@ function closeOv(){$('ov').hidden=true;document.body.style.overflow='';if(lastFo
 $('aud').addEventListener('change',e=>{st.aud=+e.target.value;render()});
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){st.tab=b.dataset.tab;render()}});
 $('view').addEventListener('click',e=>{
+  const rb=e.target.closest('[data-days]');if(rb){st.days=+rb.dataset.days;render();return}
   const rowEl=e.target.closest('.row');if(!rowEl)return;
   const id=rowEl.dataset.id,btn=e.target.closest('button'),act=btn?btn.dataset.act:'hub';
   if(act==='star'){
